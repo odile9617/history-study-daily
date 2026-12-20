@@ -780,6 +780,10 @@
           <hr class="divider" />
           <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
           <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="sync-token" style="font-size:12px;color:var(--muted);white-space:nowrap;">🔑 同步口令</label>
+            <input id="sync-token" type="password" placeholder="仅自己同步时填一次，自动存在本机浏览器" style="flex:1;min-width:160px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+          </div>
           <div class="note-actions">
             <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -789,7 +793,13 @@
           </div>
         `;
         const box = document.getElementById("note-box");
+        const tokenInput = document.getElementById("sync-token");
+        const tokenKey = "history_study_sync_token";
         box.value = saved;
+        tokenInput.value = localStorage.getItem(tokenKey) || "";
+        tokenInput.oninput = () => {
+          localStorage.setItem(tokenKey, tokenInput.value);
+        };
         box.oninput = () => {
           localStorage.setItem(storageKey, box.value);
           document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
@@ -798,8 +808,14 @@
           const btn = document.getElementById("btn-sync-sheet");
           const status = document.getElementById("note-status");
           const content = box.value.trim();
+          const token = tokenInput.value.trim();
           if (!content) {
             status.textContent = "请先写点内容再同步";
+            return;
+          }
+          if (!token) {
+            status.textContent = "请先输入同步口令";
+            tokenInput.focus();
             return;
           }
           const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
@@ -816,13 +832,14 @@
               mode: "no-cors",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify({
+                token: token,
                 date: PACK.date,
                 title: PACK.title,
                 note: content,
               }),
             });
-            btn.textContent = "✓ 已同步";
-            status.textContent = "已发送到 Google 表格 · " + new Date().toLocaleTimeString();
+            btn.textContent = "✓ 已发送";
+            status.textContent = "已发送同步请求（口令正确才会写入表格）· " + new Date().toLocaleTimeString();
             setTimeout(() => {
               btn.textContent = "☁️ 同步到 Google 表格";
               btn.disabled = false;
