@@ -221,6 +221,7 @@
     }
     .panel-tabs {
       display: flex;
+      flex-shrink: 0;
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
       overflow-x: auto;
@@ -244,6 +245,8 @@
       font-weight: 600;
     }
     .panel-body {
+      flex: 1;
+      min-height: 0;
       padding: 18px 20px;
       overflow-y: auto;
       font-size: 14px;
@@ -850,6 +853,22 @@
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
       return s;
     }
+
+    function syncStickyOffset() {
+      const topbar = document.querySelector(".topbar");
+      const panel = document.querySelector(".panel-sticky");
+      if (!topbar || !panel) return;
+      if (window.innerWidth <= 960) {
+        panel.style.top = "";
+        panel.style.maxHeight = "";
+        return;
+      }
+      const offset = topbar.offsetHeight + 14;
+      panel.style.top = offset + "px";
+      panel.style.maxHeight = `calc(100vh - ${offset + 16}px)`;
+    }
+    window.addEventListener("resize", syncStickyOffset);
+    syncStickyOffset();
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.onclick = () => renderTab(btn.dataset.tab);
