@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-19（周六）｜《诗经》三首：从河洲初遇、灼灼于归到城阙独候</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn { color: #14161A; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-18.html">← 2026-12-18</a>
+          <a class="pill-link" href="./2026-12-20.html">2026-12-20 →</a>
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <button id="btn-theme" class="ctrl-btn">暖纸</button>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-19_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <article class="card">
+        <div class="hint-bar">
+          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+          <span>划过或点击虚线词可直接看注音</span>
+        </div>
+        <div id="source-note" class="source-note" style="display:none;"></div>
+        <div id="classical-root" class="classical-body"></div>
+      </article>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-19", "title": "2026-12-19（周六）｜《诗经》三首：从河洲初遇、灼灼于归到城阙独候", "track": "集部", "source_notes_html": "本原文据本地开源库 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/chinese-poetry/诗经/shijing.json\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">shijing.json<\/a> 整理，按诗经原章分节排列。", "blocks": [{"type": "heading", "text": "1. 《国风·周南·关雎》（共五章）", "start": 3.168, "end": 6.037}, {"type": "paragraph", "sentences": [{"text": "关关雎鸠，在河之洲。", "start": 6.037, "end": 8.892}]}, {"type": "paragraph", "sentences": [{"text": "窈窕淑女，君子好逑。", "start": 8.892, "end": 11.903}]}, {"type": "paragraph", "sentences": [{"text": "参差荇菜，左右流之。", "start": 11.903, "end": 14.886}]}, {"type": "paragraph", "sentences": [{"text": "窈窕淑女，寤寐求之。", "start": 14.886, "end": 17.883}]}, {"type": "paragraph", "sentences": [{"text": "求之不得，寤寐思服。", "start": 17.884, "end": 20.881}]}, {"type": "paragraph", "sentences": [{"text": "悠哉悠哉，辗转反侧。", "start": 20.881, "end": 23.978}]}, {"type": "paragraph", "sentences": [{"text": "参差荇菜，左右采之。", "start": 23.977, "end": 27.045}]}, {"type": "paragraph", "sentences": [{"text": "窈窕淑女，琴瑟友之。", "start": 27.045, "end": 30.099}]}, {"type": "paragraph", "sentences": [{"text": "参差荇菜，左右芼之。", "start": 30.099, "end": 33.096}]}, {"type": "paragraph", "sentences": [{"text": "窈窕淑女，钟鼓乐之。", "start": 33.097, "end": 36.137}]}, {"type": "divider"}, {"type": "heading", "text": "2. 《国风·周南·桃夭》（共三章）", "start": 36.136, "end": 39.048}, {"type": "paragraph", "sentences": [{"text": "桃之夭夭，灼灼其华。", "start": 39.048, "end": 42.088}]}, {"type": "paragraph", "sentences": [{"text": "之子于归，宜其室家。", "start": 42.088, "end": 45.014}]}, {"type": "paragraph", "sentences": [{"text": "桃之夭夭，有蕡其实。", "start": 45.014, "end": 48.025}]}, {"type": "paragraph", "sentences": [{"text": "之子于归，宜其家室。", "start": 48.026, "end": 50.981}]}, {"type": "paragraph", "sentences": [{"text": "桃之夭夭，其叶蓁蓁。", "start": 50.98, "end": 53.991}]}, {"type": "paragraph", "sentences": [{"text": "之子于归，宜其家人。", "start": 53.991, "end": 56.875}]}, {"type": "divider"}, {"type": "heading", "text": "3. 《国风·郑风·子衿》（共三章）", "start": 56.875, "end": 59.801}, {"type": "paragraph", "sentences": [{"text": "青青子衿，悠悠我心。", "start": 59.801, "end": 62.727}]}, {"type": "paragraph", "sentences": [{"text": "纵我不往，子宁不嗣音？", "start": 62.727, "end": 65.596}]}, {"type": "paragraph", "sentences": [{"text": "青青子佩，悠悠我思。", "start": 65.597, "end": 68.552}]}, {"type": "paragraph", "sentences": [{"text": "纵我不往，子宁不来？", "start": 68.551, "end": 71.193}]}, {"type": "paragraph", "sentences": [{"text": "挑兮达兮，在城阙兮。", "start": 71.193, "end": 74.133}]}, {"type": "paragraph", "sentences": [{"text": "一日不见，如三月兮。", "start": 74.134, "end": 77.06}]}, {"type": "divider"}], "glossary": [{"id": 0, "group": "《周南·关雎》", "head": "关关", "explanation": "象声词，形容雌雄水鸟彼此应和的鸣叫声。", "terms": ["关关"]}, {"id": 1, "group": "《周南·关雎》", "head": "雎鸠（jū jiū）", "explanation": "一种水鸟（今多认为即鱼鹰/鹗），相传雌雄形影相随、情感专一。", "terms": ["雎鸠"]}, {"id": 2, "group": "《周南·关雎》", "head": "窈窕（yǎo tiǎo）", "explanation": "幽闲静美、体态仪容美好。**淑女**：温柔美好的女子。", "terms": ["窈窕"]}, {"id": 3, "group": "《周南·关雎》", "head": "好逑（hǎo qiú）", "explanation": "“好”读 hǎo，美好；“逑”通“仇（qiú）”，配偶、伴侣。", "terms": ["好逑"]}, {"id": 4, "group": "《周南·关雎》", "head": "参差（cēn cī）", "explanation": "长短不齐的样子。", "terms": ["参差"]}, {"id": 5, "group": "《周南·关雎》", "head": "荇菜（xìng cài）", "explanation": "一种生于浅水中的水草，嫩叶可食，古代亦用于祭祀。", "terms": ["荇菜"]}, {"id": 6, "group": "《周南·关雎》", "head": "流之 / 采之 / 芼（mào）之", "explanation": "`流` 通“求”，顺着水流捞取；`采`，采摘；`芼`，挑选择取（一说烹煮调和）。三个动词层层推进，暗写女子劳作时灵动的身姿与追求者持续追随的目光。", "terms": ["流之", "采之", "芼之"]}, {"id": 7, "group": "《周南·关雎》", "head": "寤寐（wù mèi）", "explanation": "`寤` 是醒着，`寐` 是睡着，“寤寐”即日夜、无论醒时梦里。", "terms": ["寤寐"]}, {"id": 8, "group": "《周南·关雎》", "head": "思服", "explanation": "思念、牵挂。“服”作思念解（一说语助词，无实义）。", "terms": ["思服"]}, {"id": 9, "group": "《周南·关雎》", "head": "悠哉悠哉", "explanation": "思念绵长无尽的样子（“悠”，长）。", "terms": ["悠哉悠哉"]}, {"id": 10, "group": "《周南·关雎》", "head": "辗转（zhǎn zhuǎn）反侧", "explanation": "睡不着觉，翻来覆去。", "terms": ["辗转反侧"]}, {"id": 11, "group": "《周南·关雎》", "head": "琴瑟友之 / 钟鼓乐（lè）之", "explanation": "`友`，亲近、相爱（意动用法，以琴瑟来亲近她）；`乐`，使……快乐（读 lè，使动用法）。琴瑟是室内小乐器，重在私密知音；钟鼓是成婚大典的盛大礼乐，暗含从暗恋走向迎娶的幻想与期盼。", "terms": ["琴瑟友之", "钟鼓乐之"]}, {"id": 12, "group": "《周南·桃夭》", "head": "夭夭（yāo yāo）", "explanation": "少壮茂盛、生机勃勃的样子（注意此处不读 yāo 妖娆，而取柔嫩盛美之义；《诗经》另有“棘心夭夭”）。", "terms": ["夭夭"]}, {"id": 13, "group": "《周南·桃夭》", "head": "灼灼（zhuó zhuó）", "explanation": "鲜明灿烂、如火灼眼的样子。", "terms": ["灼灼"]}, {"id": 14, "group": "《周南·桃夭》", "head": "其华（huā）", "explanation": "`华` 即“花”的本字，古读 huā（或近 fū 音）。", "terms": ["其华"]}, {"id": 15, "group": "《周南·桃夭》", "head": "之子", "explanation": "这位女子（“之”，这）。", "terms": ["之子"]}, {"id": 16, "group": "《周南·桃夭》", "head": "于归", "explanation": "出嫁。古代女子以夫家为归宿，故称出嫁为“归”，“于”为动词词头，无实义。", "terms": ["于归"]}, {"id": 17, "group": "《周南·桃夭》", "head": "宜", "explanation": "和睦、适宜、让……安顺妥帖。**室家 / 家室 / 家人**：为押韵而交替变调（`华/家` 押鱼部，`实/室` 押质部，`蓁/人` 押真部），同时涵盖居室、家庭与家族成员。", "terms": ["宜"]}, {"id": 18, "group": "《周南·桃夭》", "head": "有蕡（fén）其实", "explanation": "`有` 为形容词词头；`蕡`，果实饱满繁盛的样子。", "terms": ["有蕡其实"]}, {"id": 19, "group": "《周南·桃夭》", "head": "蓁蓁（zhēn zhēn）", "explanation": "树叶浓密繁茂的样子。", "terms": ["蓁蓁"]}, {"id": 20, "group": "《郑风·子衿》", "head": "子衿（jīn）", "explanation": "`子`，对对方的称呼（“你”）；`衿`，古代衣服的交领，这里指深青色的衣领（当时士子/青年常穿青领服饰）。", "terms": ["子衿"]}, {"id": 21, "group": "《郑风·子衿》", "head": "悠悠", "explanation": "忧思绵长、悬悬不绝的样子。", "terms": ["悠悠"]}, {"id": 22, "group": "《郑风·子衿》", "head": "子宁（nìng）不嗣（sì）音", "explanation": "`宁`，难道、岂；`嗣`，接续、传递；`音`，音信、消息。意为“就算我没能去找你，难道你连个音信都不肯捎来吗？”", "terms": ["子宁不嗣音"]}, {"id": 23, "group": "《郑风·子衿》", "head": "子佩（pèi）", "explanation": "佩玉上的青色系带（古代随身佩玉，以彩色丝带系于腰间）。", "terms": ["子佩"]}, {"id": 24, "group": "《郑风·子衿》", "head": "挑（tiāo）兮达（tà）兮", "explanation": "独行徘徊、往来张望、焦躁不安的样子（一说“挑达”为轻狂往来之貌，在痴等情人的语境里正体现坐立难安）。", "terms": ["挑兮达兮"]}, {"id": 25, "group": "《郑风·子衿》", "head": "城阙（què）", "explanation": "城门两旁的瞭望高台（登高才看得远）。", "terms": ["城阙"]}, {"id": 26, "group": "《郑风·子衿》", "head": "一日不见，如三月兮", "explanation": "千古名句。字面极浅，但从“三月”夸张的心理时间拉长感，把热恋等待中的度日如年写透了。", "terms": ["一日不见，如三月兮", "一日不见", "如三月兮"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 19 日（星期六 · 北京时间 18:00）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>集部 · 散文与诗词<\/strong>（周三 / 周六，非儒家精选版）<\/li>\n<li><strong>当前进度<\/strong>：第 1 阶段 · 第 1 周<\/li>\n<li><strong>今晚篇目<\/strong>：<strong>《诗经》选读：《周南·关雎》《周南·桃夭》《郑风·子衿》<\/strong><\/li>\n<li><strong>原文朗读音频<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-19_原文朗读.mp3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-19_原文朗读.mp3<\/a>（约 1 分 24 秒 · 温柔女声）<\/li>\n<li><strong>交互式听读网页<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-19.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-19.html<\/a>（在浏览器中打开即可逐句点读高亮）<\/li>\n<li><strong>篇目定位<\/strong>：今晚是本周集部开篇，也是从昨夜《老子》冷峻哲思切换至先秦诗意审美的一晚。三首诗刚好构成一组天然的爱情三部曲——<strong>倾慕求索（《关雎》）→ 盛装新嫁（《桃夭》）→ 焦灼守候（《子衿》）<\/strong>，短小精悍、声韵极美。<\/li>\n<li><strong>预计用时（30–45 分钟）<\/strong>：<\/li>\n<li><strong>15 min<\/strong>：先不看串讲，大声朗读三首原文两遍，借助「注音与核心字义注释」疏通字句；<\/li>\n<li><strong>10–15 min<\/strong>：细读「白话脉络串讲」与「背景小贴士」，感受“重章叠唱”里一字之易的微澜；<\/li>\n<li><strong>10–15 min<\/strong>：摘抄最打动你的一两句，并围绕文末 2 个启发思考题写几句批注。<\/li>\n<\/ul>", "sec3_html": "<h3>《周南·关雎》<\/h3>\n<ul>\n<li><strong>关关<\/strong>：象声词，形容雌雄水鸟彼此应和的鸣叫声。<\/li>\n<li><strong>雎鸠（jū jiū）<\/strong>：一种水鸟（今多认为即鱼鹰/鹗），相传雌雄形影相随、情感专一。<\/li>\n<li><strong>窈窕（yǎo tiǎo）<\/strong>：幽闲静美、体态仪容美好。<strong>淑女<\/strong>：温柔美好的女子。<\/li>\n<li><strong>好逑（hǎo qiú）<\/strong>：“好”读 hǎo，美好；“逑”通“仇（qiú）”，配偶、伴侣。<\/li>\n<li><strong>参差（cēn cī）<\/strong>：长短不齐的样子。<\/li>\n<li><strong>荇菜（xìng cài）<\/strong>：一种生于浅水中的水草，嫩叶可食，古代亦用于祭祀。<\/li>\n<li><strong>流之 / 采之 / 芼（mào）之<\/strong>：<code>流<\/code> 通“求”，顺着水流捞取；<code>采<\/code>，采摘；<code>芼<\/code>，挑选择取（一说烹煮调和）。三个动词层层推进，暗写女子劳作时灵动的身姿与追求者持续追随的目光。<\/li>\n<li><strong>寤寐（wù mèi）<\/strong>：<code>寤<\/code> 是醒着，<code>寐<\/code> 是睡着，“寤寐”即日夜、无论醒时梦里。<\/li>\n<li><strong>思服<\/strong>：思念、牵挂。“服”作思念解（一说语助词，无实义）。<\/li>\n<li><strong>悠哉悠哉<\/strong>：思念绵长无尽的样子（“悠”，长）。<\/li>\n<li><strong>辗转（zhǎn zhuǎn）反侧<\/strong>：睡不着觉，翻来覆去。<\/li>\n<li><strong>琴瑟友之 / 钟鼓乐（lè）之<\/strong>：<code>友<\/code>，亲近、相爱（意动用法，以琴瑟来亲近她）；<code>乐<\/code>，使……快乐（读 lè，使动用法）。琴瑟是室内小乐器，重在私密知音；钟鼓是成婚大典的盛大礼乐，暗含从暗恋走向迎娶的幻想与期盼。<\/li>\n<\/ul>\n<h3>《周南·桃夭》<\/h3>\n<ul>\n<li><strong>夭夭（yāo yāo）<\/strong>：少壮茂盛、生机勃勃的样子（注意此处不读 yāo 妖娆，而取柔嫩盛美之义；《诗经》另有“棘心夭夭”）。<\/li>\n<li><strong>灼灼（zhuó zhuó）<\/strong>：鲜明灿烂、如火灼眼的样子。<\/li>\n<li><strong>其华（huā）<\/strong>：<code>华<\/code> 即“花”的本字，古读 huā（或近 fū 音）。<\/li>\n<li><strong>之子<\/strong>：这位女子（“之”，这）。<\/li>\n<li><strong>于归<\/strong>：出嫁。古代女子以夫家为归宿，故称出嫁为“归”，“于”为动词词头，无实义。<\/li>\n<li><strong>宜<\/strong>：和睦、适宜、让……安顺妥帖。<strong>室家 / 家室 / 家人<\/strong>：为押韵而交替变调（<code>华/家<\/code> 押鱼部，<code>实/室<\/code> 押质部，<code>蓁/人<\/code> 押真部），同时涵盖居室、家庭与家族成员。<\/li>\n<li><strong>有蕡（fén）其实<\/strong>：<code>有<\/code> 为形容词词头；<code>蕡<\/code>，果实饱满繁盛的样子。<\/li>\n<li><strong>蓁蓁（zhēn zhēn）<\/strong>：树叶浓密繁茂的样子。<\/li>\n<\/ul>\n<h3>《郑风·子衿》<\/h3>\n<ul>\n<li><strong>子衿（jīn）<\/strong>：<code>子<\/code>，对对方的称呼（“你”）；<code>衿<\/code>，古代衣服的交领，这里指深青色的衣领（当时士子/青年常穿青领服饰）。<\/li>\n<li><strong>悠悠<\/strong>：忧思绵长、悬悬不绝的样子。<\/li>\n<li><strong>子宁（nìng）不嗣（sì）音<\/strong>：<code>宁<\/code>，难道、岂；<code>嗣<\/code>，接续、传递；<code>音<\/code>，音信、消息。意为“就算我没能去找你，难道你连个音信都不肯捎来吗？”<\/li>\n<li><strong>子佩（pèi）<\/strong>：佩玉上的青色系带（古代随身佩玉，以彩色丝带系于腰间）。<\/li>\n<li><strong>挑（tiāo）兮达（tà）兮<\/strong>：独行徘徊、往来张望、焦躁不安的样子（一说“挑达”为轻狂往来之貌，在痴等情人的语境里正体现坐立难安）。<\/li>\n<li><strong>城阙（què）<\/strong>：城门两旁的瞭望高台（登高才看得远）。<\/li>\n<li><strong>一日不见，如三月兮<\/strong>：千古名句。字面极浅，但从“三月”夸张的心理时间拉长感，把热恋等待中的度日如年写透了。<\/li>\n<\/ul>", "sec4_html": "<p>《诗经》作为中国最早的诗歌总集，最迷人的地方不是“讲道理”，而是它<strong>几乎不加修饰的现场感与音乐性<\/strong>。今晚这三首《国风》作品，正是先秦人最鲜活的情感写照：<\/p>\n<h3>1. 《关雎》：一场从水边凝望开始的心理长镜头<\/h3>\n<ul>\n<li><strong>第 1 章（起兴与心动）<\/strong>：诗人先写听觉与远景——河洲上水鸟“关关”地一唱一和，画面自然切到那位文静美好的姑娘，她正是心中最理想的伴侣。<\/li>\n<li><strong>第 2–3 章（相思与失眠）<\/strong>：镜头拉近到水面摇曳的荇菜，姑娘随着水流时左时右地采摘。看在眼里，牵挂就进了心里，发展成醒着也想、梦里也想，直到“求之不得”的夜晚，在床上翻来覆去睡不着觉（“辗转反侧”）。这里没有任何道德自责，只有极其坦荡的爱慕与失眠。<\/li>\n<li><strong>第 4–5 章（幻梦与礼乐）<\/strong>：睡不着怎么办？诗人开始在心里预演“求之而得”的幸福——先是安静地“琴瑟友之”（两人对坐弹琴倾诉），再升级为热闹盛大的“钟鼓乐之”（敲钟击鼓、风风光光迎娶）。全诗一唱三叹，把一个暗恋者的心绪从<strong>初见、沉沦、煎熬到白日梦<\/strong>完整地演了一遍。<\/li>\n<\/ul>\n<h3>2. 《桃夭》：春天里最明亮的婚礼祝词<\/h3>\n<p>这首诗只有短短 48 个字，却用<strong>花、果、叶<\/strong>三个画面把人的一生祝愿都写全了：<\/p>\n<ul>\n<li><strong>“桃之夭夭，灼灼其华”<\/strong>：初春桃花开得像火一样灿烂，映衬着新娘青春明艳的容颜，这是赞美她的<strong>当下之美<\/strong>；<\/li>\n<li><strong>“有蕡其实”<\/strong>：转眼写到枝头沉甸甸的桃实，祝福新婚夫妇<strong>子孙绵延、生活丰足<\/strong>；<\/li>\n<li><strong>“其叶蓁蓁”<\/strong>：最后落到浓密苍翠的桃叶，祝愿新娘进入夫家后，整个家族如大树繁叶般<strong>兴旺和睦、长久安宁<\/strong>。<\/li>\n<\/ul>\n<p>三章句式几乎一模一样，只换了几个意象词，却像婚礼上的合唱一样欢快明亮，越念越有节拍感。<\/p>\n<h3>3. 《子衿》：在城楼上等不到消息的小情绪<\/h3>\n<p>前两首是《周南》，节奏偏端庄温厚；一进《郑风》，语气立刻变得直白、热烈甚至带着点小脾气：<\/p>\n<ul>\n<li><strong>第 1–2 章（从物及人，又怨又盼）<\/strong>：看见那抹青青的衣领、青青的佩玉丝带，心里就绵绵密密地想念起来（“悠悠我心”→“悠悠我思”）。下一句特别像现代情侣闹别扭的口吻：<strong>“纵我不往，子宁不嗣音？”<\/strong>——就算我因为种种原因没去找你，你难道连一条消息都不发吗？再退一步，“纵我不往，子宁不来？”——你不发消息，难道自己不能主动来找我吗？<\/li>\n<li><strong>第 3 章（行动定格）<\/strong>：嘴上抱怨着，腿却已经诚实地走上了城门高台（“城阙”），在上面走来走去、伸长脖子张望（“挑兮达兮”），最后脱口而出那句穿越三千年的叹息：<strong>“一日不见，如三月兮。”<\/strong> 情绪从委屈试探推到极致的焦灼，戛然而止，余味无穷。<\/li>\n<\/ul>", "sec5_html": "<ol>\n<li><strong>读《诗经》的小窍门：“重章叠唱”与“赋、比、兴”<\/strong><\/li>\n<\/ol>\n<p>古人编排《诗经》讲究入乐歌唱，因此常用<strong>重章叠唱<\/strong>（同一段词反复唱几遍，每次只改动两三个同义或递进的字，如《桃夭》的“室家 / 家室 / 家人”，《关雎》的“流之 / 采之 / 芼之”），这不仅为了凑押韵，更是用微小的词句变化推进时间、空间和情绪强度。<\/p>\n<p>至于艺术手法，<strong>“兴（xìng）”<\/strong> 最值得留意——先言他物，以引起所咏之词（例如先写水鸟鸣叫、桃花盛开，再自然过渡到心中之人），让人的情绪与自然景物融成一体。<\/p>\n<ol>\n<li><strong>去滤镜读诗：剥掉汉代经学的说教附会<\/strong><\/li>\n<\/ol>\n<p>今天是“非儒家精选版”推送，顺带提一个很有趣的文献公案：到了汉代，《诗经》被奉为儒家“五经”之一，汉儒编的《毛诗序》为了证明每首诗都在“教化世人”，硬把《关雎》解释成赞美周文王“后妃之德”（劝妃子贤惠、不嫉妒），把热恋情歌《子衿》硬解释成“刺学校废也”（讽刺郑国乱世、青年不去学校读书——“青衿”后来才演变成书生代称）。<\/p>\n<p>直到宋代朱熹（《诗集传》）以及近现代学者（如闻一多、朱自清），才重新剥离这些迂腐附会，还给《诗经》原本的<strong>民间情歌与生命本真之美<\/strong>。若想对照古今注本，可在 <strong><a href=\"https://www.shidianguji.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">识典古籍<\/a><\/strong> 上同时检索《毛诗正义》与朱熹《诗集传》，亲自对比两种解读的巨大反差。<\/p>", "sec6_html": "<ol>\n<li><strong>关于“重章叠唱”的微调之美<\/strong>：<\/li>\n<\/ol>\n<p>《关雎》中采荇菜从“流之”到“采之”再到“芼之”，陪伴从“琴瑟友之”到“钟鼓乐之”；《子衿》中从“不嗣音”到“不来”。如果把其中任何一首删成只剩最后一章，会丢失什么感觉？这种“以轻微变化推进情绪”的表达方式，在现代歌曲、电影剪辑或写作里你见过哪些类似的运用？<\/p>\n<ol>\n<li><strong>关于“去滤镜读经典”<\/strong>：<\/li>\n<\/ol>\n<p>《子衿》原本是城楼上等恋人的炽热独白，却曾被汉儒硬解读成“讽刺学生逃课”；《关雎》本是“寤寐思服，辗转反侧”的相思失眠，也曾被解释成“歌颂后妃不妒忌”。在你的阅读或成长经历里，有没有哪篇古诗文或经典作品，是后来摆脱了标准答案/说教滤镜后，你才突然读懂它真正动人之处的？<\/p>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size
+    const themes = [
+      { id: "warm", label: "暖纸" },
+      { id: "light", label: "月白" },
+      { id: "dark", label: "夜间" },
+    ];
+    let themeIdx = Number(localStorage.getItem("history_study_theme_idx") || 0) % themes.length;
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("btn-theme").textContent = t.label;
+      localStorage.setItem("history_study_theme_idx", String(themeIdx));
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    document.getElementById("btn-theme").onclick = () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    };
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+            span.addEventListener("click", (ev) => {
+              const mark = ev.target.closest("mark.gloss");
+              if (mark && !document.body.classList.contains("hide-gloss")) {
+                showPopover(Number(mark.dataset.gid), ev);
+                return;
+              }
+              seekAndPlay(s.start);
+            });
+          }
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      popover.style.display = "block";
+      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动同步</span>
+            <button id="btn-copy-md" class="ctrl-btn">📋 复制为 Markdown 笔记</button>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        box.value = saved;
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制为 Markdown 笔记"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-20（周日）｜通识与本周复盘：《经典常谈》前四篇导读与上古文明原典</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn { color: #14161A; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-19.html">← 2026-12-19</a>
+          
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <button id="btn-theme" class="ctrl-btn">暖纸</button>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-20_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <article class="card">
+        <div class="hint-bar">
+          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+          <span>划过或点击虚线词可直接看注音</span>
+        </div>
+        <div id="source-note" class="source-note" style="display:none;"></div>
+        <div id="classical-root" class="classical-body"></div>
+      </article>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-20", "title": "2026-12-20（周日）｜通识与本周复盘：《经典常谈》前四篇导读与上古文明原典", "track": "通识", "source_notes_html": "", "blocks": [{"type": "heading", "text": "1. 《周易·系辞下》（第二章，呼应《说文解字》书契与《周易》变通观）", "start": 3.707, "end": 5.966}, {"type": "paragraph", "sentences": [{"text": "古者包羲氏之王天下也，仰则观象于天，俯则观法于地，观鸟兽之文与地之宜，近取诸身，远取诸物，于是始作八卦，以通神明之德，以类万物之情。", "start": 5.966, "end": 22.372}]}, {"type": "paragraph", "sentences": [{"text": "作结绳而为网罟，以佃以渔，盖取诸《离》。", "start": 22.372, "end": 27.173}, {"text": "包羲氏没，神农氏作，斫木为耜，揉木为耒，耒耨之利，以教天下，盖取诸《益》。", "start": 27.173, "end": 36.335}, {"text": "日中为市，致天下之民，聚天下之货，交易而退，各得其所，盖取诸《噬嗑》。", "start": 36.335, "end": 45.071}]}, {"type": "paragraph", "sentences": [{"text": "神农氏没，黄帝、尧、舜氏作，通其变，使民不倦，神而化之，使民宜之。", "start": 45.071, "end": 54.034}, {"text": "《易》穷则变，变则通，通则久。", "start": 54.034, "end": 57.869}, {"text": "是以自天佑之，吉无不利。", "start": 57.869, "end": 61.278}, {"text": "黄帝、尧、舜垂衣裳而天下治，盖取诸《乾》《坤》。", "start": 61.278, "end": 66.86}]}, {"type": "paragraph", "sentences": [{"text": "刳木为舟，剡木为楫，舟楫之利，以济不通，致远以利天下，盖取诸《涣》。", "start": 66.861, "end": 75.043}, {"text": "服牛乘马，引重致远，以利天下，盖取诸《随》。", "start": 75.043, "end": 80.554}, {"text": "重门击柝，以待暴客，盖取诸《豫》。", "start": 80.554, "end": 84.588}, {"text": "断木为杵，掘地为臼，杵臼之利，万民以济，盖取诸《小过》。", "start": 84.588, "end": 91.364}, {"text": "弦木为弧，剡木为矢，弧矢之利，以威天下，盖取诸《睽》。", "start": 91.364, "end": 98.14}]}, {"type": "paragraph", "sentences": [{"text": "上古穴居而野处，后世圣人易之以宫室，上栋下宇，以待风雨，盖取诸《大壮》。", "start": 98.139, "end": 106.861}, {"text": "古之葬者，厚衣之以薪，葬之中野，不封不树，丧期无数。", "start": 106.861, "end": 113.878}, {"text": "后世圣人易之以棺椁，盖取诸《大过》。", "start": 113.878, "end": 117.941}, {"text": "上古结绳而治，后世圣人易之以书契，百官以治，万民以察，盖取诸《夬》。", "start": 117.94, "end": 126.193}]}, {"type": "divider"}, {"type": "heading", "text": "2. 《尚书·虞书·尧典》（开篇“观象授时”段，呼应《尚书》上古档案源流）", "start": 126.193, "end": 129.133}, {"type": "paragraph", "sentences": [{"text": "曰若稽古，帝尧，曰放勋，钦、明、文、思、安安，允恭克让，光被四表，格于上下。", "start": 129.134, "end": 139.475}, {"text": "克明俊德，以亲九族。", "start": 139.474, "end": 142.5}, {"text": "九族既睦，平章百姓。", "start": 142.5, "end": 145.483}, {"text": "百姓昭明，协和万邦。", "start": 145.483, "end": 148.367}, {"text": "黎民于变时雍。", "start": 148.366, "end": 150.44}]}, {"type": "paragraph", "sentences": [{"text": "乃命羲和，钦若昊天，历象日月星辰，敬授民时。", "start": 150.44, "end": 156.52}, {"text": "分命羲仲，宅嵎夷，曰暘谷。", "start": 156.52, "end": 160.242}, {"text": "寅宾出日，平秩东作。", "start": 160.241, "end": 163.196}, {"text": "日中，星鸟，以殷仲春。", "start": 163.196, "end": 166.449}, {"text": "厥民析，鸟兽孳尾。", "start": 166.449, "end": 169.219}, {"text": "申命羲叔，宅南交，曰明都。", "start": 169.219, "end": 173.04}, {"text": "平秩南讹，敬致。", "start": 173.04, "end": 175.639}, {"text": "日永，星火，以正仲夏。", "start": 175.639, "end": 178.92}, {"text": "厥民因，鸟兽希革。", "start": 178.92, "end": 181.704}]}, {"type": "paragraph", "sentences": [{"text": "分命和仲，宅西，曰昧谷。", "start": 181.705, "end": 185.356}, {"text": "寅饯纳日，平秩西成。", "start": 185.355, "end": 188.366}, {"text": "宵中，星虚，以殷仲秋。", "start": 188.366, "end": 191.775}, {"text": "厥民夷，鸟兽毛毨。", "start": 191.776, "end": 194.589}, {"text": "申命和叔，宅朔方，曰幽都。", "start": 194.588, "end": 198.437}, {"text": "平在朔易。", "start": 198.438, "end": 200.171}, {"text": "日短，星昴，以正仲冬。", "start": 200.17, "end": 203.394}, {"text": "厥民隩，鸟兽氄毛。", "start": 203.395, "end": 206.108}]}, {"type": "paragraph", "sentences": [{"text": "帝曰：“咨！", "start": 206.108, "end": 207.997}, {"text": "汝羲暨和。", "start": 207.997, "end": 209.773}, {"text": "期三百有六旬有六日，以闰月定四时，成岁。", "start": 209.773, "end": 215.071}, {"text": "允厘百工，庶绩咸熙。”", "start": 215.071, "end": 217.969}]}, {"type": "divider"}], "glossary": [{"id": 0, "group": "《周易·系辞下》选段", "head": "包羲氏（páo xī shì / fú xī shì）", "explanation": "即伏羲氏。**王（wàng）天下**：称王治理天下（作动词用读 wàng）。", "terms": ["包羲氏（páo xī shì", "包羲氏"]}, {"id": 1, "group": "《周易·系辞下》选段", "head": "网罟（gǔ）", "explanation": "捕鱼捕鸟的网。**以佃（tián）以渔**：打猎和捕鱼（“佃”通“畋”）。", "terms": ["网罟"]}, {"id": 2, "group": "《周易·系辞下》选段", "head": "斫（zhuó）木为耜（sì），揉木为耒（lěi）", "explanation": "砍削木头做犁头（耜），弯曲木头做犁柄（耒）。**耒耨（nòu）**：耕地和除草的农具。", "terms": ["斫木为耜，揉木为耒", "斫木为耜", "揉木为耒"]}, {"id": 3, "group": "《周易·系辞下》选段", "head": "噬嗑（shì hé）", "explanation": "《周易》卦名（上离下震，象征咬合沟通、交易聚散）。", "terms": ["噬嗑"]}, {"id": 4, "group": "《周易·系辞下》选段", "head": "刳（kū）木为舟，剡（yǎn）木为楫（jí）", "explanation": "把大树干挖空做船，把木头削尖做船桨。", "terms": ["刳木为舟，剡木为楫", "刳木为舟", "剡木为楫"]}, {"id": 5, "group": "《周易·系辞下》选段", "head": "重（chóng）门击柝（tuò）", "explanation": "设置多层门户、敲木梆子打更巡夜，以防备盗贼（“暴客”）。", "terms": ["重门击柝"]}, {"id": 6, "group": "《周易·系辞下》选段", "head": "断木为杵（chǔ），掘地为臼（jiù）", "explanation": "用木棒和地穴舂米去壳。", "terms": ["断木为杵，掘地为臼", "断木为杵", "掘地为臼"]}, {"id": 7, "group": "《周易·系辞下》选段", "head": "弦木为弧，剡木为矢，盖取诸睽（kuí）", "explanation": "拉弦成弓、削木为箭以威慑敌患。“睽”，卦名，有乖违相克之象。", "terms": ["弦木为弧，剡木为矢，盖取诸睽", "弦木为弧", "剡木为矢", "盖取诸睽"]}, {"id": 8, "group": "《周易·系辞下》选段", "head": "厚衣（yì）之以薪", "explanation": "用柴草厚厚覆盖死者（“衣”作动词“覆盖”解，读 yì）。**不封不树**：不堆土成坟（封），也不种树作标记（树）。**棺椁（guǒ）**：内棺外椁（套在棺材外的大木匣）。", "terms": ["厚衣之以薪"]}, {"id": 9, "group": "《周易·系辞下》选段", "head": "书契", "explanation": "文字与刻契凭证。**盖取诸夬（guài）**：卦名，五阳决一阴，象征决断明察、防止欺诈。", "terms": ["书契"]}, {"id": 10, "group": "《尚书·尧典》选段", "head": "曰若稽（jī）古", "explanation": "古史发语词，意为“考察古代（的事迹）”。**放勋（fàng xūn）**：帝尧的名号。", "terms": ["曰若稽古"]}, {"id": 11, "group": "《尚书·尧典》选段", "head": "光被（pī）四表", "explanation": "光辉恩泽覆盖四方远地（“被”通“披”，读 pī）。**格于上下**：感通天地。", "terms": ["光被四表"]}, {"id": 12, "group": "《尚书·尧典》选段", "head": "平章百姓", "explanation": "辨明治理百官与各氏族的事务（上古“百姓”原指有姓氏的贵族百官，与下文“黎民”相对）。**黎民于（wū）变时雍**：万民于是感化而和睦。", "terms": ["平章百姓"]}, {"id": 13, "group": "《尚书·尧典》选段", "head": "钦若昊（hào）天", "explanation": "敬顺广大的上天（运行规律）。**历象**：推算历法、观测天象。", "terms": ["钦若昊天"]}, {"id": 14, "group": "《尚书·尧典》选段", "head": "宅嵎夷（yú yí），曰暘（yáng）谷", "explanation": "居住在东方的嵎夷，那地方叫旸谷（传说日出之处）。", "terms": ["宅嵎夷，曰暘谷", "宅嵎夷", "曰暘谷"]}, {"id": 15, "group": "《尚书·尧典》选段", "head": "寅（yín）宾出日，平秩（zhì）东作", "explanation": "恭敬迎接东升的太阳，按时安排春季耕作。“寅”，敬；“宾”，迎接；“平秩”，依次安排。", "terms": ["寅宾出日，平秩东作", "寅宾出日", "平秩东作"]}, {"id": 16, "group": "《尚书·尧典》选段", "head": "日中，星鸟，以殷（yīn）仲春", "explanation": "昼夜平分（春分），南方朱雀七宿黄昏见于正南，以此确定仲春。“殷”，正、确定。", "terms": ["日中，星鸟，以殷仲春", "日中", "星鸟", "以殷仲春"]}, {"id": 17, "group": "《尚书·尧典》选段", "head": "孳尾（zī wěi）", "explanation": "鸟兽交配繁殖。", "terms": ["孳尾"]}, {"id": 18, "group": "《尚书·尧典》选段", "head": "南讹（é）", "explanation": "夏季农作物生长化育之事。**星火**：东方苍龙七宿的心宿（大火星）黄昏见于正南。**希革**：鸟兽羽毛换新而稀疏。", "terms": ["南讹"]}, {"id": 19, "group": "《尚书·尧典》选段", "head": "昧谷", "explanation": "西方日落之处。**寅饯（jiàn）纳日**：恭送西落的太阳。**星虚**：北方玄武七宿的虚宿黄昏见于正南。**毛毨（xuǎn）**：鸟兽换上新的秋毛。", "terms": ["昧谷"]}, {"id": 20, "group": "《尚书·尧典》选段", "head": "朔方", "explanation": "北方。**幽都**：北方阴暗极远之地。**平在（zài）朔易**：考察安排冬季农事收尾与岁末更始。“在”，察。", "terms": ["朔方"]}, {"id": 21, "group": "《尚书·尧典》选段", "head": "星昴（mǎo）", "explanation": "西方白虎七宿的昴宿黄昏见于正南。**厥民隩（yù）**：百姓迁入室内避寒。**氄（rǒng）毛**：细软浓密的冬毛。", "terms": ["星昴"]}, {"id": 22, "group": "《尚书·尧典》选段", "head": "汝羲暨（jì）和", "explanation": "你们羲氏与和氏（“暨”，和、与）。", "terms": ["汝羲暨和"]}, {"id": 23, "group": "《尚书·尧典》选段", "head": "期（jī）三百有六旬有六日", "explanation": "一周年大约有三百六十六天（“期”，一周年，读 jī；“有”通“又”）。", "terms": ["期三百有六旬有六日"]}, {"id": 24, "group": "《尚书·尧典》选段", "head": "允厘百工，庶绩咸熙（xī）", "explanation": "切实治理好百官事务，各种政绩就都兴盛起来了。", "terms": ["允厘百工，庶绩咸熙", "允厘百工", "庶绩咸熙"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 20 日（星期日 · 北京时间 18:00 晚读）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>周日 · 通识与本周复盘<\/strong>（第 1 阶段 · 第 1 周收官日）<\/li>\n<li><strong>今晚篇目<\/strong>：<strong>朱自清《经典常谈》前 4 篇（《说文解字》《周易》《尚书》《诗经》）导读 ＋ 关联原典精读（《周易·系辞下》第二章选段、《尚书·虞书·尧典》选段）<\/strong><\/li>\n<li><strong>原文朗读音频<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-20_原文朗读.mp3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-20_原文朗读.mp3<\/a>（约 3 分 44 秒 · 温柔女声）<\/li>\n<li><strong>交互式听读网页<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-20.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-20.html<\/a>（在浏览器中打开即可逐句点读高亮）<\/li>\n<li><strong>语料来源说明<\/strong>：《经典常谈》全书未收录在本地 <code>texts/<\/code> 语料库中，阅读原著建议配合 <strong>微信读书<\/strong> 或 <strong><a href=\"https://www.shidianguji.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">识典古籍<\/a><\/strong>；下文两段关联古籍原文均取自本地语料库（<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/双语数据/易传/系辞传下/第二章/source.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">易传/系辞传下/第二章<\/a> 与 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/古文原文/尚书/虞书/尧典/text.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">尚书/虞书/尧典<\/a>）。<\/li>\n<li><strong>预计用时（35–50 分钟）<\/strong>：<\/li>\n<li><strong>15 min<\/strong>：借助注音与注释读完两段上古原典（文明演进史 + 观象授时历法档案）；<\/li>\n<li><strong>15–20 min<\/strong>：通读「《经典常谈》前四篇核心脉络导读」与「背景小贴士」，搭起文字学、易学、史学与诗学的常识坐标；<\/li>\n<li><strong>10 min<\/strong>：利用文末复盘清单与 2 个思考题完成第 1 周小结。<\/li>\n<\/ul>", "sec3_html": "<h3>《周易·系辞下》选段<\/h3>\n<ul>\n<li><strong>包羲氏（páo xī shì / fú xī shì）<\/strong>：即伏羲氏。<strong>王（wàng）天下<\/strong>：称王治理天下（作动词用读 wàng）。<\/li>\n<li><strong>网罟（gǔ）<\/strong>：捕鱼捕鸟的网。<strong>以佃（tián）以渔<\/strong>：打猎和捕鱼（“佃”通“畋”）。<\/li>\n<li><strong>斫（zhuó）木为耜（sì），揉木为耒（lěi）<\/strong>：砍削木头做犁头（耜），弯曲木头做犁柄（耒）。<strong>耒耨（nòu）<\/strong>：耕地和除草的农具。<\/li>\n<li><strong>噬嗑（shì hé）<\/strong>：《周易》卦名（上离下震，象征咬合沟通、交易聚散）。<\/li>\n<li><strong>刳（kū）木为舟，剡（yǎn）木为楫（jí）<\/strong>：把大树干挖空做船，把木头削尖做船桨。<\/li>\n<li><strong>重（chóng）门击柝（tuò）<\/strong>：设置多层门户、敲木梆子打更巡夜，以防备盗贼（“暴客”）。<\/li>\n<li><strong>断木为杵（chǔ），掘地为臼（jiù）<\/strong>：用木棒和地穴舂米去壳。<\/li>\n<li><strong>弦木为弧，剡木为矢，盖取诸睽（kuí）<\/strong>：拉弦成弓、削木为箭以威慑敌患。“睽”，卦名，有乖违相克之象。<\/li>\n<li><strong>厚衣（yì）之以薪<\/strong>：用柴草厚厚覆盖死者（“衣”作动词“覆盖”解，读 yì）。<strong>不封不树<\/strong>：不堆土成坟（封），也不种树作标记（树）。<strong>棺椁（guǒ）<\/strong>：内棺外椁（套在棺材外的大木匣）。<\/li>\n<li><strong>书契<\/strong>：文字与刻契凭证。<strong>盖取诸夬（guài）<\/strong>：卦名，五阳决一阴，象征决断明察、防止欺诈。<\/li>\n<\/ul>\n<h3>《尚书·尧典》选段<\/h3>\n<ul>\n<li><strong>曰若稽（jī）古<\/strong>：古史发语词，意为“考察古代（的事迹）”。<strong>放勋（fàng xūn）<\/strong>：帝尧的名号。<\/li>\n<li><strong>光被（pī）四表<\/strong>：光辉恩泽覆盖四方远地（“被”通“披”，读 pī）。<strong>格于上下<\/strong>：感通天地。<\/li>\n<li><strong>平章百姓<\/strong>：辨明治理百官与各氏族的事务（上古“百姓”原指有姓氏的贵族百官，与下文“黎民”相对）。<strong>黎民于（wū）变时雍<\/strong>：万民于是感化而和睦。<\/li>\n<li><strong>钦若昊（hào）天<\/strong>：敬顺广大的上天（运行规律）。<strong>历象<\/strong>：推算历法、观测天象。<\/li>\n<li><strong>宅嵎夷（yú yí），曰暘（yáng）谷<\/strong>：居住在东方的嵎夷，那地方叫旸谷（传说日出之处）。<\/li>\n<li><strong>寅（yín）宾出日，平秩（zhì）东作<\/strong>：恭敬迎接东升的太阳，按时安排春季耕作。“寅”，敬；“宾”，迎接；“平秩”，依次安排。<\/li>\n<li><strong>日中，星鸟，以殷（yīn）仲春<\/strong>：昼夜平分（春分），南方朱雀七宿黄昏见于正南，以此确定仲春。“殷”，正、确定。<\/li>\n<li><strong>孳尾（zī wěi）<\/strong>：鸟兽交配繁殖。<\/li>\n<li><strong>南讹（é）<\/strong>：夏季农作物生长化育之事。<strong>星火<\/strong>：东方苍龙七宿的心宿（大火星）黄昏见于正南。<strong>希革<\/strong>：鸟兽羽毛换新而稀疏。<\/li>\n<li><strong>昧谷<\/strong>：西方日落之处。<strong>寅饯（jiàn）纳日<\/strong>：恭送西落的太阳。<strong>星虚<\/strong>：北方玄武七宿的虚宿黄昏见于正南。<strong>毛毨（xuǎn）<\/strong>：鸟兽换上新的秋毛。<\/li>\n<li><strong>朔方<\/strong>：北方。<strong>幽都<\/strong>：北方阴暗极远之地。<strong>平在（zài）朔易<\/strong>：考察安排冬季农事收尾与岁末更始。“在”，察。<\/li>\n<li><strong>星昴（mǎo）<\/strong>：西方白虎七宿的昴宿黄昏见于正南。<strong>厥民隩（yù）<\/strong>：百姓迁入室内避寒。<strong>氄（rǒng）毛<\/strong>：细软浓密的冬毛。<\/li>\n<li><strong>汝羲暨（jì）和<\/strong>：你们羲氏与和氏（“暨”，和、与）。<\/li>\n<li><strong>期（jī）三百有六旬有六日<\/strong>：一周年大约有三百六十六天（“期”，一周年，读 jī；“有”通“又”）。<\/li>\n<li><strong>允厘百工，庶绩咸熙（xī）<\/strong>：切实治理好百官事务，各种政绩就都兴盛起来了。<\/li>\n<\/ul>", "sec4_html": "<h3>第一部分：《经典常谈》前四篇核心脉络导读<\/h3>\n<p>朱自清先生在 1942 年写下《经典常谈》，初衷是给中等以上程度、没有时间啃枯燥经注的现代读者搭一座<strong>“不装腔作势”的古典通识桥梁<\/strong>。全书开篇前四篇，正好把中国文化最底层的<strong>文字、哲学、史书、诗歌<\/strong>四块基石一次讲透：<\/p>\n<ol>\n<li><strong>《说文解字》第一——汉字是怎么“画”出来又“拼”出来的？<\/strong><\/li>\n<\/ol>\n<ul>\n<li>东汉许慎《说文解字》是中国第一部系统分析字形与字源的字典，收字 9,353 个，分 540 部首。<\/li>\n<li>核心工具是<strong>“六书”<\/strong>：前四种是造字法——<strong>象形<\/strong>（画实物：日、月）、<strong>指事<\/strong>（加抽象符号：上、下、刃）、<strong>会意<\/strong>（拼合两个意思：止戈为武、人言为信）、<strong>形声<\/strong>（一半表意偏旁 + 一半表音偏旁，占汉字绝大多数，如江、河）；后两种是用字法——<strong>转注<\/strong>（同源分化互训）与<strong>假借<\/strong>（借同音字表新词，如“来”本义是小麦，借作来往之来）。<\/li>\n<li><strong>通识价值<\/strong>：懂得偏旁和假借，读先秦典籍时遇到“说/悦”“女/汝”“被/披”等通假字就不再死记硬背，而能听出古音相通的脉络。<\/li>\n<\/ul>\n<ol>\n<li><strong>《周易》第二——从占卜手册到“变化哲学”<\/strong><\/li>\n<\/ol>\n<ul>\n<li>《周易》原本不是哲学书，而是上古巫史用于占卜吉凶的书（“卜”是烧龟甲看裂纹，“筮”是用蓍草数算卦象）。八卦由阴（--）、阳（—）两爻组合而成，两两重叠为六十四卦，每卦有“卦辞”和六条“爻辞”。<\/li>\n<li>真正把占卜升华为哲学的是战国至汉初附在后面的十篇论文——<strong>《十翼》（《易传》）<\/strong>，其中就包括今晚原文里的《系辞传》。后人归纳“易”有三义：<strong>简易、变易、不易<\/strong>——表面现象千变万化（变易），背后有恒定法则（不易），最终化繁为简（简易）。<\/li>\n<\/ul>\n<ol>\n<li><strong>《尚书》第三——最早的政治档案与“真伪公案”<\/strong><\/li>\n<\/ol>\n<ul>\n<li>“尚书”意思是上古的书，其实是夏、商、周三代王室史官记录的<strong>君臣誓词、布告与档案汇编<\/strong>（如《盘庚》《牧誓》《尧典》），风格古奥佶屈聱牙，很多是后世史官追记润色的。<\/li>\n<li>朱自清重点梳理了历史上著名的<strong>今文、古文《尚书》公案<\/strong>：秦火之后，汉初老博士伏生凭记忆用当时隶书写出 28 篇（《今文尚书》）；后来据说从孔子旧宅墙壁里发现用战国古字写的本子（《古文尚书》），西晋永嘉之乱后散失；东晋梅赜献上的所谓《古文尚书》25 篇（含《大禹谟》等），经清代学者阎若璩等精密考据，证实是东晋人拼凑的<strong>伪书<\/strong>。<\/li>\n<\/ul>\n<ol>\n<li><strong>《诗经》第四——从“诗言志”到“六义”<\/strong><\/li>\n<\/ol>\n<ul>\n<li>结合昨夜我们精读的《关雎》《桃夭》《子衿》，朱自清用极清醒的现代眼光指出：《诗经》本来是西周至春秋的乐歌总集，分<strong>风<\/strong>（各地民谣/邦国乐歌）、<strong>雅<\/strong>（朝廷宴享乐歌）、<strong>颂<\/strong>（宗庙祭祀舞曲），加上<strong>赋、比、兴<\/strong>三种作法，合称“六义”。后世汉儒偏偏要把情歌硬往政治教化上套，读《诗经》最要紧的是还它“歌唱与抒情”的本来面目。<\/li>\n<\/ul>\n<h3>第二部分：今晚两段关联原典疏解<\/h3>\n<ol>\n<li><strong>《周易·系辞下》第二章：一部微型人类技术演进史<\/strong><\/li>\n<\/ol>\n<p>这段文字打破了“圣人只会讲道德”的刻板印象，用极硬核的视角写人类如何解决生存问题：<\/p>\n<ul>\n<li>伏羲观察天地鸟兽造出八卦符号，接着结网捕鱼打猎；<\/li>\n<li>神农氏发明犁铧耕田，又设集市互通有无；<\/li>\n<li>黄帝、尧、舜面对人口增多与社会复杂化，没有死守旧规矩，而是<strong>“通其变，使民不倦”<\/strong>——挖空木头做舟楫解决交通，驯服牛马运重物，设重门打更防盗贼，发明杵臼加工粮食，制造弓箭威慑冲突，从穴居改成盖房子，用棺椁取代乱葬，最后最关键一步：<strong>“上古结绳而治，后世圣人易之以书契，百官以治，万民以察”<\/strong>。文字与契约的诞生，使大规模社会协作成为可能。贯穿其中的只有一句话：<strong>“穷则变，变则通，通则久。”<\/strong><\/li>\n<\/ul>\n<ol>\n<li><strong>《尚书·尧典》观象授时：把权力建立在“精确历法”上<\/strong><\/li>\n<\/ol>\n<p>《尧典》虽然挂在帝尧名下（实际成文于战国时期，反映先秦史官的理想政治），却记录了一件极其硬核的事：<strong>古人如何通过观测黄昏南中天星象来校准一年四季？<\/strong><\/p>\n<p>尧派遣羲氏、和氏四位天文官分赴东南西北四方：<\/p>\n<ul>\n<li>春分昼夜平分，看黄昏南方出现<strong>朱雀星宿（星鸟）<\/strong>，指导春耕；<\/li>\n<li>夏至白天最长，看南方出现<strong>大火星（星火）<\/strong>，正值盛夏农忙；<\/li>\n<li>秋分夜晚平分，看南方出现<strong>虚宿<\/strong>，开始秋收；<\/li>\n<li>冬至白天最短，看南方出现<strong>昴宿<\/strong>，百姓入室避寒。<\/li>\n<\/ul>\n<p>最后尧总结：<strong>一周年约 366 天，必须靠设置闰月把阴历和四季对齐（“以闰月定四时，成岁”）<\/strong>，才能让天下生产秩序井然。古人所谓“敬天”，本质是敬畏自然周期并建立精准的公共历法基础设施。<\/p>", "sec5_html": "<ol>\n<li><strong>为什么《经典常谈》适合做“非儒家视角”的入门书？<\/strong><\/li>\n<\/ol>\n<p>朱自清虽然讲的是传统经典，但他受五四新文化运动与现代历史考据学训练极深。在这本书里，他不把《尚书》当神圣教条，而是坦率指出其中多有伪作与后人追记；不把《周易》神秘化，而是还原它从占卜走向哲学的历史过程；不把《诗经》讲成道德说教，而是肯定它的艺术与民间活力。推荐在 <strong>微信读书<\/strong> 搜索《经典常谈》精读这前四篇（每篇仅三五千字，阅读体验极佳）。<\/p>\n<ol>\n<li><strong>本周第 1 周学习复盘（2026-12-18 至 2026-12-20）<\/strong><\/li>\n<\/ol>\n<ul>\n<li><strong>已完成篇目<\/strong>：<\/li>\n<li>周五 · 子部（道家）：《老子》第 1–20 章（<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-18.md\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-18.md<\/a>）<\/li>\n<li>周六 · 集部（诗文）：《诗经》选读《周南·关雎》《周南·桃夭》《郑风·子衿》（<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-19.md\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-19.md<\/a>）<\/li>\n<li>周日 · 通识与复盘：《经典常谈》前 4 篇导读 + 《系辞下》《尧典》原典（本篇）<\/li>\n<li><strong>下周预告<\/strong>：本周五才启动晚读，史部线尚未轮到。明天 <strong>周一（12 月 21 日）<\/strong> 将正式开启史部主线——<strong>《世说新语》选读《言语第二》<\/strong>，看魏晋名士的犀利机锋与脱俗风度！<\/li>\n<li><strong>10 分钟轻量复盘建议<\/strong>（可按 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/reading_notes_template.md\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">reading_notes_template.md<\/a> 记在笔记中）：<\/li>\n<\/ul>\n<ol>\n<li>本周新记住哪 3 个古今异义词或生僻字（如：<code>口爽<\/code>、<code>于归<\/code>、<code>穷则变<\/code>、<code>平章百姓<\/code>）？<\/li>\n<li>本周最喜欢的一段话或一首诗是什么？<\/li>\n<li>每晚 30–50 分钟的节奏是否顺手？<\/li>\n<\/ol>", "sec6_html": "<ol>\n<li><strong>关于“技术演进与制度变迁”（《系辞下》第二章）<\/strong>：<\/li>\n<\/ol>\n<p>《系辞下》把八卦、网罟、耒耜、集市、舟楫、宫室、书契串成一条“穷则变，变则通，通则久”的文明升级链——每一次工具或契约方式的升级，都在解决上一步协作的瓶颈。回顾你所在行业近五年的变化，哪一次“书契/工具级的迭代”彻底改变了原来的协作效率与组织边界？<\/p>\n<ol>\n<li><strong>关于“文本真伪与独立判断”（《经典常谈·尚书》&amp; 本周三线串读）<\/strong>：<\/li>\n<\/ol>\n<p>无论是《尚书》里东晋人拼凑的伪《古文尚书》，还是汉儒为《诗经》强加的“后妃之德 / 讽刺逃学”滤镜，抑或《老子》第 18 章所警惕的“大道废，有仁义”，本周三条线似乎都在指向同一件事：<strong>不要轻信被层层转述包装后的权威定论，尽量回到第一手文本和客观事理本身。<\/strong> 在日常获取信息或做重要判断时，你通常用什么方法来验证自己看到的是“一手真象”而非“二手伪托”？<\/p>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size
+    const themes = [
+      { id: "warm", label: "暖纸" },
+      { id: "light", label: "月白" },
+      { id: "dark", label: "夜间" },
+    ];
+    let themeIdx = Number(localStorage.getItem("history_study_theme_idx") || 0) % themes.length;
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("btn-theme").textContent = t.label;
+      localStorage.setItem("history_study_theme_idx", String(themeIdx));
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    document.getElementById("btn-theme").onclick = () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    };
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+            span.addEventListener("click", (ev) => {
+              const mark = ev.target.closest("mark.gloss");
+              if (mark && !document.body.classList.contains("hide-gloss")) {
+                showPopover(Number(mark.dataset.gid), ev);
+                return;
+              }
+              seekAndPlay(s.start);
+            });
+          }
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      popover.style.display = "block";
+      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动同步</span>
+            <button id="btn-copy-md" class="ctrl-btn">📋 复制为 Markdown 笔记</button>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        box.value = saved;
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制为 Markdown 笔记"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>

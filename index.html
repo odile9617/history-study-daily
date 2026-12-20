@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日典籍晚读书架</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-title {
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .card-meta { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>📚 中国古代典籍 · 晚读交互书架</h1>
+    <div class="sub">点开任意一天的学习包，即可<strong>边看原文边听朗读</strong>（支持逐句同步高亮、点句跳播、难字注音弹窗与随笔记录）。</div>
+    <div class="grid">
+      <a class="card" href="./2026-12-20.html">
+              <div><span class="badge">通识</span></div>
+              <div class="card-title">2026-12-20（周日）｜通识与本周复盘：《经典常谈》前四篇导读与上古文明原典</div>
+              <div class="card-meta">2026-12-20 · 🎧 3 分 37 秒</div>
+            </a>
+<a class="card" href="./2026-12-19.html">
+              <div><span class="badge">集部</span></div>
+              <div class="card-title">2026-12-19（周六）｜《诗经》三首：从河洲初遇、灼灼于归到城阙独候</div>
+              <div class="card-meta">2026-12-19 · 🎧 1 分 17 秒</div>
+            </a>
+<a class="card" href="./2026-12-18.html">
+              <div><span class="badge">子部</span></div>
+              <div class="card-title">2026-12-18（周五）｜《老子》第 11–20 章：虚实之用、守静观复与反礼法锐评</div>
+              <div class="card-meta">2026-12-18 · 🎧 3 分 56 秒</div>
+            </a>
+    </div>
+  </div>
+</body>
+</html>
