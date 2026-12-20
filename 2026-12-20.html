@@ -778,8 +778,11 @@
           <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
           <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
           <div class="note-actions">
-            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动同步</span>
-            <button id="btn-copy-md" class="ctrl-btn">📋 复制为 Markdown 笔记</button>
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sync-sheet" class="ctrl-btn active">☁️ 同步到 Google 表格</button>
+              <button id="btn-copy-md" class="ctrl-btn">📋 复制 Markdown</button>
+            </div>
           </div>
         `;
         const box = document.getElementById("note-box");
@@ -788,12 +791,51 @@
           localStorage.setItem(storageKey, box.value);
           document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
         };
+        document.getElementById("btn-sync-sheet").onclick = async () => {
+          const btn = document.getElementById("btn-sync-sheet");
+          const status = document.getElementById("note-status");
+          const content = box.value.trim();
+          if (!content) {
+            status.textContent = "请先写点内容再同步";
+            return;
+          }
+          const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
+          if (!endpoint) {
+            status.textContent = "尚未配置 Google 表格同步地址";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "⏳ 同步中…";
+          status.textContent = "正在发送到 Google 表格…";
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                date: PACK.date,
+                title: PACK.title,
+                note: content,
+              }),
+            });
+            btn.textContent = "✓ 已同步";
+            status.textContent = "已发送到 Google 表格 · " + new Date().toLocaleTimeString();
+            setTimeout(() => {
+              btn.textContent = "☁️ 同步到 Google 表格";
+              btn.disabled = false;
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "☁️ 重试同步";
+            btn.disabled = false;
+            status.textContent = "发送失败，请检查网络或代理后重试";
+          }
+        };
         document.getElementById("btn-copy-md").onclick = async () => {
           const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
           try {
             await navigator.clipboard.writeText(md);
             document.getElementById("btn-copy-md").textContent = "✓ 已复制";
-            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制为 Markdown 笔记"), 1500);
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制 Markdown"), 1500);
           } catch {
             box.select();
             document.execCommand("copy");
