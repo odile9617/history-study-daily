@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-21（周一）｜《世说新语·言语第二》前 12 则：魏晋名士的机锋、胆识与童慧</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn { color: #14161A; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-20.html">← 2026-12-20</a>
+          
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <button id="btn-theme" class="ctrl-btn">暖纸</button>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-21_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <article class="card">
+        <div class="hint-bar">
+          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+          <span>划过或点击虚线词可直接看注音</span>
+        </div>
+        <div id="source-note" class="source-note" style="display:none;"></div>
+        <div id="classical-root" class="classical-body"></div>
+      </article>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-21", "title": "2026-12-21（周一）｜《世说新语·言语第二》前 12 则：魏晋名士的机锋、胆识与童慧", "track": "史部", "source_notes_html": "", "blocks": [{"type": "heading", "text": "1. 边文礼见袁奉高", "start": 4.83, "end": 7.074}, {"type": "paragraph", "sentences": [{"text": "边文礼见袁奉高，失次序。", "start": 7.074, "end": 10.27}, {"text": "奉高曰：“昔尧聘许由，面无怍色，先生何为颠倒衣裳？”", "start": 10.27, "end": 15.952}, {"text": "文礼答曰：“明府初临，尧德未彰，是以贱民颠倒衣裳耳。”", "start": 15.952, "end": 21.93}]}, {"type": "heading", "text": "2. 徐孺子月下论瞳", "start": 21.93, "end": 24.148}, {"type": "paragraph", "sentences": [{"text": "徐孺子年九岁，尝月下戏。", "start": 24.148, "end": 27.259}, {"text": "人语之曰：“若令月中无物，当极明邪？”", "start": 27.259, "end": 31.378}, {"text": "徐曰：“不然，譬如人眼中有瞳子，无此必不明。”", "start": 31.378, "end": 36.52}]}, {"type": "heading", "text": "3. 孔文举小时了了", "start": 36.52, "end": 38.693}, {"type": "paragraph", "sentences": [{"text": "孔文举年十岁，随父到洛。", "start": 38.693, "end": 41.704}, {"text": "时李元礼有盛名，为司隶校尉，诣门者皆俊才清称及中表亲戚乃通。", "start": 41.705, "end": 49.29}, {"text": "文举至门，谓吏曰：“我是李府君亲。”", "start": 49.29, "end": 53.281}, {"text": "既通，前坐。", "start": 53.281, "end": 55.241}, {"text": "元礼问曰：“君与仆有何亲？”", "start": 55.241, "end": 58.35}, {"text": "对曰：“昔先君仲尼与君先人伯阳，有师资之尊，是仆与君奕世为通好也。”", "start": 58.351, "end": 66.151}, {"text": "元礼及宾客莫不奇之。", "start": 66.151, "end": 69.035}, {"text": "太中大夫陈韪后至，人以其语语之。", "start": 69.034, "end": 73.31}, {"text": "韪曰：“小时了了，大未必佳！”", "start": 73.31, "end": 76.563}, {"text": "文举曰：“想君小时，必当了了！”", "start": 76.563, "end": 80.001}, {"text": "韪大踧踖。", "start": 80.0, "end": 81.733}]}, {"type": "heading", "text": "4. 孔融二子盗酒", "start": 81.733, "end": 83.75}, {"type": "paragraph", "sentences": [{"text": "孔文举有二子，大者六岁，小者五岁。", "start": 83.75, "end": 87.855}, {"text": "昼日父眠，小者床头盗酒饮之。", "start": 87.855, "end": 91.534}, {"text": "大儿谓曰：“何以不拜？”", "start": 91.534, "end": 94.077}, {"text": "答曰：“偷，那得行礼！”", "start": 94.077, "end": 96.833}]}, {"type": "heading", "text": "5. 覆巢之下，复有完卵乎", "start": 96.832, "end": 99.758}, {"type": "paragraph", "sentences": [{"text": "孔融被收，中外惶怖。", "start": 99.759, "end": 102.444}, {"text": "时融儿大者九岁，小者八岁。", "start": 102.443, "end": 105.582}, {"text": "二儿故琢钉戏，了无遽容。", "start": 105.582, "end": 108.791}, {"text": "融谓使者曰：“冀罪止于身，二儿可得全不？”", "start": 108.791, "end": 113.322}, {"text": "儿徐进曰：“大人岂见覆巢之下，复有完卵乎？”", "start": 113.322, "end": 118.224}, {"text": "寻亦收至。", "start": 118.224, "end": 119.801}]}, {"type": "heading", "text": "6. 陈元方答客难", "start": 119.801, "end": 121.946}, {"type": "paragraph", "sentences": [{"text": "颍川太守髡陈仲弓。", "start": 121.946, "end": 124.73}, {"text": "客有问元方：“府君何如？”", "start": 124.73, "end": 127.486}, {"text": "元方曰：“高明之君也。”", "start": 127.486, "end": 130.155}, {"text": "“足下家君何如？”", "start": 130.155, "end": 132.287}, {"text": "曰：“忠臣孝子也。”", "start": 132.287, "end": 134.702}, {"text": "客曰：“《易》称‘二人同心，其利断金；", "start": 134.702, "end": 141.051}, {"text": "同心之言，其臭如兰’。", "start": 141.051, "end": 145.341}, {"text": "何有高明之君而刑忠臣孝子者乎？”", "start": 141.051, "end": 145.341}, {"text": "元方曰：“足下言何其谬也！", "start": 145.341, "end": 148.55}, {"text": "故不相答。”", "start": 148.549, "end": 150.17}, {"text": "客曰：“足下但因伛为恭不能答。”", "start": 150.17, "end": 153.918}, {"text": "元方曰：“昔高宗放孝子孝己，尹吉甫放孝子伯奇，董仲舒放孝子符起。", "start": 153.919, "end": 161.407}, {"text": "唯此三君，高明之君；", "start": 161.406, "end": 166.662}, {"text": "唯此三子，忠臣孝子。”", "start": 166.662, "end": 168.296}, {"text": "客惭而退。", "start": 166.662, "end": 168.296}]}, {"type": "heading", "text": "7. 荀慈明内举不避亲", "start": 168.295, "end": 170.738}, {"type": "paragraph", "sentences": [{"text": "荀慈明与汝南袁阆相见，问颍川人士，慈明先及诸兄。", "start": 170.739, "end": 176.776}, {"text": "阆笑曰：“士但可因亲旧而已乎？”", "start": 176.776, "end": 180.737}, {"text": "慈明曰：“足下相难，依据者何经？”", "start": 180.737, "end": 184.475}, {"text": "阆曰：“方问国士，而及诸兄，是以尤之耳。”", "start": 184.474, "end": 189.431}, {"text": "慈明曰：“昔者祁奚内举不失其子，外举不失其讎，以为至公。", "start": 189.432, "end": 195.838}, {"text": "公旦《文王》之诗，不论尧、舜之德，而颂文、武者，亲亲之义也。", "start": 195.838, "end": 202.798}, {"text": "《春秋》之义，内其国而外诸夏。", "start": 202.798, "end": 206.122}, {"text": "且不爱其亲而爱他人者，不为悖德乎？”", "start": 206.122, "end": 210.595}]}, {"type": "heading", "text": "8. 祢衡击鼓与孔融救场", "start": 210.595, "end": 213.466}, {"type": "paragraph", "sentences": [{"text": "祢衡被魏武谪为鼓吏，正月半试鼓。", "start": 213.466, "end": 217.344}, {"text": "衡扬枹为《渔阳掺檛》，渊渊有金石声，四坐为之改容。", "start": 217.344, "end": 223.04}, {"text": "孔融曰：“祢衡罪同胥靡，不能发明王之梦。”", "start": 223.04, "end": 227.428}, {"text": "魏武惭而赦之。", "start": 227.427, "end": 229.545}]}, {"type": "heading", "text": "9. 庞士元访司马德操", "start": 229.545, "end": 232.045}, {"type": "paragraph", "sentences": [{"text": "南郡庞士元闻司马德操在颍川，故二千里候之。", "start": 232.045, "end": 237.414}, {"text": "至，遇德操采桑，士元从车中谓曰：“吾闻丈夫处世，当带金佩紫，焉有屈洪流之量，而执丝妇之事？”", "start": 237.415, "end": 247.926}, {"text": "德操曰：“子且下车！", "start": 247.926, "end": 250.637}, {"text": "子适知邪径之速，不虑失道之迷。", "start": 250.638, "end": 254.333}, {"text": "昔伯成耦耕，不慕诸侯之荣；", "start": 254.332, "end": 260.568}, {"text": "原宪桑枢，不易有官之宅。", "start": 260.568, "end": 266.236}, {"text": "何有坐则华屋，行则肥马，侍女数十，然后为奇？", "start": 260.568, "end": 266.236}, {"text": "此乃许、父所以慷慨，夷、齐所以长叹。", "start": 266.236, "end": 270.895}, {"text": "虽有窃秦之爵，千驷之富，不足贵也！”", "start": 270.895, "end": 275.298}, {"text": "士元曰：“仆生出边垂，寡见大义。", "start": 275.298, "end": 279.105}, {"text": "若不一叩洪钟，伐雷鼓，则不识其音响也。”", "start": 279.105, "end": 284.032}]}, {"type": "heading", "text": "10. 刘公干直谏曹丕", "start": 284.032, "end": 286.377}, {"type": "paragraph", "sentences": [{"text": "刘公干以失敬罹罪，文帝问曰：“卿何以不谨于文宪？”", "start": 286.378, "end": 291.904}, {"text": "桢答曰：“臣诚庸短，亦由陛下纲目不疏。”", "start": 291.903, "end": 296.505}]}, {"type": "heading", "text": "11. 钟毓钟会汗与不汗", "start": 296.506, "end": 299.077}, {"type": "paragraph", "sentences": [{"text": "钟毓、钟会少有令誉。", "start": 299.077, "end": 302.017}, {"text": "年十三，魏文帝闻之，语其父钟繇曰：“可令二子来。”", "start": 302.017, "end": 307.628}, {"text": "于是敕见。", "start": 307.628, "end": 309.176}, {"text": "毓面有汗，帝曰：“卿面何以汗？”", "start": 309.176, "end": 312.77}, {"text": "毓对曰：“战战惶惶，汗出如浆。”", "start": 312.77, "end": 316.321}, {"text": "复问会：“卿何以不汗？”", "start": 316.321, "end": 318.707}, {"text": "对曰：“战战栗栗，汗不敢出。”", "start": 318.707, "end": 321.946}]}, {"type": "heading", "text": "12. 钟毓兄弟偷药酒", "start": 321.946, "end": 324.219}, {"type": "paragraph", "sentences": [{"text": "钟毓兄弟小时，值父昼寝，因共偷服药酒。", "start": 324.436, "end": 329.301}, {"text": "其父时觉，且托寐以观之。", "start": 329.251, "end": 332.603}, {"text": "毓拜而后饮，会饮而不拜。", "start": 332.603, "end": 335.856}, {"text": "既而问毓何以拜，毓曰：“酒以成礼，不敢不拜。”", "start": 335.856, "end": 340.84}, {"text": "又问会何以不拜，会曰：“偷本非礼，所以不拜。”", "start": 340.84, "end": 345.712}]}, {"type": "divider"}], "glossary": [{"id": 0, "group": "第 1–5 则（机锋与孔门风骨）", "head": "怍色（zuò sè）", "explanation": "惭愧的神色。", "terms": ["怍色"]}, {"id": 1, "group": "第 1–5 则（机锋与孔门风骨）", "head": "颠倒衣裳", "explanation": "穿错衣服，形容仓促失措（典出《诗经·齐风·东方未明》）。**明府**：汉代对郡太守的尊称（袁阆曾任陈留太守，故边让如此称呼）。", "terms": ["颠倒衣裳"]}, {"id": 2, "group": "第 1–5 则（机锋与孔门风骨）", "head": "瞳子（tóng zǐ）", "explanation": "瞳孔、瞳仁。**极明邪（yé）**：“邪”通“耶”，句末疑问语气词。", "terms": ["瞳子"]}, {"id": 3, "group": "第 1–5 则（机锋与孔门风骨）", "head": "司隶校尉（sī lì xiào wèi）", "explanation": "东汉官名，负责纠察京师及周边诸郡百官，权位极重。", "terms": ["司隶校尉"]}, {"id": 4, "group": "第 1–5 则（机锋与孔门风骨）", "head": "诣门（yì mén）", "explanation": "登门拜访。**清称（chēng）**：清雅的声望、美誉。", "terms": ["诣门"]}, {"id": 5, "group": "第 1–5 则（机锋与孔门风骨）", "head": "中表亲戚", "explanation": "父亲姐妹之子（姑表）与母亲兄弟姐妹之子（舅表），泛指内外亲属。", "terms": ["中表亲戚"]}, {"id": 6, "group": "第 1–5 则（机锋与孔门风骨）", "head": "师资之尊", "explanation": "师徒之间的尊崇关系（孔融自称孔子后代，李膺为老子李耳同姓，孔子曾向老子问礼，故称“奕世通好”）。**奕世（yì shì）**：世世代代、累世。", "terms": ["师资之尊"]}, {"id": 7, "group": "第 1–5 则（机锋与孔门风骨）", "head": "小时了了（liǎo liǎo）", "explanation": "小时候聪明伶俐。**踧踖（cù jí）**：局促不安、羞愧窘迫的样子。", "terms": ["小时了了"]}, {"id": 8, "group": "第 1–5 则（机锋与孔门风骨）", "head": "那得（nǎ dé）", "explanation": "怎么能够、哪能。", "terms": ["那得"]}, {"id": 9, "group": "第 1–5 则（机锋与孔门风骨）", "head": "被收", "explanation": "被逮捕下狱。**惶怖（huáng bù）**：惶恐害怕。", "terms": ["被收"]}, {"id": 10, "group": "第 1–5 则（机锋与孔门风骨）", "head": "琢钉戏（zhuó dīng xì）", "explanation": "汉魏儿童以铁钉或钱币互相敲击的游戏。**了无遽容（jù róng）**：完全没有惊慌失措的神色（“了”，完全；“遽”，急迫惊恐）。", "terms": ["琢钉戏"]}, {"id": 11, "group": "第 1–5 则（机锋与孔门风骨）", "head": "冀（jì）", "explanation": "希望。**可得全不（fǒu）**：“不”通“否”，句末表疑问，“能保全吗？”。**寻**：不久、随即。", "terms": ["冀"]}, {"id": 12, "group": "第 6–9 则（名士辩才与处世格局）", "head": "髡（kūn）", "explanation": "古代一种剃去犯人头发、带有羞辱性的刑罚。", "terms": ["髡"]}, {"id": 13, "group": "第 6–9 则（名士辩才与处世格局）", "head": "其臭如兰（xiù）", "explanation": "香气像兰花一样（“臭”古义兼指香气与气味，读 xiù）。", "terms": ["其臭如兰"]}, {"id": 14, "group": "第 6–9 则（名士辩才与处世格局）", "head": "因伛为恭（yǔ）", "explanation": "趁着驼背顺势装作鞠躬行礼的样子（讽刺陈元方理屈辞穷还装作谦恭）。", "terms": ["因伛为恭"]}, {"id": 15, "group": "第 6–9 则（名士辩才与处世格局）", "head": "放", "explanation": "流放、放逐（高宗武丁放逐孝己、尹吉甫放逐伯奇、董仲舒放逐符起，皆为古来“明君贤父却误放孝子”之例）。", "terms": ["放"]}, {"id": 16, "group": "第 6–9 则（名士辩才与处世格局）", "head": "相难（nàn）", "explanation": "反驳、诘难。**尤之**：责怪他。", "terms": ["相难"]}, {"id": 17, "group": "第 6–9 则（名士辩才与处世格局）", "head": "祁奚（qí xī）", "explanation": "春秋晋国大夫，举荐人才“内不避亲，外不避仇”。**讎（chóu）**：同“仇”。", "terms": ["祁奚"]}, {"id": 18, "group": "第 6–9 则（名士辩才与处世格局）", "head": "悖德（bèi dé）", "explanation": "违背道德原则。", "terms": ["悖德"]}, {"id": 19, "group": "第 6–9 则（名士辩才与处世格局）", "head": "祢衡（mí héng）", "explanation": "东汉末名士，才华横溢而狂放傲物。**谪（zhé）**：贬官、处罚。", "terms": ["祢衡"]}, {"id": 20, "group": "第 6–9 则（名士辩才与处世格局）", "head": "扬枹（fú）", "explanation": "挥动鼓槌（“枹”作鼓槌解时读 fú）。**渔阳掺檛（càn zhuā）**：汉末著名鼓曲，音节悲壮激越。**四坐改容**：满座宾客神色大变。", "terms": ["扬枹"]}, {"id": 21, "group": "第 6–9 则（名士辩才与处世格局）", "head": "胥靡（xū mǐ）", "explanation": "古代以绳索相牵连服苦役的刑徒。**明王之梦**：商王武丁梦见圣人，在傅岩的胥靡中寻得傅说，拜为丞相。孔融借此反讽曹操气量不如商高宗，竟把奇才当苦役罚。", "terms": ["胥靡"]}, {"id": 22, "group": "第 6–9 则（名士辩才与处世格局）", "head": "带金佩紫", "explanation": "佩戴金印与紫色绶带，代指身居高官。**适知**：只知道。", "terms": ["带金佩紫"]}, {"id": 23, "group": "第 6–9 则（名士辩才与处世格局）", "head": "伯成耦耕（ǒu gēng）", "explanation": "尧时隐士伯成子高辞让诸侯之位，两人并肩耕田。**原宪桑枢（shū）**：孔子弟子原宪清贫，用桑木枝条做门轴。", "terms": ["伯成耦耕"]}, {"id": 24, "group": "第 6–9 则（名士辩才与处世格局）", "head": "窃秦之爵", "explanation": "暗指吕不韦窃取秦国相邦高爵。**千驷之富**：指齐景公拥有四千匹马的巨富。**边垂**：同“边陲”，边远之地。", "terms": ["窃秦之爵"]}, {"id": 25, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "罹罪（lí zuì）", "explanation": "触犯法令而获罪。**文宪**：法律制度与朝廷礼法。", "terms": ["罹罪"]}, {"id": 26, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "纲目不疏", "explanation": "比喻法网过密、不够宽容（出自《老子》“天网恢恢，疏而不失”之反意，刘桢委婉讽刺曹丕严苛）。", "terms": ["纲目不疏"]}, {"id": 27, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "钟毓（yù） / 钟繇（yáo）", "explanation": "曹魏名臣钟繇之二子钟毓、钟会。**令誉**：美好的名声。", "terms": ["钟毓", "钟繇"]}, {"id": 28, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "敕见（chì jiàn）", "explanation": "奉皇帝诏命晋见。", "terms": ["敕见"]}, {"id": 29, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "战战栗栗", "explanation": "形容因敬畏而浑身发抖（“栗”比“惶”更进一步，连汗都吓得不敢流出）。", "terms": ["战战栗栗"]}, {"id": 30, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "值", "explanation": "适逢、遇到。**托寐（tuō mèi）**：假装睡着。", "terms": ["值"]}, {"id": 31, "group": "第 10–12 则（曹魏父子与法礼之辩）", "head": "酒以成礼", "explanation": "酒是用来辅助完成礼仪的。", "terms": ["酒以成礼"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 21 日（星期一 · 北京时间 18:00 晚读）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>史部 · 历史与人物<\/strong>（周一 / 周四，非儒家精选版）<\/li>\n<li><strong>当前进度<\/strong>：第 1 阶段 · 第 1 周（史部接续上周完成子部、集部、通识后，今晚正式开启史部开篇）<\/li>\n<li><strong>今晚篇目<\/strong>：<strong>《世说新语·言语第二》（精选前 12 则）<\/strong>（第 1 周史部规划为《言语第二》《文学第四》，本周四将继续推送《文学第四》）<\/li>\n<li><strong>原文朗读音频<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-21_原文朗读.mp3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-21_原文朗读.mp3<\/a><\/li>\n<li><strong>交互式听读网页<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-21.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-21.html<\/a>（点击原文句子即可同步跳转或点读高亮）<\/li>\n<li><strong>本地语料来源<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/古文原文/世说新语/言语/text.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">世说新语/言语/text.txt<\/a> 与 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/双语数据/世说新语/言语/bitext.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">bitext.txt<\/a><\/li>\n<li><strong>预计用时（35–50 分钟）<\/strong>：<\/li>\n<li><strong>15–20 min<\/strong>：配合朗读音频与注音注释，通读前 12 则原文，体会对话里的气口与反转；<\/li>\n<li><strong>10–15 min<\/strong>：阅读「白话脉络串讲」与「背景小贴士」，看懂汉末魏初士人阶层的精神气象；<\/li>\n<li><strong>10–15 min<\/strong>：结合文末 2 个启发思考题写几句批注。<\/li>\n<\/ul>", "sec3_html": "<h3>第 1–5 则（机锋与孔门风骨）<\/h3>\n<ul>\n<li><strong>怍色（zuò sè）<\/strong>：惭愧的神色。<\/li>\n<li><strong>颠倒衣裳<\/strong>：穿错衣服，形容仓促失措（典出《诗经·齐风·东方未明》）。<strong>明府<\/strong>：汉代对郡太守的尊称（袁阆曾任陈留太守，故边让如此称呼）。<\/li>\n<li><strong>瞳子（tóng zǐ）<\/strong>：瞳孔、瞳仁。<strong>极明邪（yé）<\/strong>：“邪”通“耶”，句末疑问语气词。<\/li>\n<li><strong>司隶校尉（sī lì xiào wèi）<\/strong>：东汉官名，负责纠察京师及周边诸郡百官，权位极重。<\/li>\n<li><strong>诣门（yì mén）<\/strong>：登门拜访。<strong>清称（chēng）<\/strong>：清雅的声望、美誉。<\/li>\n<li><strong>中表亲戚<\/strong>：父亲姐妹之子（姑表）与母亲兄弟姐妹之子（舅表），泛指内外亲属。<\/li>\n<li><strong>师资之尊<\/strong>：师徒之间的尊崇关系（孔融自称孔子后代，李膺为老子李耳同姓，孔子曾向老子问礼，故称“奕世通好”）。<strong>奕世（yì shì）<\/strong>：世世代代、累世。<\/li>\n<li><strong>小时了了（liǎo liǎo）<\/strong>：小时候聪明伶俐。<strong>踧踖（cù jí）<\/strong>：局促不安、羞愧窘迫的样子。<\/li>\n<li><strong>那得（nǎ dé）<\/strong>：怎么能够、哪能。<\/li>\n<li><strong>被收<\/strong>：被逮捕下狱。<strong>惶怖（huáng bù）<\/strong>：惶恐害怕。<\/li>\n<li><strong>琢钉戏（zhuó dīng xì）<\/strong>：汉魏儿童以铁钉或钱币互相敲击的游戏。<strong>了无遽容（jù róng）<\/strong>：完全没有惊慌失措的神色（“了”，完全；“遽”，急迫惊恐）。<\/li>\n<li><strong>冀（jì）<\/strong>：希望。<strong>可得全不（fǒu）<\/strong>：“不”通“否”，句末表疑问，“能保全吗？”。<strong>寻<\/strong>：不久、随即。<\/li>\n<\/ul>\n<h3>第 6–9 则（名士辩才与处世格局）<\/h3>\n<ul>\n<li><strong>髡（kūn）<\/strong>：古代一种剃去犯人头发、带有羞辱性的刑罚。<\/li>\n<li><strong>其臭如兰（xiù）<\/strong>：香气像兰花一样（“臭”古义兼指香气与气味，读 xiù）。<\/li>\n<li><strong>因伛为恭（yǔ）<\/strong>：趁着驼背顺势装作鞠躬行礼的样子（讽刺陈元方理屈辞穷还装作谦恭）。<\/li>\n<li><strong>放<\/strong>：流放、放逐（高宗武丁放逐孝己、尹吉甫放逐伯奇、董仲舒放逐符起，皆为古来“明君贤父却误放孝子”之例）。<\/li>\n<li><strong>相难（nàn）<\/strong>：反驳、诘难。<strong>尤之<\/strong>：责怪他。<\/li>\n<li><strong>祁奚（qí xī）<\/strong>：春秋晋国大夫，举荐人才“内不避亲，外不避仇”。<strong>讎（chóu）<\/strong>：同“仇”。<\/li>\n<li><strong>悖德（bèi dé）<\/strong>：违背道德原则。<\/li>\n<li><strong>祢衡（mí héng）<\/strong>：东汉末名士，才华横溢而狂放傲物。<strong>谪（zhé）<\/strong>：贬官、处罚。<\/li>\n<li><strong>扬枹（fú）<\/strong>：挥动鼓槌（“枹”作鼓槌解时读 fú）。<strong>渔阳掺檛（càn zhuā）<\/strong>：汉末著名鼓曲，音节悲壮激越。<strong>四坐改容<\/strong>：满座宾客神色大变。<\/li>\n<li><strong>胥靡（xū mǐ）<\/strong>：古代以绳索相牵连服苦役的刑徒。<strong>明王之梦<\/strong>：商王武丁梦见圣人，在傅岩的胥靡中寻得傅说，拜为丞相。孔融借此反讽曹操气量不如商高宗，竟把奇才当苦役罚。<\/li>\n<li><strong>带金佩紫<\/strong>：佩戴金印与紫色绶带，代指身居高官。<strong>适知<\/strong>：只知道。<\/li>\n<li><strong>伯成耦耕（ǒu gēng）<\/strong>：尧时隐士伯成子高辞让诸侯之位，两人并肩耕田。<strong>原宪桑枢（shū）<\/strong>：孔子弟子原宪清贫，用桑木枝条做门轴。<\/li>\n<li><strong>窃秦之爵<\/strong>：暗指吕不韦窃取秦国相邦高爵。<strong>千驷之富<\/strong>：指齐景公拥有四千匹马的巨富。<strong>边垂<\/strong>：同“边陲”，边远之地。<\/li>\n<\/ul>\n<h3>第 10–12 则（曹魏父子与法礼之辩）<\/h3>\n<ul>\n<li><strong>罹罪（lí zuì）<\/strong>：触犯法令而获罪。<strong>文宪<\/strong>：法律制度与朝廷礼法。<\/li>\n<li><strong>纲目不疏<\/strong>：比喻法网过密、不够宽容（出自《老子》“天网恢恢，疏而不失”之反意，刘桢委婉讽刺曹丕严苛）。<\/li>\n<li><strong>钟毓（yù） / 钟繇（yáo）<\/strong>：曹魏名臣钟繇之二子钟毓、钟会。<strong>令誉<\/strong>：美好的名声。<\/li>\n<li><strong>敕见（chì jiàn）<\/strong>：奉皇帝诏命晋见。<\/li>\n<li><strong>战战栗栗<\/strong>：形容因敬畏而浑身发抖（“栗”比“惶”更进一步，连汗都吓得不敢流出）。<\/li>\n<li><strong>值<\/strong>：适逢、遇到。<strong>托寐（tuō mèi）<\/strong>：假装睡着。<\/li>\n<li><strong>酒以成礼<\/strong>：酒是用来辅助完成礼仪的。<\/li>\n<\/ul>", "sec4_html": "<p>《世说新语》由南朝宋临川王刘义庆组织编撰，专记东汉末至东晋两百余年间士大夫的言行风貌。它不是正史编年，却比正史更生动地拍下了<strong>那个时代人的精神切片<\/strong>。全书三十六门，第一门《德行》偏端庄，第二门《言语》立刻锋芒毕露——<strong>“言语”不是闲聊，而是生死关头、尊卑之间、才学交锋时的精神武器。<\/strong><\/p>\n<p>今晚选读的前 12 则按时代顺序（东汉末 → 曹魏初），大致可串成四组看点：<\/p>\n<h3>1. 嘴上的功夫，实质是“不卑不亢”的胆气（第 1、3、8、10 则）<\/h3>\n<ul>\n<li><strong>第 1 则<\/strong>：寒门才子边让见到大名士袁阆，紧张得穿错了衣裳。袁阆拿“尧聘许由”调侃他不够从容；边让反应极快，反手一将：“那是因为您刚上任，还没展现出尧那样的德行，才让我慌张啊！”一句话把尴尬顶了回去。<\/li>\n<li><strong>第 3 则<\/strong>：十岁的孔融去见声望如日中天的李膺，硬靠“我祖先孔子拜过您祖先老子当老师”攀上世交。名士陈韪酸溜溜地说“小时了了，大未必佳”，孔融立刻回敬：“那您小时候一定非常聪明吧！”——把对方的讽刺原封不动变成自嘲。<\/li>\n<li><strong>第 8 则<\/strong>：祢衡被曹操故意贬为鼓吏羞辱，他在正月宴会上故意裸衣击鼓，敲出金石震裂的《渔阳掺檛》，让满场宾客惊骇；孔融顺势借“商王武丁提拔胥靡”的典故给曹操台阶，既保住了祢衡性命，又狠狠嘲讽了曹操的狭隘。<\/li>\n<li><strong>第 10 则<\/strong>：刘桢对曹丕失敬获罪，曹丕质问他为何不守法纪，刘桢答得滴水不漏：“确实是我平庸粗疏，但也是因为陛下您的法网太密不透风啊！”——在君权面前仍保留一分读书人的倔强。<\/li>\n<\/ul>\n<h3>2. 童真与生死：从“偷酒行不行礼”到“覆巢之下”（第 2、4、5、11、12 则）<\/h3>\n<ul>\n<li><strong>第 2 则<\/strong>：九岁的徐孺子在月下反驳“月亮里没东西才最亮”，拿“眼睛里有黑瞳仁才能看见东西”作类比，思辨灵光一闪。<\/li>\n<li><strong>第 4、5 则<\/strong>与 <strong>第 11、12 则<\/strong>形成绝妙的跨代对照！<\/li>\n<li><strong>偷酒对照<\/strong>：孔融的两个小儿子（6 岁、5 岁）偷喝床头酒，大的问“怎么不行礼”，小的理直气壮：“偷，哪能行礼！”——到了魏初钟毓、钟会（第 12 则），哥哥钟毓偷酒先拜，说是“酒以成礼”；弟弟钟会不拜，理由和孔家小儿一模一样：“偷本来就不合礼，拜什么拜！”同样是“偷酒”，一个看重<strong>形式上的自洽<\/strong>（孔融小儿、钟会），一个看重<strong>场合的敬意<\/strong>（钟毓），高下性格瞬间立判。<\/li>\n<li><strong>生死与面君对照<\/strong>：孔融被捕时，九岁和八岁的儿子照样玩游戏，平静地说出千古名句<strong>“大人岂见覆巢之下，复有完卵乎”<\/strong>；而钟毓兄弟十三岁面见曹丕时，一个汗流浃背、一个吓得不敢出汗，机变背后已透出曹魏政治高压下“小心求生”的士风转向。<\/li>\n<\/ul>\n<h3>3. 逻辑辩论与价值抉择（第 6、7、9 则）<\/h3>\n<ul>\n<li><strong>第 6、7 则<\/strong>展示了汉末名士极强的<strong>归谬法（以子之矛攻子之盾）<\/strong>与引经据典能力：陈元方用历史上高宗、尹吉甫等圣君放逐孝子的先例，破除客人“明君绝不会处罚孝子”的伪命题；荀爽用祁奚举贤，驳斥袁阆“推荐自家兄弟就是徇私”的指责。<\/li>\n<li><strong>第 9 则<\/strong>最见格局：年轻锐气的庞统坐着车，质问在桑树下摘叶子的隐士司马徽：“大丈夫不该追求高官厚禄吗，干吗干农妇的活？”司马徽一句话点醒他：<strong>“子适知邪径之速，不虑失道之迷。”<\/strong>——你只看到走捷径跑得快，却不想想方向错了怎么办？接着列举伯成、原宪，批评只知华屋肥马的俗套。庞统立刻折服自省，这正是魏晋名士“不唯官位论英雄”的价值源头。<\/li>\n<\/ul>", "sec5_html": "<ol>\n<li><strong>为什么《世说新语》归在史部/轶事脉络里，读起来却像段子集？<\/strong><\/li>\n<\/ol>\n<p>按照传统四库全书分类，《世说新语》其实属“子部小说家类”，但本学习规划把它放进<strong>史部线<\/strong>作为先秦史传前的热身，原因在于：<strong>正史写大人物在朝堂上的“定妆照”，而《世说新语》拍下了他们在私宅、宴席、危机与童年的“抓拍照”。<\/strong> 东汉末年经历党锢之祸、黄巾起义与军阀混战，儒家名教虚伪崩塌，士人开始张扬个性、重才情、重机智，这批汉末魏初人物的骨气，直接孕育了后来的魏晋风度。<\/p>\n<ol>\n<li><strong>《世说新语》背后的“隐形注解宝库”<\/strong><\/li>\n<\/ol>\n<p>阅读《世说新语》时，南朝梁代<strong>刘孝标<\/strong>所作的注几乎与正文齐名。刘孝标引用了四百多种现已失传的魏晋史书与别传，把《世说新语》里寥寥几十字段子背后的人物身世、结局全补了出来（例如第 5 则孔融二子被捕后皆遇害；第 11、12 则里一板一眼的哥哥钟毓后来善终，而绝顶聪明、桀骜不驯的弟弟钟会后来在伐蜀后谋反被杀）。若想看刘孝标原注，可上 <strong><a href=\"https://www.shidianguji.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">识典古籍<\/a><\/strong> 搜索《世说新语（刘孝标注）》。<\/p>", "sec6_html": "<ol>\n<li><strong>关于“偷酒行不行礼”（第 4、12 则）<\/strong>：<\/li>\n<\/ol>\n<p>同样是偷喝父亲的酒，钟毓选择“拜而后饮”（酒本身代表礼，即便偷喝也要保持形式敬意），钟会与孔融小儿子选择“不拜”（偷本身已违背规矩，再行礼反而是虚伪）。这两种看似相反的逻辑，哪一种更接近你做事的直觉？在现代生活或职场规则里，“明知越界还讲究体面程序”和“干脆利落承认自己不在规则内”，各自在什么情境下更有道理？<\/p>\n<ol>\n<li><strong>关于“邪径之速”与“失道之迷”（第 9 则）<\/strong>：<\/li>\n<\/ol>\n<p>司马徽对年轻的庞统说：<strong>“子适知邪径之速，不虑失道之迷。”<\/strong> 庞统此时二十来岁、急着建功立业（后来也确实因急功进取死于落凤坡）。在当下的工作选择、个人成长或技术路径上，你有没有经历过或观察到“抄近道走得飞快，事后却发现偏离了真正想去的方向”的时刻？<\/p>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size
+    const themes = [
+      { id: "warm", label: "暖纸" },
+      { id: "light", label: "月白" },
+      { id: "dark", label: "夜间" },
+    ];
+    let themeIdx = Number(localStorage.getItem("history_study_theme_idx") || 0) % themes.length;
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("btn-theme").textContent = t.label;
+      localStorage.setItem("history_study_theme_idx", String(themeIdx));
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    document.getElementById("btn-theme").onclick = () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    };
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+            span.addEventListener("click", (ev) => {
+              const mark = ev.target.closest("mark.gloss");
+              if (mark && !document.body.classList.contains("hide-gloss")) {
+                showPopover(Number(mark.dataset.gid), ev);
+                return;
+              }
+              seekAndPlay(s.start);
+            });
+          }
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      popover.style.display = "block";
+      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="sync-token" style="font-size:12px;color:var(--muted);white-space:nowrap;">🔑 同步口令</label>
+            <input id="sync-token" type="password" placeholder="仅自己同步时填一次，自动存在本机浏览器" style="flex:1;min-width:160px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+          </div>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sync-sheet" class="ctrl-btn active">☁️ 同步到 Google 表格</button>
+              <button id="btn-copy-md" class="ctrl-btn">📋 复制 Markdown</button>
+            </div>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        const tokenInput = document.getElementById("sync-token");
+        const tokenKey = "history_study_sync_token";
+        box.value = saved;
+        tokenInput.value = localStorage.getItem(tokenKey) || "";
+        tokenInput.oninput = () => {
+          localStorage.setItem(tokenKey, tokenInput.value);
+        };
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-sync-sheet").onclick = async () => {
+          const btn = document.getElementById("btn-sync-sheet");
+          const status = document.getElementById("note-status");
+          const content = box.value.trim();
+          const token = tokenInput.value.trim();
+          if (!content) {
+            status.textContent = "请先写点内容再同步";
+            return;
+          }
+          if (!token) {
+            status.textContent = "请先输入同步口令";
+            tokenInput.focus();
+            return;
+          }
+          const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
+          if (!endpoint) {
+            status.textContent = "尚未配置 Google 表格同步地址";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "⏳ 同步中…";
+          status.textContent = "正在发送到 Google 表格…";
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                token: token,
+                date: PACK.date,
+                title: PACK.title,
+                note: content,
+              }),
+            });
+            btn.textContent = "✓ 已发送";
+            status.textContent = "已发送同步请求（口令正确才会写入表格）· " + new Date().toLocaleTimeString();
+            setTimeout(() => {
+              btn.textContent = "☁️ 同步到 Google 表格";
+              btn.disabled = false;
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "☁️ 重试同步";
+            btn.disabled = false;
+            status.textContent = "发送失败，请检查网络或代理后重试";
+          }
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制 Markdown"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    function syncStickyOffset() {
+      const topbar = document.querySelector(".topbar");
+      const panel = document.querySelector(".panel-sticky");
+      if (!topbar || !panel) return;
+      if (window.innerWidth <= 960) {
+        panel.style.top = "";
+        panel.style.maxHeight = "";
+        return;
+      }
+      const offset = topbar.offsetHeight + 14;
+      panel.style.top = offset + "px";
+      panel.style.maxHeight = `calc(100vh - ${offset + 16}px)`;
+    }
+    window.addEventListener("resize", syncStickyOffset);
+    syncStickyOffset();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>
