@@ -1,0 +1,6 @@
+# Only publish interactive HTML pages and MP3 read-aloud audio
+*.md
+*.timings.json
+*.m4a
+*.txt
+.DS_Store
