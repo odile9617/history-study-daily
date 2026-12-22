@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-22（周二）｜《老子》第 21–30 章：道法自然、知雄守雌与反兵强锐评</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn { color: #14161A; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-21.html">← 2026-12-21</a>
+          
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <button id="btn-theme" class="ctrl-btn">暖纸</button>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-22_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <article class="card">
+        <div class="hint-bar">
+          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+          <span>划过或点击虚线词可直接看注音</span>
+        </div>
+        <div id="source-note" class="source-note" style="display:none;"></div>
+        <div id="classical-root" class="classical-body"></div>
+      </article>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-22", "title": "2026-12-22（周二）｜《老子》第 21–30 章：道法自然、知雄守雌与反兵强锐评", "track": "子部", "source_notes_html": "本原文据本地开源库 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/古文原文/老子/道经\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">古文原文/老子/道经<\/a> 校对整理为通行简体标点。", "blocks": [{"type": "heading", "text": "第二十一章", "start": 4.148, "end": 5.782}, {"type": "paragraph", "sentences": [{"text": "孔德之容，惟道是从。", "start": 5.781, "end": 8.437}, {"text": "道之为物，惟恍惟惚。", "start": 8.438, "end": 11.137}, {"text": "惚兮恍兮，其中有象；", "start": 11.136, "end": 21.463}, {"text": "恍兮惚兮，其中有物；", "start": 21.463, "end": 25.412}, {"text": "窈兮冥兮，其中有精；", "start": 21.463, "end": 25.412}, {"text": "其精甚真，其中有信。", "start": 21.463, "end": 25.412}, {"text": "自今及古，其名不去，以阅众甫。", "start": 21.463, "end": 25.412}, {"text": "吾何以知众甫之状哉？", "start": 25.412, "end": 28.196}, {"text": "以此。", "start": 28.196, "end": 29.432}]}, {"type": "heading", "text": "第二十二章", "start": 29.432, "end": 31.08}, {"type": "paragraph", "sentences": [{"text": "曲则全，枉则直，洼则盈，敝则新，少则得，多则惑。", "start": 31.08, "end": 37.401}, {"text": "是以圣人抱一为天下式。", "start": 37.401, "end": 40.114}, {"text": "不自见，故明；", "start": 40.114, "end": 47.571}, {"text": "不自是，故彰；", "start": 47.571, "end": 50.966}, {"text": "不自伐，故有功；", "start": 47.571, "end": 50.966}, {"text": "不自矜，故长。", "start": 47.571, "end": 50.966}, {"text": "夫唯不争，故天下莫能与之争。", "start": 47.571, "end": 50.966}, {"text": "古之所谓“曲则全”者，岂虚言哉！", "start": 50.966, "end": 54.489}, {"text": "诚全而归之。", "start": 54.489, "end": 56.279}]}, {"type": "heading", "text": "第二十三章", "start": 56.278, "end": 57.968}, {"type": "paragraph", "sentences": [{"text": "希言自然。", "start": 57.969, "end": 59.588}, {"text": "故飘风不终朝，骤雨不终日。", "start": 59.588, "end": 62.969}, {"text": "孰为此者？", "start": 62.969, "end": 64.603}, {"text": "天地。", "start": 64.602, "end": 65.795}, {"text": "天地尚不能久，而况于人乎？", "start": 65.795, "end": 69.261}, {"text": "故从事于道者，同于道；", "start": 69.261, "end": 75.71}, {"text": "德者，同于德；", "start": 75.71, "end": 84.361}, {"text": "失者，同于失。", "start": 75.71, "end": 84.361}, {"text": "同于道者，道亦乐得之；", "start": 75.71, "end": 84.361}, {"text": "同于德者，德亦乐得之；", "start": 84.361, "end": 87.06}, {"text": "同于失者，失亦乐得之。", "start": 84.361, "end": 87.06}, {"text": "信不足焉，有不信焉。", "start": 84.361, "end": 87.06}]}, {"type": "heading", "text": "第二十四章", "start": 87.06, "end": 88.75}, {"type": "paragraph", "sentences": [{"text": "企者不立；", "start": 88.75, "end": 96.861}, {"text": "跨者不行；", "start": 96.861, "end": 102.159}, {"text": "自见者不明；", "start": 96.861, "end": 102.159}, {"text": "自是者不彰；", "start": 96.861, "end": 102.159}, {"text": "自伐者无功；", "start": 96.861, "end": 102.159}, {"text": "自矜者不长。", "start": 96.861, "end": 102.159}, {"text": "其在道也，曰余食赘形，物或恶之，故有道者不处。", "start": 96.861, "end": 102.159}]}, {"type": "heading", "text": "第二十五章", "start": 102.159, "end": 103.878}, {"type": "paragraph", "sentences": [{"text": "有物混成，先天地生，寂兮寥兮，独立而不改，周行而不殆，可以为天地母。", "start": 103.878, "end": 112.088}, {"text": "吾不知其名，强字之曰道，强为之名曰大。", "start": 112.088, "end": 116.733}, {"text": "大曰逝，逝曰远，远曰反。", "start": 116.733, "end": 120.099}, {"text": "故道大，天大，地大，人亦大。", "start": 120.099, "end": 123.991}, {"text": "域中有四大，而人居其一焉。", "start": 123.991, "end": 127.642}, {"text": "人法地，地法天，天法道，道法自然。", "start": 127.642, "end": 131.903}]}, {"type": "heading", "text": "第二十六章", "start": 131.903, "end": 133.579}, {"type": "paragraph", "sentences": [{"text": "重为轻根，静为躁君。", "start": 133.58, "end": 136.478}, {"text": "是以君子终日行不离辎重，虽有荣观，燕处超然，奈何万乘之主，而以身轻天下？", "start": 136.477, "end": 145.128}, {"text": "轻则失根，躁则失君。", "start": 145.128, "end": 147.898}]}, {"type": "heading", "text": "第二十七章", "start": 147.898, "end": 149.546}, {"type": "paragraph", "sentences": [{"text": "善行，无辙迹；", "start": 149.545, "end": 161.065}, {"text": "善言，无瑕谪；", "start": 161.065, "end": 166.733}, {"text": "善数，不用筹策；", "start": 161.065, "end": 166.733}, {"text": "善闭，无关楗而不可开；", "start": 161.065, "end": 166.733}, {"text": "善结，无绳约而不可解。", "start": 161.065, "end": 166.733}, {"text": "是以圣人常善救人，故无弃人；", "start": 161.065, "end": 166.733}, {"text": "常善救物，故无弃物。", "start": 166.733, "end": 168.324}, {"text": "是谓袭明。", "start": 166.733, "end": 168.324}, {"text": "故善人者，不善人之师；", "start": 168.324, "end": 173.182}, {"text": "不善人者，善人之资。", "start": 173.182, "end": 176.691}, {"text": "不贵其师，不爱其资，虽智大迷。", "start": 173.182, "end": 176.691}, {"text": "是谓要妙。", "start": 176.69, "end": 178.21}]}, {"type": "heading", "text": "第二十八章", "start": 178.21, "end": 179.858}, {"type": "paragraph", "sentences": [{"text": "知其雄，守其雌，为天下溪。", "start": 179.858, "end": 183.494}, {"text": "为天下溪，常德不离，复归于婴儿。", "start": 183.494, "end": 187.912}, {"text": "知其白，守其黑，为天下式。", "start": 187.912, "end": 191.534}, {"text": "为天下式，常德不忒，复归于无极。", "start": 191.534, "end": 195.936}, {"text": "知其荣，守其辱，为天下谷。", "start": 195.936, "end": 199.574}, {"text": "为天下谷，常德乃足，复归于朴。", "start": 199.574, "end": 203.807}, {"text": "朴散则为器，圣人用之，则为官长，故大制不割。", "start": 203.807, "end": 209.446}]}, {"type": "heading", "text": "第二十九章", "start": 209.446, "end": 211.136}, {"type": "paragraph", "sentences": [{"text": "将欲取天下而为之，吾见其不得已。", "start": 211.136, "end": 215.168}, {"text": "天下神器，不可为也，不可执也。", "start": 215.169, "end": 219.006}, {"text": "为者败之，执者失之。", "start": 219.006, "end": 221.804}, {"text": "是以圣人无为，故无败；", "start": 221.804, "end": 226.364}, {"text": "无执，故无失。", "start": 226.364, "end": 232.401}, {"text": "夫物或行或随；", "start": 226.364, "end": 232.401}, {"text": "或嘘或吹；", "start": 232.401, "end": 235.895}, {"text": "或强或羸；", "start": 232.401, "end": 235.895}, {"text": "或载或隳。", "start": 232.401, "end": 235.895}, {"text": "是以圣人去甚，去奢，去泰。", "start": 232.401, "end": 235.895}]}, {"type": "heading", "text": "第三十章", "start": 235.895, "end": 237.486}, {"type": "paragraph", "sentences": [{"text": "以道佐人主者，不以兵强天下。", "start": 237.486, "end": 240.98}, {"text": "其事好还。", "start": 240.98, "end": 242.628}, {"text": "师之所处，荆棘生焉。", "start": 242.628, "end": 245.512}, {"text": "大军之后，必有凶年。", "start": 245.511, "end": 248.054}, {"text": "善者果而已，不敢以取强。", "start": 248.054, "end": 251.065}, {"text": "果而勿矜，果而勿伐，果而勿骄。", "start": 251.065, "end": 255.099}, {"text": "果而不得已，果而勿强。", "start": 255.099, "end": 258.068}, {"text": "物壮则老，是谓不道，不道早已。", "start": 258.068, "end": 261.66}]}, {"type": "divider"}], "glossary": [{"id": 0, "group": "第 21–24 章", "head": "孔德之容", "explanation": "`孔`，大、深远。`容`，样貌、运作状态。", "terms": ["孔德之容"]}, {"id": 1, "group": "第 21–24 章", "head": "窈（yǎo）兮冥（míng）兮", "explanation": "幽深昏暗、难以目测的状态。", "terms": ["窈兮冥兮"]}, {"id": 2, "group": "第 21–24 章", "head": "众甫（fǔ）", "explanation": "万物之始、各种开端（`甫`，始也）。", "terms": ["众甫"]}, {"id": 3, "group": "第 21–24 章", "head": "曲则全，枉则直", "explanation": "委屈退让反而得以保全，弯曲暂忍反而能伸直。", "terms": ["曲则全，枉则直", "曲则全", "枉则直"]}, {"id": 4, "group": "第 21–24 章", "head": "自见（xiàn）", "explanation": "自我炫耀、显露（`见` 通“现”）。**自伐**：自我夸耀功劳。**自矜（jīn）**：自负傲慢。", "terms": ["自见"]}, {"id": 5, "group": "第 21–24 章", "head": "希言自然", "explanation": "少发号施令、顺应自然（`希`，少）。", "terms": ["希言自然"]}, {"id": 6, "group": "第 21–24 章", "head": "飘风", "explanation": "暴风、旋风。**不终朝（zhāo）**：刮不到一个早晨。", "terms": ["飘风"]}, {"id": 7, "group": "第 21–24 章", "head": "企（qǐ）者不立", "explanation": "踮起脚尖想站更高的人，反而站不稳。", "terms": ["企者不立"]}, {"id": 8, "group": "第 21–24 章", "head": "余食赘（zhuì）形", "explanation": "吃剩的饭、多余的肉瘤，引申为讨人厌的累赘。", "terms": ["余食赘形"]}, {"id": 9, "group": "第 25–27 章", "head": "寂兮寥（liáo）兮", "explanation": "`寂`，无声；`寥`，无形、空旷。", "terms": ["寂兮寥兮"]}, {"id": 10, "group": "第 25–27 章", "head": "周行而不殆（dài）", "explanation": "循环运行而不停息、没有衰竭危险。", "terms": ["周行而不殆"]}, {"id": 11, "group": "第 25–27 章", "head": "大曰逝（shì），逝曰远，远曰反", "explanation": "宏大而流转运行，运行至极远又返回本源（`反` 通“返”）。", "terms": ["大曰逝，逝曰远，远曰反", "大曰逝", "逝曰远", "远曰反"]}, {"id": 12, "group": "第 25–27 章", "head": "辎（zī）重", "explanation": "行军或远行时装载粮草、器械的车辆。", "terms": ["辎重"]}, {"id": 13, "group": "第 25–27 章", "head": "荣观", "explanation": "华美显赫的居所或景观。**燕处超然**：安居独处时保持超脱淡然。", "terms": ["荣观"]}, {"id": 14, "group": "第 25–27 章", "head": "万乘（shèng）之主", "explanation": "拥有万辆战车的大国君主。", "terms": ["万乘之主"]}, {"id": 15, "group": "第 25–27 章", "head": "无辙（zhé）迹", "explanation": "不留车轮压痕。**无瑕谪（xiá zhé）**：没有破绽和可挑剔的过失。", "terms": ["无辙迹"]}, {"id": 16, "group": "第 25–27 章", "head": "筹策", "explanation": "古代用来计数的竹木小棒。**关楗（jiàn）**：门闩（横为关，竖为楗）。", "terms": ["筹策"]}, {"id": 17, "group": "第 25–27 章", "head": "袭明", "explanation": "深藏不露、内敛含蓄的智慧（`袭`，隐藏、因循）。", "terms": ["袭明"]}, {"id": 18, "group": "第 28–30 章", "head": "常德不忒（tè）", "explanation": "恒久的德性不会出现差错或偏离。", "terms": ["常德不忒"]}, {"id": 19, "group": "第 28–30 章", "head": "大制不割", "explanation": "最完善、宏大的制度治理顺应整体自然，不搞生硬切割折腾。", "terms": ["大制不割"]}, {"id": 20, "group": "第 28–30 章", "head": "或嘘（xū）或吹", "explanation": "轻吐暖气为嘘，急吹冷气为吹，形容世间万物处于动态对立之中。", "terms": ["或嘘或吹"]}, {"id": 21, "group": "第 28–30 章", "head": "或强或羸（léi），或载或隳（huī）", "explanation": "有的强壮、有的瘦弱；有的稳固承担、有的倾覆崩坏。", "terms": ["或强或羸，或载或隳", "或强或羸", "或载或隳"]}, {"id": 22, "group": "第 28–30 章", "head": "去甚，去奢，去泰", "explanation": "去除极端、去除奢侈、去除过头。", "terms": ["去甚，去奢，去泰", "去甚", "去奢", "去泰"]}, {"id": 23, "group": "第 28–30 章", "head": "其事好（hào）还（huán）", "explanation": "动用武力这种事必然招致反噬报复。", "terms": ["其事好还"]}, {"id": 24, "group": "第 28–30 章", "head": "善者果而已", "explanation": "善于用兵的人达到止戈救急的效果就收手（`果`，决断、达成结果）。", "terms": ["善者果而已"]}, {"id": 25, "group": "第 28–30 章", "head": "物壮则老", "explanation": "事物强盛到极点就会走向衰老。**早已**：很快就消亡。", "terms": ["物壮则老"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 22 日（星期二 · 测试提前推送）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>子部思想线 · 道家<\/strong>（周二 / 周五，非儒家精选版）<\/li>\n<li><strong>当前进度<\/strong>：第 1 阶段 · 第 2 周（本周思想线规划为《老子》第 21–40 章）<\/li>\n<li><strong>今晚篇目<\/strong>：<strong>《老子·道经》第 21–30 章<\/strong>（周五续推第 31–40 章）<\/li>\n<li><strong>原文朗读音频<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-22_原文朗读.mp3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-22_原文朗读.mp3<\/a>（<code>zh-CN-YunyangNeural<\/code> · 沉稳男声）<\/li>\n<li><strong>交互式听读网页<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-22.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-22.html<\/a>（线上地址：https://odile9617.github.io/history-study-daily/2026-12-22.html）<\/li>\n<li><strong>预计用时（35–50 分钟）<\/strong>：<\/li>\n<li><strong>15 min<\/strong>：边听神经语音边通读第 21–30 章原文，点按虚线生僻字直接看注音释义；<\/li>\n<li><strong>15 min<\/strong>：细读「白话脉络串讲」与「背景小贴士」，打通《老子》最著名的几组概念（“道法自然”“知雄守雌”“物壮则老”）；<\/li>\n<li><strong>10–20 min<\/strong>：在右侧「思考随笔」写下 2–3 条批注（输入口令可同步至 Google 表格）。<\/li>\n<\/ul>", "sec3_html": "<h3>第 21–24 章<\/h3>\n<ul>\n<li><strong>孔德之容<\/strong>：<code>孔<\/code>，大、深远。<code>容<\/code>，样貌、运作状态。<\/li>\n<li><strong>窈（yǎo）兮冥（míng）兮<\/strong>：幽深昏暗、难以目测的状态。<\/li>\n<li><strong>众甫（fǔ）<\/strong>：万物之始、各种开端（<code>甫<\/code>，始也）。<\/li>\n<li><strong>曲则全，枉则直<\/strong>：委屈退让反而得以保全，弯曲暂忍反而能伸直。<\/li>\n<li><strong>自见（xiàn）<\/strong>：自我炫耀、显露（<code>见<\/code> 通“现”）。<strong>自伐<\/strong>：自我夸耀功劳。<strong>自矜（jīn）<\/strong>：自负傲慢。<\/li>\n<li><strong>希言自然<\/strong>：少发号施令、顺应自然（<code>希<\/code>，少）。<\/li>\n<li><strong>飘风<\/strong>：暴风、旋风。<strong>不终朝（zhāo）<\/strong>：刮不到一个早晨。<\/li>\n<li><strong>企（qǐ）者不立<\/strong>：踮起脚尖想站更高的人，反而站不稳。<\/li>\n<li><strong>余食赘（zhuì）形<\/strong>：吃剩的饭、多余的肉瘤，引申为讨人厌的累赘。<\/li>\n<\/ul>\n<h3>第 25–27 章<\/h3>\n<ul>\n<li><strong>寂兮寥（liáo）兮<\/strong>：<code>寂<\/code>，无声；<code>寥<\/code>，无形、空旷。<\/li>\n<li><strong>周行而不殆（dài）<\/strong>：循环运行而不停息、没有衰竭危险。<\/li>\n<li><strong>大曰逝（shì），逝曰远，远曰反<\/strong>：宏大而流转运行，运行至极远又返回本源（<code>反<\/code> 通“返”）。<\/li>\n<li><strong>辎（zī）重<\/strong>：行军或远行时装载粮草、器械的车辆。<\/li>\n<li><strong>荣观<\/strong>：华美显赫的居所或景观。<strong>燕处超然<\/strong>：安居独处时保持超脱淡然。<\/li>\n<li><strong>万乘（shèng）之主<\/strong>：拥有万辆战车的大国君主。<\/li>\n<li><strong>无辙（zhé）迹<\/strong>：不留车轮压痕。<strong>无瑕谪（xiá zhé）<\/strong>：没有破绽和可挑剔的过失。<\/li>\n<li><strong>筹策<\/strong>：古代用来计数的竹木小棒。<strong>关楗（jiàn）<\/strong>：门闩（横为关，竖为楗）。<\/li>\n<li><strong>袭明<\/strong>：深藏不露、内敛含蓄的智慧（<code>袭<\/code>，隐藏、因循）。<\/li>\n<\/ul>\n<h3>第 28–30 章<\/h3>\n<ul>\n<li><strong>常德不忒（tè）<\/strong>：恒久的德性不会出现差错或偏离。<\/li>\n<li><strong>大制不割<\/strong>：最完善、宏大的制度治理顺应整体自然，不搞生硬切割折腾。<\/li>\n<li><strong>或嘘（xū）或吹<\/strong>：轻吐暖气为嘘，急吹冷气为吹，形容世间万物处于动态对立之中。<\/li>\n<li><strong>或强或羸（léi），或载或隳（huī）<\/strong>：有的强壮、有的瘦弱；有的稳固承担、有的倾覆崩坏。<\/li>\n<li><strong>去甚，去奢，去泰<\/strong>：去除极端、去除奢侈、去除过头。<\/li>\n<li><strong>其事好（hào）还（huán）<\/strong>：动用武力这种事必然招致反噬报复。<\/li>\n<li><strong>善者果而已<\/strong>：善于用兵的人达到止戈救急的效果就收手（<code>果<\/code>，决断、达成结果）。<\/li>\n<li><strong>物壮则老<\/strong>：事物强盛到极点就会走向衰老。<strong>早已<\/strong>：很快就消亡。<\/li>\n<\/ul>", "sec4_html": "<p>这一组十章是《老子》里<strong>金句密度最高<\/strong>的段落，把形而上宇宙论、个人处世心法与政治/军事警告扣成一个整体：<\/p>\n<h3>1. 道是什么？—— 从恍惚玄妙到“道法自然”（第 21、25 章）<\/h3>\n<ul>\n<li><strong>第 21 章<\/strong>延续第 14 章：道虽恍惚幽深，却绝不是虚无——它里面有真实的能量、秩序与信验（“其中有精，其中有信”）。<\/li>\n<li><strong>第 25 章<\/strong>则给出中国思想史最震撼的链条：<strong>“域中有四大，而人居其一焉。人法地，地法天，天法道，道法自然。”<\/strong> 特别注意这里的“自然”<strong>不是指花草树木的大自然<\/strong>，而是“<strong>自己如此、本来的样子<\/strong>”。道并不在外部听命于某个神明，它遵从的正是事物自身本来的规律。<\/li>\n<\/ul>\n<h3>2. 反向生存术：为什么“踮脚站不稳”（第 22–24、26、28 章）<\/h3>\n<ul>\n<li><strong>第 22 与 24 章<\/strong>是一对正反镜像：委屈求全反而保全，总想炫耀（自见）、自以为是（自是）、抢功（自伐）、傲慢（自矜）反而像“踮脚站立”“跨大步走路”一样极不稳定，在道家眼里不过是多余的“余食赘形”。<\/li>\n<li><strong>第 23 章<\/strong>用天气打比方：狂风吹不到一早上，暴雨下不到一整天。<strong>极端的亢奋和高压控制永远不可持续<\/strong>。<\/li>\n<li><strong>第 26 章<\/strong>给出压舱石法则：<strong>“重为轻根，静为躁君。”<\/strong> 越是面对繁华喧嚣，越不能丢失自己的“辎重”（底盘与定力）。<\/li>\n<li><strong>第 28 章<\/strong>喊出著名的<strong>“知其雄，守其雌”“知其白，守其黑”“知其荣，守其辱”<\/strong>——注意前提是“<strong>知<\/strong>”：你完全看得懂锋芒、荣耀与强势的游戏规则，却主动选择守住柔和、内敛与低洼，把原木般的整体感（“朴”）保留下来，绝不轻易撕裂。<\/li>\n<\/ul>\n<h3>3. 高阶治理与反武力扩张（第 27、29–30 章）<\/h3>\n<ul>\n<li><strong>第 27 章<\/strong>描述最高明的系统运作：行动不留痕迹、说话没漏洞、不用繁琐工具却算得清、不用死锁却打不开。这种人眼里<strong>没有废物（“无弃人，无弃物”）<\/strong>——就连“不善之人”也是“善人之资”（反面教材与参照系）。<\/li>\n<li><strong>第 29–30 章<\/strong>是给掌权者踩的急刹车：<strong>“天下神器，不可为也，不可执也。”<\/strong> 强行把复杂世界按个人意志捏扁搓圆一定会失败；而动用武力扩张（“以兵强天下”）更是会引发剧烈反噬（“其事好还”）。就算迫不得已出手，也必须“果而已”“勿矜勿伐勿骄”，因为<strong>“物壮则老，是谓不道，不道早已”<\/strong>——任何狂飙到极致的强势，都在加速自己的坍塌。<\/li>\n<\/ul>", "sec5_html": "<ol>\n<li><strong>“自然”一词的古今差异<\/strong>：<\/li>\n<\/ol>\n<p>现代汉语说“大自然”，常指山水生态；先秦《老子》里“自然”是<strong>自（自己）＋ 然（如此）<\/strong>，即“不假外力干涉、本来如此的状态”。读懂这一点，才能明白第 25 章“道法自然”并非把道矮化给物质自然界，而是指出<strong>最高规律本身就是自发的、无主宰的<\/strong>。<\/p>\n<ol>\n<li><strong>第 28 章“知雄守雌”常被误当成懦弱<\/strong>：<\/li>\n<\/ol>\n<p>其实恰恰相反，不知道什么是“雄”“白”“荣”只是愚钝；<strong>看得清、做得到却克制不用<\/strong>，才叫“守雌”“守黑”“守辱”。这与后来法家、兵家强调的“藏锋蓄势”暗暗相通——再过几周我们读《孙子兵法》和《韩非子·解老/喻老》时，就能看到兵法家和法家是如何继承这一层的！<\/p>", "sec6_html": "<ol>\n<li><strong>关于“踮脚与辎重”（第 24、26 章）<\/strong>：<\/li>\n<\/ol>\n<p>第 24 章说“企者不立，跨者不行”，第 26 章说“重为轻根，静为躁君”。回顾你近期的工作或生活节奏，有没有哪件事其实是“踮着脚尖”硬撑着赶出来的？如果给它留出一点“辎重”（冗余与沉淀），会怎样改变结果？<\/p>\n<ol>\n<li><strong>关于“物壮则老与反噬”（第 23、30 章）<\/strong>：<\/li>\n<\/ol>\n<p>“飘风不终朝，骤雨不终日”“物壮则老”。你在观察行业趋势、公司业务或个人精力管理时，有没有见过某个看似处于巅峰强势的策略或状态，其实已经露出了“壮则老、其事好还”的转折信号？<\/p>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size
+    const themes = [
+      { id: "warm", label: "暖纸" },
+      { id: "light", label: "月白" },
+      { id: "dark", label: "夜间" },
+    ];
+    let themeIdx = Number(localStorage.getItem("history_study_theme_idx") || 0) % themes.length;
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("btn-theme").textContent = t.label;
+      localStorage.setItem("history_study_theme_idx", String(themeIdx));
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    document.getElementById("btn-theme").onclick = () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    };
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+            span.addEventListener("click", (ev) => {
+              const mark = ev.target.closest("mark.gloss");
+              if (mark && !document.body.classList.contains("hide-gloss")) {
+                showPopover(Number(mark.dataset.gid), ev);
+                return;
+              }
+              seekAndPlay(s.start);
+            });
+          }
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      popover.style.display = "block";
+      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="sync-token" style="font-size:12px;color:var(--muted);white-space:nowrap;">🔑 同步口令</label>
+            <input id="sync-token" type="password" placeholder="仅自己同步时填一次，自动存在本机浏览器" style="flex:1;min-width:160px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+          </div>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sync-sheet" class="ctrl-btn active">☁️ 同步到 Google 表格</button>
+              <button id="btn-copy-md" class="ctrl-btn">📋 复制 Markdown</button>
+            </div>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        const tokenInput = document.getElementById("sync-token");
+        const tokenKey = "history_study_sync_token";
+        box.value = saved;
+        tokenInput.value = localStorage.getItem(tokenKey) || "";
+        tokenInput.oninput = () => {
+          localStorage.setItem(tokenKey, tokenInput.value);
+        };
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-sync-sheet").onclick = async () => {
+          const btn = document.getElementById("btn-sync-sheet");
+          const status = document.getElementById("note-status");
+          const content = box.value.trim();
+          const token = tokenInput.value.trim();
+          if (!content) {
+            status.textContent = "请先写点内容再同步";
+            return;
+          }
+          if (!token) {
+            status.textContent = "请先输入同步口令";
+            tokenInput.focus();
+            return;
+          }
+          const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
+          if (!endpoint) {
+            status.textContent = "尚未配置 Google 表格同步地址";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "⏳ 同步中…";
+          status.textContent = "正在发送到 Google 表格…";
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                token: token,
+                date: PACK.date,
+                title: PACK.title,
+                note: content,
+              }),
+            });
+            btn.textContent = "✓ 已发送";
+            status.textContent = "已发送同步请求（口令正确才会写入表格）· " + new Date().toLocaleTimeString();
+            setTimeout(() => {
+              btn.textContent = "☁️ 同步到 Google 表格";
+              btn.disabled = false;
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "☁️ 重试同步";
+            btn.disabled = false;
+            status.textContent = "发送失败，请检查网络或代理后重试";
+          }
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制 Markdown"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    function syncStickyOffset() {
+      const topbar = document.querySelector(".topbar");
+      const panel = document.querySelector(".panel-sticky");
+      if (!topbar || !panel) return;
+      if (window.innerWidth <= 960) {
+        panel.style.top = "";
+        panel.style.maxHeight = "";
+        return;
+      }
+      const offset = topbar.offsetHeight + 14;
+      panel.style.top = offset + "px";
+      panel.style.maxHeight = `calc(100vh - ${offset + 16}px)`;
+    }
+    window.addEventListener("resize", syncStickyOffset);
+    syncStickyOffset();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>
