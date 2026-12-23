@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-23（周三）｜苏轼词三首：雨中徐行、江上醉归与中秋问月</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn { color: #14161A; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .para-trans {
+      margin: -8px 0 18px;
+      padding: 6px 12px;
+      border-left: 2px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .para-trans-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    body.hide-trans .para-trans {
+      display: none;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-22.html">← 2026-12-22</a>
+          
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-trans" class="ctrl-btn active" title="显示或隐藏原文下方的白话翻译">译文</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <button id="btn-theme" class="ctrl-btn">暖纸</button>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-23_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <article class="card">
+        <div class="hint-bar">
+          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+          <span>划过或点击虚线词可直接看注音</span>
+        </div>
+        <div id="source-note" class="source-note" style="display:none;"></div>
+        <div id="classical-root" class="classical-body"></div>
+      </article>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-23", "title": "2026-12-23（周三）｜苏轼词三首：雨中徐行、江上醉归与中秋问月", "track": "集部", "source_notes_html": "", "blocks": [{"type": "heading", "text": "1. 《定风波》", "start": 3.31, "end": 4.83}, {"type": "paragraph", "sentences": [{"text": "莫听穿林打叶声，何妨吟啸且徐行。", "start": 4.83, "end": 9.375}, {"text": "竹杖芒鞋轻胜马，谁怕？", "start": 9.375, "end": 12.571}, {"text": "一蓑烟雨任平生。", "start": 12.571, "end": 15.014}], "translation": "不用去听雨点穿过树林、打在叶子上的声响，不妨一边长啸吟诗、一边慢慢走着。竹杖和草鞋走起来比骑马还轻便，有什么好怕的？披着一身蓑衣，在烟雨里自在度过一生。"}, {"type": "paragraph", "sentences": [{"text": "料峭春风吹酒醒，微冷，山头斜照却相迎。", "start": 15.014, "end": 20.44}, {"text": "回首向来潇洒处，归去，也无风雨也无晴。", "start": 20.44, "end": 25.426}], "translation": "微寒的春风把酒意吹醒，身上略微觉得有些凉意，但山头斜照的暖阳正迎面而来。回头看刚刚走过那段风雨潇洒的路，收拾心情回去吧——管它什么风雨，也管它什么晴天。"}, {"type": "divider"}, {"type": "heading", "text": "2. 《临江仙》", "start": 25.426, "end": 26.974}, {"type": "paragraph", "sentences": [{"text": "夜饮东坡醒复醉，归来仿佛三更。", "start": 26.974, "end": 31.108}, {"text": "家童鼻息已雷鸣。", "start": 31.108, "end": 33.551}, {"text": "敲门都不应，倚杖听江声。", "start": 33.551, "end": 36.818}], "translation": "夜里在东坡雪堂喝酒，醒了又醉，回来时仿佛已经三更半夜了。家里的小童鼾声像打雷一样响，敲门怎么也叫不应，干脆拄着竹杖站在门外，静静听着长江的水声。"}, {"type": "paragraph", "sentences": [{"text": "长恨此身非我有，何时忘却营营。", "start": 36.818, "end": 40.994}, {"text": "夜阑风静縠纹平。", "start": 40.994, "end": 43.508}, {"text": "小舟从此逝，江海寄余生。", "start": 43.509, "end": 46.975}], "translation": "常常遗憾这个身体并不真正属于自己，什么时候才能忘掉那些忙忙碌碌的奔波追逐呢？夜深风停，江面平静得像细腻的皱纱。恨不得乘一叶小舟就此离去，把余生托付给浩渺的江海。"}, {"type": "divider"}, {"type": "heading", "text": "3. 《水调歌头》", "start": 46.974, "end": 48.849}, {"type": "paragraph", "sentences": [{"text": "明月几时有，把酒问青天。", "start": 48.849, "end": 52.144}, {"text": "不知天上宫阙，今夕是何年。", "start": 52.145, "end": 55.881}, {"text": "我欲乘风归去，又恐琼楼玉宇，高处不胜寒。", "start": 55.881, "end": 60.995}, {"text": "起舞弄清影，何似在人间。", "start": 60.994, "end": 64.36}], "translation": "皎洁的明月是什么时候开始有的？我端起酒杯遥问青天。不知天上的宫殿里，今晚又是哪一年？我真想乘风飞回去，又怕那玉石砌成的琼楼宇阁太高太冷，让人承受不住寒意。不如起身在月光下与自己的清影共舞，天上哪里比得上人间自在？"}, {"type": "paragraph", "sentences": [{"text": "转朱阁，低绮户，照无眠。", "start": 64.361, "end": 67.926}, {"text": "不应有恨，何事长向别时圆。", "start": 67.926, "end": 71.69}, {"text": "人有悲欢离合，月有阴晴圆缺，此事古难全。", "start": 71.69, "end": 77.187}, {"text": "但愿人长久，千里共婵娟。", "start": 77.188, "end": 80.512}], "translation": "月光绕过朱红阁楼，低低照进雕花窗户，洒在难以入眠的人身上。月亮本不该有什么怨恨，为什么总是在人们离别的时候变得那么圆呢？人间本就有悲欢离合，月亮也自有阴晴圆缺，这种事自古难以两全。只愿彼此长久平安，哪怕相隔千里，也能共赏这一轮美好的明月。"}, {"type": "divider"}], "glossary": [{"id": 0, "group": "《定风波》", "head": "吟啸（yín xiào）", "explanation": "吟诗与长啸（魏晋以来文人表达豪情旷达的习惯）。", "terms": ["吟啸"]}, {"id": 1, "group": "《定风波》", "head": "芒鞋（máng xié）", "explanation": "草鞋。", "terms": ["芒鞋"]}, {"id": 2, "group": "《定风波》", "head": "一蓑（suō）烟雨", "explanation": "披着蓑衣走在烟雨中。`蓑`，用草或棕编成的防雨衣。", "terms": ["一蓑烟雨"]}, {"id": 3, "group": "《定风波》", "head": "料峭（liào qiào）", "explanation": "微寒的样子，多形容初春的寒风。", "terms": ["料峭"]}, {"id": 4, "group": "《定风波》", "head": "向来", "explanation": "刚才、方才（古汉语中常指“刚才”，并非只指“一直”）。", "terms": ["向来"]}, {"id": 5, "group": "《临江仙》", "head": "仿佛（fǎng fú）", "explanation": "此处作“大约、差不多”解。", "terms": ["仿佛"]}, {"id": 6, "group": "《临江仙》", "head": "营营（yíng yíng）", "explanation": "忙忙碌碌、钻营奔走的样子（典出《庄子·庚桑楚》“无使汝思虑营营”）。", "terms": ["营营"]}, {"id": 7, "group": "《临江仙》", "head": "夜阑（lán）", "explanation": "夜将尽、夜深。", "terms": ["夜阑"]}, {"id": 8, "group": "《临江仙》", "head": "縠（hú）纹", "explanation": "细皱纱般的细微水波纹。", "terms": ["縠纹"]}, {"id": 9, "group": "《水调歌头》", "head": "宫阙（gōng què）", "explanation": "宫殿。", "terms": ["宫阙"]}, {"id": 10, "group": "《水调歌头》", "head": "琼楼玉宇（qióng lóu yù yǔ）", "explanation": "美玉砌成的楼阁，指想象中的月宫。", "terms": ["琼楼玉宇"]}, {"id": 11, "group": "《水调歌头》", "head": "不胜（shēng）寒", "explanation": "承受不住高空的寒冷（`胜` 作“承受、禁得住”解，读 shēng）。", "terms": ["不胜寒"]}, {"id": 12, "group": "《水调歌头》", "head": "绮（qǐ）户", "explanation": "雕花装饰的门窗。", "terms": ["绮户"]}, {"id": 13, "group": "《水调歌头》", "head": "婵娟（chán juān）", "explanation": "姿态美好，此处代指明月。", "terms": ["婵娟"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 23 日（星期三 · 工作日 11:00 推送档）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>集部 · 诗词歌赋<\/strong>（周三，五类轻松轮换 · 本周轮至宋词）<\/li>\n<li><strong>今日篇目<\/strong>：<strong>苏轼词三首：《定风波·莫听穿林打叶声》《临江仙·夜饮东坡醒复醉》《水调歌头·明月几时有》<\/strong><\/li>\n<li><strong>原文朗读音频<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-23_原文朗读.mp3\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-23_原文朗读.mp3<\/a>（<code>zh-CN-XiaoxiaoNeural<\/code> · 温柔女声）<\/li>\n<li><strong>交互式听读网页<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/daily/2026-12-23.html\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">2026-12-23.html<\/a>（线上地址：https://odile9617.github.io/history-study-daily/2026-12-23.html）<\/li>\n<li><strong>本地语料来源<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/chinese-poetry/宋词\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">texts/chinese-poetry/宋词<\/a>（已将原数据异体字“馀”统一为“余”）<\/li>\n<li><strong>预计用时（25–35 分钟）<\/strong>：<\/li>\n<li><strong>10 min<\/strong>：点开音频边听边读三阕词，随时用顶栏 <strong><code>译文<\/code><\/strong> 按钮对照或隐藏小字译文；<\/li>\n<li><strong>10 min<\/strong>：浏览「白话脉络串讲」与「背景小贴士」，感受苏轼在密州和黄州的人生松弛感；<\/li>\n<li><strong>5–10 min<\/strong>：挑一句最喜欢的词摘抄，或在「思考随笔」写两句感受。<\/li>\n<\/ul>", "sec3_html": "<h3>《定风波》<\/h3>\n<ul>\n<li><strong>吟啸（yín xiào）<\/strong>：吟诗与长啸（魏晋以来文人表达豪情旷达的习惯）。<\/li>\n<li><strong>芒鞋（máng xié）<\/strong>：草鞋。<\/li>\n<li><strong>一蓑（suō）烟雨<\/strong>：披着蓑衣走在烟雨中。<code>蓑<\/code>，用草或棕编成的防雨衣。<\/li>\n<li><strong>料峭（liào qiào）<\/strong>：微寒的样子，多形容初春的寒风。<\/li>\n<li><strong>向来<\/strong>：刚才、方才（古汉语中常指“刚才”，并非只指“一直”）。<\/li>\n<\/ul>\n<h3>《临江仙》<\/h3>\n<ul>\n<li><strong>仿佛（fǎng fú）<\/strong>：此处作“大约、差不多”解。<\/li>\n<li><strong>营营（yíng yíng）<\/strong>：忙忙碌碌、钻营奔走的样子（典出《庄子·庚桑楚》“无使汝思虑营营”）。<\/li>\n<li><strong>夜阑（lán）<\/strong>：夜将尽、夜深。<\/li>\n<li><strong>縠（hú）纹<\/strong>：细皱纱般的细微水波纹。<\/li>\n<\/ul>\n<h3>《水调歌头》<\/h3>\n<ul>\n<li><strong>宫阙（gōng què）<\/strong>：宫殿。<\/li>\n<li><strong>琼楼玉宇（qióng lóu yù yǔ）<\/strong>：美玉砌成的楼阁，指想象中的月宫。<\/li>\n<li><strong>不胜（shēng）寒<\/strong>：承受不住高空的寒冷（<code>胜<\/code> 作“承受、禁得住”解，读 shēng）。<\/li>\n<li><strong>绮（qǐ）户<\/strong>：雕花装饰的门窗。<\/li>\n<li><strong>婵娟（chán juān）<\/strong>：姿态美好，此处代指明月。<\/li>\n<\/ul>", "sec4_html": "<p>今天这三阕词，可以说是苏轼留给普通人最治愈的<strong>“反内耗三件套”<\/strong>：<\/p>\n<h3>1. 《定风波》：突然下大雨没带伞怎么办？<\/h3>\n<p>元丰五年（1082 年）春天，贬官黄州的苏轼和朋友去沙湖看田地，半路突然遇上大雨。雨具都先让仆人拿走了，同行的人个个狼狈奔逃，只有苏轼<strong>既不跑也不慌<\/strong>，拄着竹杖穿草鞋慢慢晃悠，嘴里还哼着小曲。雨刚停、太阳一露头，他回看刚才狼狈又痛快的路，随手写下那句千古松弛宣言：<strong>“回首向来潇洒处，归去，也无风雨也无晴。”<\/strong> 外面的天气是晴是雨控制不了，但心里不起波澜，就没什么是坏天气。<\/p>\n<h3>2. 《临江仙》：半夜回家被锁在门外怎么办？<\/h3>\n<p>还是在黄州，苏轼在东坡雪堂喝得微醺，三更半夜走回家，敲半天门，小书童睡得呼噜震天响，根本叫不醒。换作别人大概早就一肚子火了，苏轼却直接把这尴尬化成了浪漫——<strong>“敲门都不应，倚杖听江声”<\/strong>。站着听了一会儿江水，心里突然就通透了：何必整天为了功名琐事忙得团团转（“忘却营营”）？江面风平浪静，真想找条小船飘到江湖里过一辈子！<\/p>\n<h3>3. 《水调歌头》：想念家人睡不着怎么办？<\/h3>\n<p>时间稍微往前拉六年，熙宁九年（1076 年）中秋，苏轼在密州做太守，已经七年没见到弟弟苏辙。他喝到天亮，对着月亮先想逃离人间去天上（“我欲乘风归去”），转念一想天上太冷太孤独，还是人间有烟火气（“何似在人间”）；接着埋怨月亮偏偏挑离别时这么圆，最后自己把自己劝好了——<strong>“人有悲欢离合，月有阴晴圆缺，此事古难全。”<\/strong> 既然世间本就没有十全十美，那就祝愿彼此平平安安，隔着千里一起看同一个月亮吧。<\/p>", "sec5_html": "<ul>\n<li><strong>“小舟从此逝，江海寄余生”吓坏了当地太守<\/strong>：<\/li>\n<\/ul>\n<p>据南宋笔记记载，苏轼写完这首《临江仙》第二天睡醒，词就已经传开了。黄州太守徐君猷听人念到“小舟从此逝，江海寄余生”，吓得魂飞魄散——苏轼可是朝廷戴罪安置的要犯，要是真划船跑路了，太守自己就要掉脑袋！于是太守一大早火急火燎跑去苏轼家看人，结果一推门，看见苏轼正躺着呼呼大睡、鼾声如雷，这才长舒一口气。这就是苏轼的可爱之处：<strong>嘴上说着归隐江湖，睡醒了该吃吃、该睡睡<\/strong>。<\/p>\n<ul>\n<li><strong>读苏词里藏着的《庄子》影子<\/strong>：<\/li>\n<\/ul>\n<p>你会发现，苏轼能把贬谪过得这么有滋味，背后藏着前几周我们刚接触的道家底色（例如“忘却营营”直接化自《庄子》）。遇到失意时，儒家教人扛责任，苏轼却常常用老庄的“放得下”给自己松绑。<\/p>", "sec6_html": "<ol>\n<li><strong>生活里的“没带伞时刻”<\/strong>：<\/li>\n<\/ol>\n<p>回想最近一次突发的小意外或打乱计划的烦心事（比如堵车、临时改需求、计划泡汤），你当时是像“同行者”那样急着狼狈应对，还是有机会像苏轼“倚杖听江声”一样，顺势把它变成一段不一样的体验？<\/p>\n<ol>\n<li><strong>三首词里你最偏爱哪一种豁达？<\/strong><\/li>\n<\/ol>\n<ul>\n<li>《定风波》：面对挫折的<strong>钝感力<\/strong>（也无风雨也无晴）<\/li>\n<li>《临江仙》：抽离琐事的<strong>松弛感<\/strong>（倚杖听江声）<\/li>\n<li>《水调歌头》：接受缺憾的<strong>圆满观<\/strong>（此事古难全）<\/li>\n<\/ul>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size
+    const themes = [
+      { id: "warm", label: "暖纸" },
+      { id: "light", label: "月白" },
+      { id: "dark", label: "夜间" },
+    ];
+    let themeIdx = Number(localStorage.getItem("history_study_theme_idx") || 0) % themes.length;
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("btn-theme").textContent = t.label;
+      localStorage.setItem("history_study_theme_idx", String(themeIdx));
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    document.getElementById("btn-theme").onclick = () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
+    };
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+            span.addEventListener("click", (ev) => {
+              const mark = ev.target.closest("mark.gloss");
+              if (mark && !document.body.classList.contains("hide-gloss")) {
+                showPopover(Number(mark.dataset.gid), ev);
+                return;
+              }
+              seekAndPlay(s.start);
+            });
+          }
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+        if (block.translation) {
+          const td = document.createElement("div");
+          td.className = "para-trans";
+          td.innerHTML = `<span class="para-trans-label">译</span>${escapeHtml(block.translation)}`;
+          root.appendChild(td);
+        }
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      popover.style.display = "block";
+      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    const btnTrans = document.getElementById("btn-trans");
+    const hasAnyTrans = PACK.blocks.some((b) => b.type === "paragraph" && b.translation);
+    if (!hasAnyTrans) {
+      btnTrans.style.display = "none";
+    } else {
+      const savedHideTrans = localStorage.getItem("history_study_hide_trans") === "1";
+      document.body.classList.toggle("hide-trans", savedHideTrans);
+      btnTrans.classList.toggle("active", !savedHideTrans);
+      btnTrans.onclick = () => {
+        const hide = document.body.classList.toggle("hide-trans");
+        btnTrans.classList.toggle("active", !hide);
+        localStorage.setItem("history_study_hide_trans", hide ? "1" : "0");
+      };
+    }
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="sync-token" style="font-size:12px;color:var(--muted);white-space:nowrap;">🔑 同步口令</label>
+            <input id="sync-token" type="password" placeholder="仅自己同步时填一次，自动存在本机浏览器" style="flex:1;min-width:160px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+          </div>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sync-sheet" class="ctrl-btn active">☁️ 同步到 Google 表格</button>
+              <button id="btn-copy-md" class="ctrl-btn">📋 复制 Markdown</button>
+            </div>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        const tokenInput = document.getElementById("sync-token");
+        const tokenKey = "history_study_sync_token";
+        box.value = saved;
+        tokenInput.value = localStorage.getItem(tokenKey) || "";
+        tokenInput.oninput = () => {
+          localStorage.setItem(tokenKey, tokenInput.value);
+        };
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-sync-sheet").onclick = async () => {
+          const btn = document.getElementById("btn-sync-sheet");
+          const status = document.getElementById("note-status");
+          const content = box.value.trim();
+          const token = tokenInput.value.trim();
+          if (!content) {
+            status.textContent = "请先写点内容再同步";
+            return;
+          }
+          if (!token) {
+            status.textContent = "请先输入同步口令";
+            tokenInput.focus();
+            return;
+          }
+          const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
+          if (!endpoint) {
+            status.textContent = "尚未配置 Google 表格同步地址";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "⏳ 同步中…";
+          status.textContent = "正在发送到 Google 表格…";
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                token: token,
+                date: PACK.date,
+                title: PACK.title,
+                note: content,
+              }),
+            });
+            btn.textContent = "✓ 已发送";
+            status.textContent = "已发送同步请求（口令正确才会写入表格）· " + new Date().toLocaleTimeString();
+            setTimeout(() => {
+              btn.textContent = "☁️ 同步到 Google 表格";
+              btn.disabled = false;
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "☁️ 重试同步";
+            btn.disabled = false;
+            status.textContent = "发送失败，请检查网络或代理后重试";
+          }
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制 Markdown"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    function syncStickyOffset() {
+      const topbar = document.querySelector(".topbar");
+      const panel = document.querySelector(".panel-sticky");
+      if (!topbar || !panel) return;
+      if (window.innerWidth <= 960) {
+        panel.style.top = "";
+        panel.style.maxHeight = "";
+        return;
+      }
+      const offset = topbar.offsetHeight + 14;
+      panel.style.top = offset + "px";
+      panel.style.maxHeight = `calc(100vh - ${offset + 16}px)`;
+    }
+    window.addEventListener("resize", syncStickyOffset);
+    syncStickyOffset();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>
