@@ -8,26 +8,260 @@
     :root {
       --bg: #FAF6EE;
       --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
       --border: #E5DCCB;
       --ink: #2A241E;
       --muted: #6F6458;
       --accent: #A14A19;
       --accent-soft: #FBE9D7;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
     }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="xmas-hearth"] {
+      --bg: #FBF6EE;
+      --surface: #FFFCF7;
+      --surface-2: #F1EAE0;
+      --border: #DFD4C4;
+      --ink: #23201B;
+      --muted: #665E52;
+      --accent: #1F4D3A;
+      --accent-soft: #E2ECE6;
+      --shadow: 0 6px 24px rgba(31, 77, 58, 0.08);
+      --festive-green: #1F4D3A;
+      --festive-red: #9B2C2C;
+      --festive-gold: #B88A3B;
+      --snow-color: rgba(184, 138, 59, 0.34);
+      --glow-grad: radial-gradient(circle, rgba(230, 179, 90, 0.22) 0%, rgba(155, 44, 44, 0.05) 55%, transparent 75%);
+    }
+    html[data-theme="xmas-candle"] {
+      --bg: #111816;
+      --surface: #1A2420;
+      --surface-2: #22302B;
+      --border: #2E4039;
+      --ink: #EDE6DA;
+      --muted: #9AA8A1;
+      --accent: #E6B35A;
+      --accent-soft: rgba(230, 179, 90, 0.16);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      --festive-green: #4E8B70;
+      --festive-red: #D96C66;
+      --festive-gold: #E6B35A;
+      --snow-color: rgba(237, 230, 218, 0.48);
+      --glow-grad: radial-gradient(circle, rgba(230, 179, 90, 0.18) 0%, rgba(200, 90, 84, 0.07) 55%, transparent 75%);
+    }
+    html[data-theme="xmas-berry"] {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-2: #EBF0EE;
+      --border: #D5DFDA;
+      --ink: #1E2523;
+      --muted: #5C6B65;
+      --accent: #A62626;
+      --accent-soft: #FBEAEA;
+      --shadow: 0 6px 22px rgba(42, 74, 67, 0.08);
+      --festive-green: #2A4A43;
+      --festive-red: #A62626;
+      --festive-gold: #C28B3C;
+      --snow-color: rgba(42, 74, 67, 0.26);
+      --glow-grad: radial-gradient(circle, rgba(166, 38, 38, 0.10) 0%, rgba(42, 74, 67, 0.07) 55%, transparent 75%);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
       padding: 28px 16px 60px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .wrap { max-width: 900px; margin: 0 auto; }
+    .festive-glow {
+      display: none;
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, 120vw);
+      height: 300px;
+      border-radius: 999px;
+      filter: blur(56px);
+      background: var(--glow-grad);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .snow-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    @keyframes gentleSnowFall {
+      0% { transform: translateY(-14px) translateX(0); opacity: 0; }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.58; }
+      100% { transform: translateY(105vh) translateX(28px); opacity: 0; }
+    }
+    .snow-flake {
+      position: absolute;
+      top: -14px;
+      border-radius: 999px;
+      background: var(--snow-color);
+      animation: gentleSnowFall linear infinite;
+    }
+    .pine-corner {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.88;
+    }
+    html[data-theme^="xmas-"]:not(.no-festive) .festive-glow,
+    html[data-theme^="xmas-"]:not(.no-festive) .snow-layer,
+    html[data-theme^="xmas-"]:not(.no-festive) .pine-corner {
+      display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer { display: none !important; }
+    }
+    .wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .shelf-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow);
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-picker { position: relative; display: inline-flex; }
+    .theme-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 80;
+      min-width: 196px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .theme-menu.open { display: block; }
+    .theme-menu-label {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px 2px;
+      font-weight: 600;
+    }
+    .theme-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .theme-opt:hover { background: var(--surface-2); }
+    .theme-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .theme-swatches { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+    .theme-menu-sep { border: none; border-top: 1px solid var(--border); margin: 5px 4px; }
+    .theme-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 8px;
+      user-select: none;
+    }
+    .theme-toggle-row:hover { background: var(--surface-2); color: var(--ink); }
+    .shelf-hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .season-tag {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    html[data-theme^="xmas-"]:not(.no-festive) .season-tag { display: block; }
     h1 {
       font-family: "Songti SC", "Noto Serif SC", serif;
       margin: 0 0 6px;
       font-size: 26px;
     }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .sub { color: var(--muted); font-size: 14px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -44,6 +278,7 @@
       border-radius: 14px;
       text-decoration: none;
       color: inherit;
+      box-shadow: var(--shadow);
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
     .card:hover {
@@ -69,9 +304,21 @@
   </style>
 </head>
 <body>
+  <div class="festive-glow" aria-hidden="true"></div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>📚 中国古代典籍 · 晚读交互书架</h1>
-    <div class="sub">点开任意一天的学习包，即可<strong>边看原文边听朗读</strong>（支持逐句同步高亮、点句跳播、难字注音弹窗与随笔记录）。</div>
+    <div class="shelf-top">
+      <div class="theme-picker" id="theme-picker">
+        <button id="btn-theme" class="ctrl-btn" title="切换外观主题">主题</button>
+        <div class="theme-menu" id="theme-menu"></div>
+      </div>
+    </div>
+    <header class="shelf-hero">
+      <div class="pine-corner" id="pine-corner" aria-hidden="true"></div>
+      <div class="season-tag" id="season-tag"></div>
+      <h1>📚 中国古代典籍 · 晚读交互书架</h1>
+      <div class="sub">点开任意一天的学习包，即可<strong>边看原文边听朗读</strong>（支持逐句同步高亮、点句跳播、难字注音弹窗与随笔记录）。</div>
+    </header>
     <div class="grid">
       <a class="card" href="./2026-12-23.html">
               <div><span class="badge">集部</span></div>
@@ -110,5 +357,115 @@
             </a>
     </div>
   </div>
+  <script>
+    const themes = [
+      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", tag: "❄ 冬夜圣诞限定 · 松炉暖夜", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
+      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", tag: "🕯 冬夜圣诞限定 · 烛光书房", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
+      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", tag: "❄ 新中式圣诞 · 霜雪朱砂", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
+      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", tag: "", dots: ["#FAF6EE", "#A14A19"] },
+      { id: "light",       label: "月白", name: "月白",     group: "日常经典", tag: "", dots: ["#F8FAFC", "#0F766E"] },
+      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", tag: "", dots: ["#14161A", "#F59E0B"] },
+    ];
+    const THEME_ID_KEY = "history_study_theme_id";
+    const FESTIVE_OFF_KEY = "history_study_festive_off";
+    let themeId = localStorage.getItem(THEME_ID_KEY) || "xmas-hearth";
+    if (!themes.some((t) => t.id === themeId)) themeId = "xmas-hearth";
+    let festiveOn = localStorage.getItem(FESTIVE_OFF_KEY) !== "1";
+
+    function renderPineCorner() {
+      const box = document.getElementById("pine-corner");
+      if (!box) return;
+      box.innerHTML = `<svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M110 18 C82 20, 62 34, 48 56" stroke="var(--festive-green)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M98 19 L86 4 M90 22 L76 10 M81 26 L68 18 M72 32 L58 28 M64 40 L52 38" stroke="var(--festive-green)" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+        <path d="M92 22 L95 36 M82 27 L86 42 M72 34 L77 48 M62 42 L68 55" stroke="var(--festive-green)" stroke-width="1.6" stroke-linecap="round" opacity="0.58"/>
+        <circle cx="80" cy="24" r="3.4" fill="var(--festive-red)" opacity="0.92"/>
+        <circle cx="87" cy="29" r="3" fill="var(--festive-red)" opacity="0.88"/>
+        <circle cx="75" cy="30" r="2.7" fill="var(--festive-red)" opacity="0.85"/>
+        <path d="M40 16 L41.5 20.5 L46 22 L41.5 23.5 L40 28 L38.5 23.5 L34 22 L38.5 20.5 Z" fill="var(--festive-gold)" opacity="0.78"/>
+      </svg>`;
+    }
+
+    function ensureSnow() {
+      const layer = document.getElementById("snow-layer");
+      if (!layer || layer.dataset.built === "1") return;
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.className = "snow-flake";
+        const sz = 2.5 + (i % 4) * 1.2;
+        s.style.width = sz + "px";
+        s.style.height = sz + "px";
+        s.style.left = ((i * 23 + 5) % 97) + "%";
+        s.style.animationDuration = (11 + (i % 6) * 2.1) + "s";
+        s.style.animationDelay = (-i * 1.4) + "s";
+        layer.appendChild(s);
+      }
+      layer.dataset.built = "1";
+    }
+
+    function renderThemeMenu() {
+      const menu = document.getElementById("theme-menu");
+      let htmlOut = "";
+      let lastGroup = "";
+      for (const t of themes) {
+        if (t.group !== lastGroup) {
+          if (lastGroup) htmlOut += `<hr class="theme-menu-sep" />`;
+          htmlOut += `<div class="theme-menu-label">${t.group}</div>`;
+          lastGroup = t.group;
+        }
+        const dotsHtml = t.dots.map((c) => `<span class="theme-dot" style="background:${c}"></span>`).join("");
+        htmlOut += `<button class="theme-opt ${t.id === themeId ? "active" : ""}" data-theme-id="${t.id}">
+          <span>${t.name}</span>
+          <span class="theme-swatches">${dotsHtml}</span>
+        </button>`;
+      }
+      htmlOut += `<hr class="theme-menu-sep" />
+        <label class="theme-toggle-row">
+          <span>微雪与松枝角标</span>
+          <input type="checkbox" id="chk-festive" ${festiveOn ? "checked" : ""} />
+        </label>`;
+      menu.innerHTML = htmlOut;
+      menu.querySelectorAll(".theme-opt").forEach((btn) => {
+        btn.onclick = () => {
+          themeId = btn.dataset.themeId;
+          applyTheme();
+          menu.classList.remove("open");
+        };
+      });
+      const chk = document.getElementById("chk-festive");
+      if (chk) {
+        chk.onchange = () => {
+          festiveOn = chk.checked;
+          localStorage.setItem(FESTIVE_OFF_KEY, festiveOn ? "0" : "1");
+          document.documentElement.classList.toggle("no-festive", !festiveOn);
+        };
+      }
+    }
+
+    function applyTheme() {
+      const t = themes.find((x) => x.id === themeId) || themes[0];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.documentElement.classList.toggle("no-festive", !festiveOn);
+      document.getElementById("btn-theme").textContent = (t.festive ? "❄ " : "🎨 ") + t.label + " ▾";
+      document.getElementById("season-tag").textContent = t.tag || "";
+      localStorage.setItem(THEME_ID_KEY, t.id);
+      renderPineCorner();
+      ensureSnow();
+      renderThemeMenu();
+    }
+
+    const btnTheme = document.getElementById("btn-theme");
+    const themeMenu = document.getElementById("theme-menu");
+    btnTheme.onclick = (ev) => {
+      ev.stopPropagation();
+      themeMenu.classList.toggle("open");
+    };
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#theme-picker")) {
+        themeMenu.classList.remove("open");
+      }
+    });
+    applyTheme();
+  </script>
 </body>
 </html>
