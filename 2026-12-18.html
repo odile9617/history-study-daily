@@ -212,17 +212,52 @@
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      z-index: 80;
+      z-index: 120;
       min-width: 210px;
+      max-width: calc(100vw - 24px);
       max-height: 75vh;
+      max-height: min(75dvh, calc(100dvh - 120px));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 6px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     }
+    .theme-menu.align-left { right: auto; left: 0; }
     .theme-menu.open { display: block; }
+    .theme-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      z-index: 115;
+    }
+    body.theme-open .topbar { z-index: 110; }
+    @media (max-width: 640px) {
+      body.theme-open .theme-backdrop { display: block; }
+      .theme-menu {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        min-width: 0;
+        width: auto;
+        max-width: none;
+        max-height: 72vh;
+        max-height: 72dvh;
+        padding: 10px 10px 12px;
+        border-radius: 16px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.30);
+      }
+      .theme-menu.align-left { left: 12px; right: 12px; }
+      .theme-menu-label { font-size: 12px; padding: 6px 10px 3px; }
+      .theme-opt { padding: 10px; font-size: 14px; border-radius: 10px; }
+      .theme-dot { width: 12px; height: 12px; }
+      .theme-toggle-row { padding: 10px; font-size: 13px; }
+    }
     .theme-menu-label {
       font-size: 11px;
       color: var(--muted);
@@ -746,6 +781,7 @@
           <button id="btn-font-up" class="ctrl-btn">A+</button>
           <div class="theme-picker" id="theme-picker">
             <button id="btn-theme" class="ctrl-btn" title="切换外观主题">主题</button>
+            <div class="theme-backdrop" id="theme-backdrop"></div>
             <div class="theme-menu" id="theme-menu"></div>
           </div>
         </div>
@@ -1694,7 +1730,7 @@
         btn.onclick = () => {
           themeId = btn.dataset.themeId;
           applyTheme();
-          menu.classList.remove("open");
+          closeThemeMenu();
         };
       });
       const chk = document.getElementById("chk-festive");
@@ -1729,13 +1765,30 @@
 
     const btnTheme = document.getElementById("btn-theme");
     const themeMenu = document.getElementById("theme-menu");
+    const themeBackdrop = document.getElementById("theme-backdrop");
+    function closeThemeMenu() {
+      themeMenu.classList.remove("open");
+      themeMenu.classList.remove("align-left");
+      document.body.classList.remove("theme-open");
+    }
+    function openThemeMenu() {
+      themeMenu.classList.remove("align-left");
+      themeMenu.classList.add("open");
+      document.body.classList.add("theme-open");
+      if (window.innerWidth > 640) {
+        const rect = themeMenu.getBoundingClientRect();
+        if (rect.left < 8) themeMenu.classList.add("align-left");
+      }
+    }
     btnTheme.onclick = (ev) => {
       ev.stopPropagation();
-      themeMenu.classList.toggle("open");
+      if (themeMenu.classList.contains("open")) closeThemeMenu();
+      else openThemeMenu();
     };
+    if (themeBackdrop) themeBackdrop.onclick = closeThemeMenu;
     document.addEventListener("click", (ev) => {
       if (!ev.target.closest("#theme-picker")) {
-        themeMenu.classList.remove("open");
+        closeThemeMenu();
       }
     });
     document.getElementById("btn-font-up").onclick = () => {
