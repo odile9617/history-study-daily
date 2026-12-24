@@ -86,6 +86,50 @@
       --snow-color: rgba(42, 74, 67, 0.26);
       --glow-grad: radial-gradient(circle, rgba(166, 38, 38, 0.10) 0%, rgba(42, 74, 67, 0.07) 55%, transparent 75%);
     }
+    html[data-theme="spring"] {
+      --bg: #F6FAF4;
+      --surface: #FFFFFF;
+      --surface-2: #ECF6EB;
+      --border: #CFE5CE;
+      --ink: #223328;
+      --muted: #55705F;
+      --accent: #B93F6C;
+      --accent-soft: #FDEAF1;
+      --shadow: 0 6px 24px rgba(57, 138, 82, 0.09);
+    }
+    html[data-theme="summer"] {
+      --bg: #F1F9FD;
+      --surface: #FFFFFF;
+      --surface-2: #E5F4EE;
+      --border: #C4E0E8;
+      --ink: #1A3138;
+      --muted: #496B73;
+      --accent: #0A7BA3;
+      --accent-soft: #DCF2FA;
+      --shadow: 0 6px 24px rgba(10, 123, 163, 0.09);
+    }
+    html[data-theme="autumn"] {
+      --bg: #FCF6EA;
+      --surface: #FFFDFA;
+      --surface-2: #F4E9D5;
+      --border: #E2CFB2;
+      --ink: #382618;
+      --muted: #76583E;
+      --accent: #9E5416;
+      --accent-soft: #F9E8CE;
+      --shadow: 0 6px 24px rgba(110, 68, 28, 0.10);
+    }
+    html[data-theme="winter"] {
+      --bg: #F8F7FC;
+      --surface: #FFFFFF;
+      --surface-2: #F0EDF8;
+      --border: #DDD8ED;
+      --ink: #2A2538;
+      --muted: #655D7B;
+      --accent: #6E52A8;
+      --accent-soft: #EFEAFA;
+      --shadow: 0 6px 24px rgba(110, 82, 168, 0.09);
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -181,7 +225,9 @@
       right: 0;
       top: calc(100% + 6px);
       z-index: 80;
-      min-width: 196px;
+      min-width: 210px;
+      max-height: 75vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -255,7 +301,8 @@
       color: var(--accent);
       margin-bottom: 6px;
     }
-    html[data-theme^="xmas-"]:not(.no-festive) .season-tag { display: block; }
+    html[data-theme^="xmas-"]:not(.no-festive) .season-tag,
+    html[data-season="1"]:not(.no-festive) .season-tag { display: block; }
     h1 {
       font-family: "Songti SC", "Noto Serif SC", serif;
       margin: 0 0 6px;
@@ -364,12 +411,16 @@
   </div>
   <script>
     const themes = [
-      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", tag: "❄ 冬夜圣诞限定 · 松炉暖夜", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
-      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", tag: "🕯 冬夜圣诞限定 · 烛光书房", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
-      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", tag: "❄ 新中式圣诞 · 霜雪朱砂", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
-      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", tag: "", dots: ["#FAF6EE", "#A14A19"] },
-      { id: "light",       label: "月白", name: "月白",     group: "日常经典", tag: "", dots: ["#F8FAFC", "#0F766E"] },
-      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", tag: "", dots: ["#14161A", "#F59E0B"] },
+      { id: "spring",      label: "春樱", name: "春 · 樱落", group: "四季限定", icon: "🌸 ", tag: "🌸 四季主题 · 春樱（点进篇目可看樱花互动景致）", dots: ["#E7F5E5", "#B93F6C", "#F8AFC8"], season: true },
+      { id: "summer",      label: "夏野", name: "夏 · 蝶舞", group: "四季限定", icon: "🦋 ", tag: "🦋 四季主题 · 夏野（点进篇目可惊起草坪蝴蝶）", dots: ["#E7F6FC", "#0A7BA3", "#36A868"], season: true },
+      { id: "autumn",      label: "秋枫", name: "秋 · 叶落", group: "四季限定", icon: "🍂 ", tag: "🍂 四季主题 · 秋枫（点进篇目可吹拂满地落叶）", dots: ["#FCF1D6", "#9E5416", "#E09A2B"], season: true },
+      { id: "winter",      label: "冬雪", name: "冬 · 霜紫", group: "四季限定", icon: "🌨 ", tag: "🌨 四季主题 · 冬雪（点进篇目可卷起白紫雪花）", dots: ["#F4F2FA", "#6E52A8", "#C8BBE6"], season: true },
+      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", icon: "❄ ", tag: "❄ 冬夜圣诞限定 · 松炉暖夜", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
+      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", icon: "❄ ", tag: "🕯 冬夜圣诞限定 · 烛光书房", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
+      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", icon: "❄ ", tag: "❄ 新中式圣诞 · 霜雪朱砂", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
+      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", icon: "🎨 ", tag: "", dots: ["#FAF6EE", "#A14A19"] },
+      { id: "light",       label: "月白", name: "月白",     group: "日常经典", icon: "🎨 ", tag: "", dots: ["#F8FAFC", "#0F766E"] },
+      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", icon: "🎨 ", tag: "", dots: ["#14161A", "#F59E0B"] },
     ];
     const THEME_ID_KEY = "history_study_theme_id";
     const FESTIVE_OFF_KEY = "history_study_festive_off";
@@ -426,7 +477,7 @@
       }
       htmlOut += `<hr class="theme-menu-sep" />
         <label class="theme-toggle-row">
-          <span>微雪与松枝角标</span>
+          <span>动态景色与节令装饰</span>
           <input type="checkbox" id="chk-festive" ${festiveOn ? "checked" : ""} />
         </label>`;
       menu.innerHTML = htmlOut;
@@ -450,8 +501,9 @@
     function applyTheme() {
       const t = themes.find((x) => x.id === themeId) || themes[0];
       document.documentElement.setAttribute("data-theme", t.id);
+      document.documentElement.setAttribute("data-season", t.season ? "1" : "0");
       document.documentElement.classList.toggle("no-festive", !festiveOn);
-      document.getElementById("btn-theme").textContent = (t.festive ? "❄ " : "🎨 ") + t.label + " ▾";
+      document.getElementById("btn-theme").textContent = (t.icon || "🎨 ") + t.label + " ▾";
       document.getElementById("season-tag").textContent = t.tag || "";
       localStorage.setItem(THEME_ID_KEY, t.id);
       renderPineCorner();

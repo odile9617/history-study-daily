@@ -103,6 +103,106 @@
       --snow-color: rgba(42, 74, 67, 0.26);
       --glow-grad: radial-gradient(circle, rgba(166, 38, 38, 0.10) 0%, rgba(42, 74, 67, 0.07) 55%, transparent 75%);
     }
+    html[data-theme="spring"] {
+      --bg: #F6FAF4;
+      --surface: #FFFFFF;
+      --surface-2: #ECF6EB;
+      --border: #CFE5CE;
+      --ink: #223328;
+      --muted: #55705F;
+      --accent: #B93F6C;
+      --accent-soft: #FDEAF1;
+      --active-bg: #FCEEF4;
+      --active-border: #DB6993;
+      --gloss-line: #398A52;
+      --shadow: 0 6px 24px rgba(57, 138, 82, 0.09);
+    }
+    html[data-theme="summer"] {
+      --bg: #F1F9FD;
+      --surface: #FFFFFF;
+      --surface-2: #E5F4EE;
+      --border: #C4E0E8;
+      --ink: #1A3138;
+      --muted: #496B73;
+      --accent: #0A7BA3;
+      --accent-soft: #DCF2FA;
+      --active-bg: #E2F6EB;
+      --active-border: #20935A;
+      --gloss-line: #1E8A55;
+      --shadow: 0 6px 24px rgba(10, 123, 163, 0.09);
+    }
+    html[data-theme="autumn"] {
+      --bg: #FCF6EA;
+      --surface: #FFFDFA;
+      --surface-2: #F4E9D5;
+      --border: #E2CFB2;
+      --ink: #382618;
+      --muted: #76583E;
+      --accent: #9E5416;
+      --accent-soft: #F9E8CE;
+      --active-bg: #FDECC8;
+      --active-border: #C97D16;
+      --gloss-line: #7B4B27;
+      --shadow: 0 6px 24px rgba(110, 68, 28, 0.10);
+    }
+    html[data-theme="winter"] {
+      --bg: #F8F7FC;
+      --surface: #FFFFFF;
+      --surface-2: #F0EDF8;
+      --border: #DDD8ED;
+      --ink: #2A2538;
+      --muted: #655D7B;
+      --accent: #6E52A8;
+      --accent-soft: #EFEAFA;
+      --active-bg: #F2EDFC;
+      --active-border: #8B72C2;
+      --gloss-line: #7E62B8;
+      --shadow: 0 6px 24px rgba(110, 82, 168, 0.09);
+    }
+    .reading-col {
+      min-width: 0;
+    }
+    .season-stage {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 152px;
+      background: transparent;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 14px 14px 0 0;
+      touch-action: pan-y;
+    }
+    .season-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+    .season-stage-hint {
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.72;
+      pointer-events: none;
+      user-select: none;
+    }
+    html[data-season="1"]:not(.no-festive) .season-stage {
+      display: block;
+    }
+    html[data-season="1"]:not(.no-festive) .reading-col > .card {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      .season-stage { height: 124px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .season-stage { display: none !important; }
+    }
     .theme-picker {
       position: relative;
       display: inline-flex;
@@ -113,7 +213,9 @@
       right: 0;
       top: calc(100% + 6px);
       z-index: 80;
-      min-width: 196px;
+      min-width: 210px;
+      max-height: 75vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -674,15 +776,21 @@
     </section>
 
     <div class="workspace">
-      <article class="card">
-        <div class="pine-corner" id="pine-corner" aria-hidden="true"></div>
-        <div class="hint-bar">
-          <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
-          <span>划过或点击虚线词可直接看注音</span>
+      <div class="reading-col">
+        <div class="season-stage" id="season-stage" aria-hidden="true">
+          <canvas id="season-canvas"></canvas>
+          <span class="season-stage-hint" id="season-stage-hint"></span>
         </div>
-        <div id="source-note" class="source-note" style="display:none;"></div>
-        <div id="classical-root" class="classical-body"></div>
-      </article>
+        <article class="card">
+          <div class="pine-corner" id="pine-corner" aria-hidden="true"></div>
+          <div class="hint-bar">
+            <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+            <span>划过或点击虚线词可直接看注音</span>
+          </div>
+          <div id="source-note" class="source-note" style="display:none;"></div>
+          <div id="classical-root" class="classical-body"></div>
+        </article>
+      </div>
 
       <aside class="card panel-sticky">
         <div class="panel-tabs">
@@ -717,12 +825,16 @@
 
     // Restore theme & font size (shared across bookshelf & all reader pages)
     const themes = [
-      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
-      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
-      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
-      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", dots: ["#FAF6EE", "#A14A19"] },
-      { id: "light",       label: "月白", name: "月白",     group: "日常经典", dots: ["#F8FAFC", "#0F766E"] },
-      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", dots: ["#14161A", "#F59E0B"] },
+      { id: "spring",      label: "春樱", name: "春 · 樱落", group: "四季限定", icon: "🌸 ", dots: ["#E7F5E5", "#B93F6C", "#F8AFC8"], season: true, hint: "移动光标吹拂樱花瓣 · 点击起风" },
+      { id: "summer",      label: "夏野", name: "夏 · 蝶舞", group: "四季限定", icon: "🦋 ", dots: ["#E7F6FC", "#0A7BA3", "#36A868"], season: true, hint: "移动光标惊起蝴蝶与草浪" },
+      { id: "autumn",      label: "秋枫", name: "秋 · 叶落", group: "四季限定", icon: "🍂 ", dots: ["#FCF1D6", "#9E5416", "#E09A2B"], season: true, hint: "移动光标吹起满地落叶 · 点击起风" },
+      { id: "winter",      label: "冬雪", name: "冬 · 霜紫", group: "四季限定", icon: "🌨 ", dots: ["#F4F2FA", "#6E52A8", "#C8BBE6"], season: true, hint: "移动光标卷起雪花 · 点击起风" },
+      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", icon: "❄ ", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
+      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", icon: "❄ ", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
+      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", icon: "❄ ", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
+      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", icon: "🎨 ", dots: ["#FAF6EE", "#A14A19"] },
+      { id: "light",       label: "月白", name: "月白",     group: "日常经典", icon: "🎨 ", dots: ["#F8FAFC", "#0F766E"] },
+      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", icon: "🎨 ", dots: ["#14161A", "#F59E0B"] },
     ];
     const THEME_ID_KEY = "history_study_theme_id";
     const FESTIVE_OFF_KEY = "history_study_festive_off";
@@ -730,6 +842,799 @@
     if (!themes.some((t) => t.id === themeId)) themeId = "xmas-hearth";
     let festiveOn = localStorage.getItem(FESTIVE_OFF_KEY) !== "1";
     let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    // Interactive Four-Seasons Transparent Canvas Engine
+    const SeasonFX = (() => {
+      const stage = document.getElementById("season-stage");
+      const canvas = document.getElementById("season-canvas");
+      const hintEl = document.getElementById("season-stage-hint");
+      if (!stage || !canvas) return { setSeason() {} };
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let activeSeason = null;
+      let rafId = null;
+      let lastTs = 0;
+      let W = 640;
+      let H = 152;
+      let DPR = 1;
+      let clock = 0;
+
+      const mouse = { x: -999, y: -999, vx: 0, vy: 0, active: false, idleTimer: 0 };
+      let globalGust = 0;
+
+      // Shared particle & pile state
+      let items = [];
+      let settled = [];
+      let binSize = 6;
+      let bins = [];
+      let blades = [];
+      let flowers = [];
+      let butterflies = [];
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function resize(force = false) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const sizeChanged = Math.abs(rect.width - W) > 1 || Math.abs(rect.height - H) > 1;
+        if (!force && !sizeChanged && bins.length > 0) return;
+        W = rect.width;
+        H = rect.height;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const newCount = Math.max(12, Math.ceil(W / binSize));
+        if (!bins.length || force) {
+          initBins();
+        } else if (newCount !== bins.length) {
+          const oldBins = bins;
+          bins = new Array(newCount).fill(0).map((_, i) => {
+            const src = Math.min(oldBins.length - 1, Math.floor((i / newCount) * oldBins.length));
+            return oldBins[src] || 0;
+          });
+        }
+        if (activeSeason === "summer" && (sizeChanged || force || !blades.length)) buildMeadow();
+      }
+
+      function initBins() {
+        const count = Math.max(12, Math.ceil(W / binSize));
+        bins = new Array(count).fill(0);
+      }
+
+      function getBinIdx(x) {
+        return clamp(Math.floor(x / binSize), 0, Math.max(0, bins.length - 1));
+      }
+
+      function addPile(x, amount, spread = 1) {
+        if (!bins.length) return;
+        const ci = getBinIdx(x);
+        const maxPile = activeSeason === "winter" ? 30 : activeSeason === "autumn" ? 24 : 22;
+        for (let d = -spread; d <= spread; d++) {
+          const i = ci + d;
+          if (i < 0 || i >= bins.length) continue;
+          const weight = 1 - Math.abs(d) / (spread + 1);
+          bins[i] = Math.min(maxPile, bins[i] + amount * weight);
+        }
+      }
+
+      function smoothBins() {
+        if (bins.length < 3) return;
+        for (let i = 1; i < bins.length - 1; i++) {
+          const avg = (bins[i - 1] + bins[i] * 2 + bins[i + 1]) / 4;
+          bins[i] = bins[i] + (avg - bins[i]) * 0.14;
+        }
+      }
+
+      function createSpringPetal(atBottom = false, fromTop = false) {
+        const colors = ["#F9B4CB", "#F58FB1", "#FCD4E1", "#EE7DA3", "#FFE4ED"];
+        const x = rand(-10, W + 10);
+        return {
+          x,
+          y: atBottom ? H - rand(2, 11) : fromTop ? rand(-24, -4) : rand(0, H * 0.8),
+          vx: rand(-12, 18),
+          vy: rand(16, 32),
+          size: rand(5, 9),
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-2.2, 2.2),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(14, 30),
+          flipSpeed: rand(1.8, 3.6),
+          color: pick(colors),
+          alpha: rand(0.76, 0.96),
+        };
+      }
+
+      function createAutumnLeaf(atBottom = false, fromTop = false) {
+        const colors = ["#F0B429", "#E08A1E", "#C85A17", "#8C4A22", "#6B3E26", "#B86E2E", "#D9A036"];
+        const size = rand(5.5, 13.5);
+        return {
+          x: rand(-12, W + 12),
+          y: atBottom ? H - rand(2, 12) : fromTop ? rand(-28, -6) : rand(0, H * 0.82),
+          vx: rand(-16, 22),
+          vy: rand(16, 30) * (0.7 + size / 18),
+          size,
+          kind: Math.random() < 0.45 ? "maple" : "oval",
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-2.4, 2.4),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(16, 34),
+          flipSpeed: rand(1.4, 3.0),
+          mass: 0.7 + size / 12,
+          color: pick(colors),
+          alpha: rand(0.84, 0.98),
+        };
+      }
+
+      function createSnowFlake(fromTop = false) {
+        const isCrystal = Math.random() < 0.24;
+        const size = isCrystal ? rand(4.5, 8.0) : rand(1.8, 4.6);
+        const colors = ["#FFFFFF", "#F0EBFA", "#DFD6F4", "#ECE6FA"];
+        return {
+          x: rand(-10, W + 10),
+          y: fromTop ? rand(-22, -4) : rand(0, H * 0.9),
+          vx: rand(-10, 12),
+          vy: rand(22, 46) * (0.7 + size / 10),
+          size,
+          isCrystal,
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-1.2, 1.2),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(10, 26),
+          color: pick(colors),
+          alpha: rand(0.75, 0.98),
+        };
+      }
+
+      function buildMeadow() {
+        blades = [];
+        flowers = [];
+        const greens = ["#1F7F48", "#2B9A58", "#42B56C", "#65CA80", "#34A862"];
+        const count = Math.floor(W / 4.2);
+        for (let i = 0; i < count; i++) {
+          const x = (i / Math.max(1, count - 1)) * W + rand(-2.5, 2.5);
+          blades.push({
+            x,
+            h: rand(14, 36),
+            w: rand(1.6, 3.1),
+            bend: 0,
+            vbend: 0,
+            phase: rand(0, Math.PI * 2),
+            color: pick(greens),
+            depth: Math.random(),
+          });
+        }
+        blades.sort((a, b) => a.depth - b.depth);
+
+        const flowerPalettes = [
+          { petal: "#FFFFFF", center: "#F6C945" },
+          { petal: "#59BBE8", center: "#FFF6B8" },
+          { petal: "#F7D34D", center: "#D97F1E" },
+          { petal: "#F79BB3", center: "#FDE277" },
+          { petal: "#A7D96C", center: "#FFFFFF" },
+        ];
+        const flowerCount = Math.max(14, Math.floor(W / 28));
+        for (let i = 0; i < flowerCount; i++) {
+          const p = pick(flowerPalettes);
+          flowers.push({
+            x: rand(14, W - 14),
+            stemH: rand(18, 42),
+            r: rand(4.5, 7.6),
+            petals: pick([5, 6, 7]),
+            petalColor: p.petal,
+            centerColor: p.center,
+            bend: 0,
+            phase: rand(0, Math.PI * 2),
+            spin: rand(0, Math.PI * 2),
+          });
+        }
+      }
+
+      function createButterfly() {
+        const palettes = [
+          { wing: "#32A8E2", edge: "#165E8A", spot: "#BCEBFF" },
+          { wing: "#F5C83D", edge: "#A6760B", spot: "#FFF4C2" },
+          { wing: "#35BC9D", edge: "#166D59", spot: "#C7F6EA" },
+          { wing: "#F28B82", edge: "#A1453F", spot: "#FFE0DC" },
+          { wing: "#6D8FE8", edge: "#2D478F", spot: "#D9E4FF" },
+        ];
+        const pal = pick(palettes);
+        const targetFlower = flowers.length ? pick(flowers) : null;
+        return {
+          x: rand(24, W - 24),
+          y: rand(22, H - 38),
+          vx: rand(-24, 24),
+          vy: rand(-14, 14),
+          size: rand(7.5, 11.5),
+          wingPhase: rand(0, Math.PI * 2),
+          wingSpeed: rand(10, 15),
+          state: Math.random() < 0.38 && targetFlower ? "perched" : "flying",
+          perchFlower: targetFlower,
+          stateTimer: rand(1.4, 4.0),
+          tx: rand(24, W - 24),
+          ty: rand(20, H - 46),
+          scared: 0,
+          ...pal,
+        };
+      }
+
+      function seedScene(season) {
+        items = [];
+        settled = [];
+        blades = [];
+        flowers = [];
+        butterflies = [];
+        initBins();
+        if (season === "spring") {
+          for (let i = 0; i < 42; i++) items.push(createSpringPetal(false, false));
+          // Pre-seed a delicate starter carpet of sakura petals along the bottom
+          const baseCount = Math.min(110, Math.floor(W / 6));
+          for (let i = 0; i < baseCount; i++) {
+            const p = createSpringPetal(true, false);
+            p.y = H - rand(2, 8);
+            p.rot = rand(-0.6, 0.6);
+            settled.push(p);
+            addPile(p.x, 0.85, 2);
+          }
+        } else if (season === "summer") {
+          buildMeadow();
+          const bCount = clamp(Math.floor(W / 58), 8, 15);
+          for (let i = 0; i < bCount; i++) butterflies.push(createButterfly());
+        } else if (season === "autumn") {
+          for (let i = 0; i < 38; i++) items.push(createAutumnLeaf(false, false));
+          const baseCount = Math.min(95, Math.floor(W / 7));
+          for (let i = 0; i < baseCount; i++) {
+            const lf = createAutumnLeaf(true, false);
+            lf.y = H - rand(2, 9);
+            lf.rot = rand(-1.2, 1.2);
+            settled.push(lf);
+            addPile(lf.x, 0.9, 2);
+          }
+        } else if (season === "winter") {
+          for (let i = 0; i < 74; i++) items.push(createSnowFlake(false));
+          // Pre-seed a gentle thin snow layer along the bottom
+          for (let i = 0; i < bins.length; i++) {
+            bins[i] = 5 + Math.sin(i * 0.25) * 1.8 + Math.random() * 1.2;
+          }
+        }
+      }
+
+      function drawPetal(p, isResting = false) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const sx = isResting ? 1 : 0.45 + 0.55 * Math.abs(Math.cos(p.phase * p.flipSpeed));
+        ctx.scale(sx, isResting ? 0.55 : 1);
+        const s = p.size;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.85);
+        ctx.bezierCurveTo(-s * 1.15, s * 0.15, -s * 0.9, -s * 0.95, -s * 0.18, -s * 0.72);
+        ctx.lineTo(0, -s * 0.42);
+        ctx.lineTo(s * 0.18, -s * 0.72);
+        ctx.bezierCurveTo(s * 0.9, -s * 0.95, s * 1.15, s * 0.15, 0, s * 0.85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLeaf(lf, isResting = false) {
+        ctx.save();
+        ctx.translate(lf.x, lf.y);
+        ctx.rotate(lf.rot);
+        const sx = isResting ? 1 : 0.4 + 0.6 * Math.abs(Math.cos(lf.phase * lf.flipSpeed));
+        ctx.scale(sx, isResting ? 0.58 : 1);
+        const s = lf.size;
+        ctx.globalAlpha = lf.alpha;
+        ctx.fillStyle = lf.color;
+        if (lf.kind === "maple") {
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.24, -s * 0.35);
+          ctx.lineTo(s * 0.9, -s * 0.48);
+          ctx.lineTo(s * 0.45, s * 0.08);
+          ctx.lineTo(s * 0.72, s * 0.58);
+          ctx.lineTo(0, s * 0.38);
+          ctx.lineTo(-s * 0.72, s * 0.58);
+          ctx.lineTo(-s * 0.45, s * 0.08);
+          ctx.lineTo(-s * 0.9, -s * 0.48);
+          ctx.lineTo(-s * 0.24, -s * 0.35);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(s * 0.82, -s * 0.15, 0, s);
+          ctx.quadraticCurveTo(-s * 0.82, -s * 0.15, 0, -s);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Subtle midrib vein
+        ctx.strokeStyle = "rgba(45, 24, 10, 0.28)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.65);
+        ctx.lineTo(0, s * 0.85);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSnowFlake(sf) {
+        ctx.save();
+        ctx.translate(sf.x, sf.y);
+        ctx.globalAlpha = sf.alpha;
+        if (sf.isCrystal) {
+          ctx.rotate(sf.rot);
+          ctx.strokeStyle = "rgba(126, 98, 184, 0.52)";
+          ctx.lineWidth = 1.15;
+          const r = sf.size;
+          for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            ctx.moveTo(-r * 0.28, -r * 0.66);
+            ctx.lineTo(0, -r * 0.48);
+            ctx.lineTo(r * 0.28, -r * 0.66);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const g = ctx.createRadialGradient(0, 0, 0.3, 0, 0, sf.size);
+          g.addColorStop(0, "#FFFFFF");
+          g.addColorStop(0.55, sf.color);
+          g.addColorStop(1, "rgba(155, 134, 202, 0.12)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, sf.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSnowBank() {
+        if (!bins.length) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, H + 4);
+        ctx.lineTo(0, H - bins[0]);
+        for (let i = 0; i < bins.length - 1; i++) {
+          const x1 = i * binSize + binSize / 2;
+          const y1 = H - bins[i];
+          const x2 = (i + 1) * binSize + binSize / 2;
+          const y2 = H - bins[i + 1];
+          const xc = (x1 + x2) / 2;
+          const yc = (y1 + y2) / 2;
+          ctx.quadraticCurveTo(x1, y1, xc, yc);
+        }
+        ctx.lineTo(W, H - bins[bins.length - 1]);
+        ctx.lineTo(W, H + 4);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, H - 30, 0, H);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+        grad.addColorStop(0.55, "rgba(237, 232, 248, 0.95)");
+        grad.addColorStop(1, "rgba(216, 206, 238, 0.96)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(139, 114, 194, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawButterfly(b) {
+        const flap = b.state === "perched"
+          ? 0.55 + 0.35 * Math.sin(b.wingPhase * 0.22)
+          : 0.2 + 0.8 * Math.abs(Math.sin(b.wingPhase));
+        const angle = b.state === "perched" ? -0.25 : Math.atan2(b.vy, b.vx) * 0.28;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(angle);
+        const s = b.size;
+
+        // Left & right wings
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.scale(side * flap, 1);
+          // Upper wing
+          ctx.fillStyle = b.wing;
+          ctx.strokeStyle = b.edge;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(s * 0.4, -s * 1.15, s * 1.45, -s * 0.85, s * 1.12, -s * 0.05);
+          ctx.bezierCurveTo(s * 0.85, s * 0.25, s * 0.25, s * 0.15, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          // Lower wing
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(s * 0.7, s * 0.1, s * 1.0, s * 0.85, s * 0.45, s * 0.92);
+          ctx.bezierCurveTo(s * 0.12, s * 0.95, 0, s * 0.4, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          // Highlight spot
+          ctx.fillStyle = b.spot;
+          ctx.globalAlpha = 0.72;
+          ctx.beginPath();
+          ctx.arc(s * 0.68, -s * 0.34, s * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Body
+        ctx.fillStyle = b.edge;
+        ctx.beginPath();
+        ctx.ellipse(0, s * 0.05, s * 0.14, s * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function stepFalling(dt, kind) {
+        globalGust *= Math.pow(0.28, dt);
+        mouse.vx *= Math.pow(0.08, dt);
+        mouse.vy *= Math.pow(0.08, dt);
+        if (mouse.idleTimer > 0) mouse.idleTimer -= dt;
+        const maxSettled = kind === "spring" ? 260 : 210;
+
+        for (let i = 0; i < items.length; i++) {
+          const p = items[i];
+          p.phase += dt;
+          const mass = p.mass || 1;
+
+          // Base breeze + sinusoidal flutter
+          const sway = Math.sin(p.phase * (kind === "winter" ? 1.5 : 2.1)) * p.sway;
+          p.vx += ((globalGust * 1.2 + sway) - p.vx) * Math.min(1, dt * 1.8);
+          p.vy += ((kind === "winter" ? 30 : 26) - p.vy) * Math.min(1, dt * 0.7);
+
+          // Cursor wind force
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = kind === "winter" ? 175 : 155;
+            if (dist < radius && dist > 1) {
+              const force = (1 - dist / radius) / mass;
+              p.vx += (mouse.vx * 1.15 + (dx / dist) * 52) * force * dt * 7;
+              p.vy += (mouse.vy * 0.75 + (dy / dist) * 32 - 38) * force * dt * 5;
+              p.vrot += (mouse.vx * 0.015) * force;
+            }
+          }
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          p.vrot *= Math.pow(0.65, dt);
+
+          // Wrap horizontally
+          if (p.x < -18) p.x = W + 14;
+          if (p.x > W + 18) p.x = -14;
+
+          // Check landing on pile
+          const floorY = H - (bins[getBinIdx(p.x)] || 0) - (kind === "winter" ? 1 : 3);
+          if (p.y >= floorY) {
+            if (kind === "winter") {
+              addPile(p.x, p.isCrystal ? 0.55 : 0.34, 3);
+              items[i] = createSnowFlake(true);
+            } else {
+              addPile(p.x, kind === "autumn" ? 0.65 : 0.5, 2);
+              p.y = floorY + rand(-1.5, 1.5);
+              p.rot = rand(-1.1, 1.1);
+              settled.push(p);
+              if (settled.length > maxSettled) {
+                settled.splice(0, settled.length - maxSettled);
+              }
+              items[i] = kind === "spring" ? createSpringPetal(false, true) : createAutumnLeaf(false, true);
+            }
+          }
+        }
+
+        // Let strong cursor gusts lift resting petals/leaves back into the air!
+        if (mouse.active && mouse.idleTimer > 0 && Math.hypot(mouse.vx, mouse.vy) > 35) {
+          if (kind === "winter") {
+            const ci = getBinIdx(mouse.x);
+            if (mouse.y > H - 62) {
+              for (let d = -4; d <= 4; d++) {
+                const idx = ci + d;
+                if (idx >= 0 && idx < bins.length && bins[idx] > 3) {
+                  bins[idx] -= 0.16;
+                }
+              }
+              if (items.length < 105 && Math.random() < 0.75) {
+                const sf = createSnowFlake(false);
+                sf.x = clamp(mouse.x + rand(-24, 24), 4, W - 4);
+                sf.y = H - (bins[ci] || 4) - 2;
+                sf.vx = mouse.vx * 0.8 + rand(-30, 30);
+                sf.vy = -rand(45, 95);
+                items.push(sf);
+              }
+            }
+          } else {
+            for (let i = settled.length - 1; i >= 0; i--) {
+              const s = settled[i];
+              const dist = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+              if (dist < 78 && Math.random() < 0.24) {
+                settled.splice(i, 1);
+                s.vx = mouse.vx * 0.9 + rand(-40, 40);
+                s.vy = -rand(55, 130);
+                s.vrot = rand(-5, 5);
+                const ci = getBinIdx(s.x);
+                if (bins[ci] > 2) bins[ci] -= 0.45;
+                if (items.length < 72) items.push(s);
+              }
+            }
+          }
+        }
+
+        // Gently relax excess snow particles spawned by gusts
+        if (kind === "winter" && items.length > 78 && Math.random() < 0.08) {
+          items.pop();
+        }
+        smoothBins();
+
+        // Draw settled carpet or snowbank
+        if (kind === "winter") {
+          drawSnowBank();
+        } else {
+          for (let i = 0; i < settled.length; i++) {
+            if (kind === "spring") drawPetal(settled[i], true);
+            else drawLeaf(settled[i], true);
+          }
+        }
+        // Draw falling items
+        for (let i = 0; i < items.length; i++) {
+          if (kind === "spring") drawPetal(items[i], false);
+          else if (kind === "autumn") drawLeaf(items[i], false);
+          else drawSnowFlake(items[i]);
+        }
+      }
+
+      function stepSummer(dt) {
+        mouse.vx *= Math.pow(0.1, dt);
+        mouse.vy *= Math.pow(0.1, dt);
+        if (mouse.idleTimer > 0) mouse.idleTimer -= dt;
+        const speed = Math.hypot(mouse.vx, mouse.vy);
+
+        // Draw swaying grass blades
+        for (const bl of blades) {
+          const breeze = Math.sin(clock * 1.9 + bl.phase + bl.x * 0.018) * 6;
+          let targetBend = breeze;
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = bl.x - mouse.x;
+            const dy = (H - bl.h * 0.5) - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 110) {
+              targetBend += ((dx >= 0 ? 1 : -1) * 14 + mouse.vx * 0.12) * (1 - dist / 110);
+            }
+          }
+          bl.bend += (targetBend - bl.bend) * Math.min(1, dt * 6);
+          ctx.beginPath();
+          ctx.moveTo(bl.x, H + 2);
+          ctx.quadraticCurveTo(bl.x + bl.bend * 0.5, H - bl.h * 0.55, bl.x + bl.bend, H - bl.h);
+          ctx.strokeStyle = bl.color;
+          ctx.lineWidth = bl.w;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        // Draw swaying wildflowers
+        for (const fl of flowers) {
+          const breeze = Math.sin(clock * 1.7 + fl.phase + fl.x * 0.02) * 5;
+          let targetBend = breeze;
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = fl.x - mouse.x;
+            const dy = (H - fl.stemH) - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 100) {
+              targetBend += (mouse.vx * 0.1 + (dx >= 0 ? 8 : -8)) * (1 - dist / 100);
+            }
+          }
+          fl.bend += (targetBend - fl.bend) * Math.min(1, dt * 5);
+          const tx = fl.x + fl.bend;
+          const ty = H - fl.stemH;
+
+          ctx.beginPath();
+          ctx.moveTo(fl.x, H + 2);
+          ctx.quadraticCurveTo(fl.x + fl.bend * 0.45, H - fl.stemH * 0.5, tx, ty);
+          ctx.strokeStyle = "#2A8F52";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(tx, ty);
+          ctx.rotate(fl.spin + fl.bend * 0.03);
+          ctx.fillStyle = fl.petalColor;
+          for (let p = 0; p < fl.petals; p++) {
+            const a = (p / fl.petals) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(a) * fl.r * 0.62, Math.sin(a) * fl.r * 0.62, fl.r * 0.48, fl.r * 0.3, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = fl.centerColor;
+          ctx.beginPath();
+          ctx.arc(0, 0, fl.r * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Update & draw butterflies
+        for (const b of butterflies) {
+          b.wingPhase += dt * (b.scared > 0 ? b.wingSpeed * 2.1 : b.wingSpeed);
+          if (b.scared > 0) b.scared = Math.max(0, b.scared - dt);
+          b.stateTimer -= dt;
+
+          // Startle butterflies when cursor approaches
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = b.x - mouse.x;
+            const dy = b.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const triggerR = b.state === "perched" ? 135 : 115;
+            if (dist < triggerR && (speed > 6 || b.state === "perched")) {
+              b.state = "flying";
+              b.scared = 1.2;
+              b.stateTimer = rand(1.8, 3.2);
+              const nx = dist > 1 ? dx / dist : Math.random() - 0.5;
+              const ny = dist > 1 ? dy / dist : -1;
+              b.vx = nx * rand(95, 165) + mouse.vx * 0.25;
+              b.vy = Math.min(-35, ny * rand(80, 145) - 20);
+              b.tx = clamp(b.x + nx * rand(110, 220), 20, W - 20);
+              b.ty = rand(16, H - 56);
+            }
+          }
+
+          if (b.state === "perched" && b.perchFlower) {
+            const fl = b.perchFlower;
+            b.x = fl.x + fl.bend;
+            b.y = H - fl.stemH - 2;
+            if (b.stateTimer <= 0) {
+              b.state = "flying";
+              b.stateTimer = rand(2.5, 5.2);
+              b.tx = rand(24, W - 24);
+              b.ty = rand(18, H - 50);
+              b.vy = -rand(30, 55);
+            }
+          } else {
+            const toX = b.tx - b.x;
+            const toY = b.ty - b.y;
+            const d = Math.hypot(toX, toY);
+            if (d < 20 || b.stateTimer <= 0) {
+              if (flowers.length && Math.random() < 0.34 && b.scared <= 0) {
+                b.perchFlower = pick(flowers);
+                b.state = "perched";
+                b.stateTimer = rand(1.8, 4.2);
+              } else {
+                b.tx = rand(24, W - 24);
+                b.ty = rand(18, H - 48);
+                b.stateTimer = rand(1.8, 3.8);
+              }
+            }
+            const maxSpd = b.scared > 0 ? 150 : 62;
+            if (d > 1) {
+              b.vx += (toX / d) * (b.scared > 0 ? 140 : 75) * dt;
+              b.vy += (toY / d) * (b.scared > 0 ? 120 : 65) * dt;
+            }
+            b.vy += Math.sin(clock * 4 + b.wingPhase * 0.25) * 28 * dt;
+            const spd = Math.hypot(b.vx, b.vy);
+            if (spd > maxSpd) {
+              b.vx = (b.vx / spd) * maxSpd;
+              b.vy = (b.vy / spd) * maxSpd;
+            }
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            if (b.x < 12) { b.x = 12; b.vx = Math.abs(b.vx); }
+            if (b.x > W - 12) { b.x = W - 12; b.vx = -Math.abs(b.vx); }
+            if (b.y < 12) { b.y = 12; b.vy = Math.abs(b.vy) * 0.7; }
+            if (b.y > H - 24) { b.y = H - 24; b.vy = -Math.abs(b.vy) * 0.7; }
+          }
+
+          drawButterfly(b);
+        }
+      }
+
+      function frame(ts) {
+        if (!activeSeason || !festiveOn || reducedMotion) {
+          rafId = null;
+          return;
+        }
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+        clock += dt;
+
+        ctx.clearRect(0, 0, W, H);
+        if (activeSeason === "summer") {
+          stepSummer(dt);
+        } else {
+          stepFalling(dt, activeSeason);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function startLoop() {
+        if (rafId || !activeSeason || !festiveOn || reducedMotion) return;
+        lastTs = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stopLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, W, H);
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const nx = clientX - rect.left;
+        const ny = clientY - rect.top;
+        if (nx >= -40 && nx <= rect.width + 40 && ny >= -40 && ny <= rect.height + 60) {
+          if (mouse.active) {
+            mouse.vx = clamp((nx - mouse.x) * 18, -320, 320);
+            mouse.vy = clamp((ny - mouse.y) * 14, -220, 220);
+          }
+          mouse.x = nx;
+          mouse.y = ny;
+          mouse.active = true;
+          mouse.idleTimer = 0.45;
+        }
+      }
+
+      stage.addEventListener("pointermove", (ev) => updatePointer(ev.clientX, ev.clientY));
+      stage.addEventListener("pointerleave", () => { mouse.active = false; });
+      stage.addEventListener("pointerdown", (ev) => {
+        updatePointer(ev.clientX, ev.clientY);
+        if (activeSeason === "summer") {
+          mouse.vx = (Math.random() - 0.5) * 140;
+          mouse.vy = -80;
+          mouse.idleTimer = 0.7;
+        } else {
+          globalGust = (Math.random() < 0.5 ? -1 : 1) * rand(90, 160);
+          mouse.vx = globalGust * 1.4;
+          mouse.vy = -90;
+          mouse.idleTimer = 0.7;
+        }
+      });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          if (activeSeason && festiveOn) resize();
+        }).observe(stage);
+      }
+
+      return {
+        setSeason(id, hintText) {
+          const valid = ["spring", "summer", "autumn", "winter"].includes(id);
+          activeSeason = valid ? id : null;
+          if (hintEl) hintEl.textContent = hintText || "";
+          if (valid && festiveOn && !reducedMotion) {
+            requestAnimationFrame(() => {
+              resize(true);
+              seedScene(id);
+              startLoop();
+            });
+          } else {
+            stopLoop();
+          }
+        },
+        refreshVisibility() {
+          if (activeSeason && festiveOn && !reducedMotion) {
+            resize();
+            if (!items.length && !blades.length) seedScene(activeSeason);
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+      };
+    })();
 
     function renderPineCorner() {
       const box = document.getElementById("pine-corner");
@@ -781,7 +1686,7 @@
       }
       htmlOut += `<hr class="theme-menu-sep" />
         <label class="theme-toggle-row">
-          <span>微雪与松枝角标</span>
+          <span>动态景色与节令装饰</span>
           <input type="checkbox" id="chk-festive" ${festiveOn ? "checked" : ""} />
         </label>`;
       menu.innerHTML = htmlOut;
@@ -798,6 +1703,7 @@
           festiveOn = chk.checked;
           localStorage.setItem(FESTIVE_OFF_KEY, festiveOn ? "0" : "1");
           document.documentElement.classList.toggle("no-festive", !festiveOn);
+          SeasonFX.refreshVisibility();
         };
       }
     }
@@ -805,12 +1711,14 @@
     function applyTheme() {
       const t = themes.find((x) => x.id === themeId) || themes[0];
       document.documentElement.setAttribute("data-theme", t.id);
+      document.documentElement.setAttribute("data-season", t.season ? "1" : "0");
       document.documentElement.classList.toggle("no-festive", !festiveOn);
-      document.getElementById("btn-theme").textContent = (t.festive ? "❄ " : "🎨 ") + t.label + " ▾";
+      document.getElementById("btn-theme").textContent = (t.icon || "🎨 ") + t.label + " ▾";
       localStorage.setItem(THEME_ID_KEY, t.id);
       renderPineCorner();
       ensureSnow();
       renderThemeMenu();
+      SeasonFX.setSeason(t.id, t.hint || "");
     }
     function applyFont() {
       document.documentElement.style.setProperty("--text-size", fontSize + "px");
