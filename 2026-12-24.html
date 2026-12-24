@@ -927,15 +927,17 @@
             span.dataset.start = String(s.start);
             span.dataset.end = String(s.end);
             timedNodes.push({ el: span, start: s.start, end: s.end });
-            span.addEventListener("click", (ev) => {
-              const mark = ev.target.closest("mark.gloss");
-              if (mark && !document.body.classList.contains("hide-gloss")) {
-                showPopover(Number(mark.dataset.gid), ev);
-                return;
-              }
-              seekAndPlay(s.start);
-            });
           }
+          span.addEventListener("click", (ev) => {
+            const mark = ev.target.closest("mark.gloss");
+            if (mark && !document.body.classList.contains("hide-gloss")) {
+              showPopover(Number(mark.dataset.gid), ev);
+              return;
+            }
+            if (typeof s.start === "number") {
+              seekAndPlay(s.start);
+            }
+          });
           p.appendChild(span);
         }
         root.appendChild(p);
@@ -957,10 +959,15 @@
       const g = PACK.glossary.find((x) => x.id === gid);
       if (!g) return;
       document.getElementById("pop-title").textContent = g.head;
-      document.getElementById("pop-body").innerHTML = escapeHtml(g.explanation);
+      document.getElementById("pop-body").innerHTML = inlineHtmlSafe(g.explanation);
       popover.style.display = "block";
-      const x = Math.min(window.innerWidth - 360, Math.max(12, ev.clientX - 40));
-      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      const rect = popover.getBoundingClientRect();
+      const popW = rect.width || Math.min(340, window.innerWidth - 24);
+      const popH = rect.height || 140;
+      const x = Math.min(window.innerWidth - popW - 12, Math.max(12, ev.clientX - 40));
+      const y = ev.clientY + 14 + popH > window.innerHeight - 12
+        ? Math.max(12, ev.clientY - popH - 12)
+        : Math.max(12, ev.clientY + 14);
       popover.style.left = x + "px";
       popover.style.top = y + "px";
     }
