@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-29（周二）｜《庄子·外篇·秋水》（上）：望洋兴叹、井蛙三喻与大小无界</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --surface: #FFFDF8;
+      --surface-2: #F3ECE0;
+      --border: #E5DCCB;
+      --ink: #2A241E;
+      --muted: #6F6458;
+      --accent: #A14A19;
+      --accent-soft: #FBE9D7;
+      --active-bg: #FEF0C7;
+      --active-border: #D97706;
+      --gloss-line: #B45309;
+      --shadow: 0 4px 20px rgba(42, 36, 30, 0.06);
+    }
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --active-bg: #FEF3C7;
+      --active-border: #D97706;
+      --gloss-line: #0F766E;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161A;
+      --surface: #1C1F26;
+      --surface-2: #252A34;
+      --border: #2F3644;
+      --ink: #E5E7EB;
+      --muted: #9CA3AF;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --active-bg: rgba(245, 158, 11, 0.22);
+      --active-border: #F59E0B;
+      --gloss-line: #FBBF24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="xmas-hearth"] {
+      --bg: #FBF6EE;
+      --surface: #FFFCF7;
+      --surface-2: #F1EAE0;
+      --border: #DFD4C4;
+      --ink: #23201B;
+      --muted: #665E52;
+      --accent: #1F4D3A;
+      --accent-soft: #E2ECE6;
+      --active-bg: #F7E9C6;
+      --active-border: #B88A3B;
+      --gloss-line: #9B2C2C;
+      --shadow: 0 6px 24px rgba(31, 77, 58, 0.08);
+      --festive-green: #1F4D3A;
+      --festive-red: #9B2C2C;
+      --festive-gold: #B88A3B;
+      --snow-color: rgba(184, 138, 59, 0.34);
+      --glow-grad: radial-gradient(circle, rgba(230, 179, 90, 0.22) 0%, rgba(155, 44, 44, 0.05) 55%, transparent 75%);
+    }
+    html[data-theme="xmas-candle"] {
+      --bg: #111816;
+      --surface: #1A2420;
+      --surface-2: #22302B;
+      --border: #2E4039;
+      --ink: #EDE6DA;
+      --muted: #9AA8A1;
+      --accent: #E6B35A;
+      --accent-soft: rgba(230, 179, 90, 0.16);
+      --active-bg: rgba(230, 179, 90, 0.22);
+      --active-border: #E6B35A;
+      --gloss-line: #D96C66;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      --festive-green: #4E8B70;
+      --festive-red: #D96C66;
+      --festive-gold: #E6B35A;
+      --snow-color: rgba(237, 230, 218, 0.48);
+      --glow-grad: radial-gradient(circle, rgba(230, 179, 90, 0.18) 0%, rgba(200, 90, 84, 0.07) 55%, transparent 75%);
+    }
+    html[data-theme="xmas-berry"] {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-2: #EBF0EE;
+      --border: #D5DFDA;
+      --ink: #1E2523;
+      --muted: #5C6B65;
+      --accent: #A62626;
+      --accent-soft: #FBEAEA;
+      --active-bg: #FDF2DF;
+      --active-border: #C28B3C;
+      --gloss-line: #2A4A43;
+      --shadow: 0 6px 22px rgba(42, 74, 67, 0.08);
+      --festive-green: #2A4A43;
+      --festive-red: #A62626;
+      --festive-gold: #C28B3C;
+      --snow-color: rgba(42, 74, 67, 0.26);
+      --glow-grad: radial-gradient(circle, rgba(166, 38, 38, 0.10) 0%, rgba(42, 74, 67, 0.07) 55%, transparent 75%);
+    }
+    html[data-theme="spring"] {
+      --bg: #F6FAF4;
+      --surface: #FFFFFF;
+      --surface-2: #ECF6EB;
+      --border: #CFE5CE;
+      --ink: #223328;
+      --muted: #55705F;
+      --accent: #B93F6C;
+      --accent-soft: #FDEAF1;
+      --active-bg: #FCEEF4;
+      --active-border: #DB6993;
+      --gloss-line: #398A52;
+      --shadow: 0 6px 24px rgba(57, 138, 82, 0.09);
+    }
+    html[data-theme="summer"] {
+      --bg: #F1F9FD;
+      --surface: #FFFFFF;
+      --surface-2: #E5F4EE;
+      --border: #C4E0E8;
+      --ink: #1A3138;
+      --muted: #496B73;
+      --accent: #0A7BA3;
+      --accent-soft: #DCF2FA;
+      --active-bg: #E2F6EB;
+      --active-border: #20935A;
+      --gloss-line: #1E8A55;
+      --shadow: 0 6px 24px rgba(10, 123, 163, 0.09);
+    }
+    html[data-theme="autumn"] {
+      --bg: #FCF6EA;
+      --surface: #FFFDFA;
+      --surface-2: #F4E9D5;
+      --border: #E2CFB2;
+      --ink: #382618;
+      --muted: #76583E;
+      --accent: #9E5416;
+      --accent-soft: #F9E8CE;
+      --active-bg: #FDECC8;
+      --active-border: #C97D16;
+      --gloss-line: #7B4B27;
+      --shadow: 0 6px 24px rgba(110, 68, 28, 0.10);
+    }
+    html[data-theme="winter"] {
+      --bg: #F8F7FC;
+      --surface: #FFFFFF;
+      --surface-2: #F0EDF8;
+      --border: #DDD8ED;
+      --ink: #2A2538;
+      --muted: #655D7B;
+      --accent: #6E52A8;
+      --accent-soft: #EFEAFA;
+      --active-bg: #F2EDFC;
+      --active-border: #8B72C2;
+      --gloss-line: #7E62B8;
+      --shadow: 0 6px 24px rgba(110, 82, 168, 0.09);
+    }
+    .reading-col {
+      min-width: 0;
+    }
+    .season-stage {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 152px;
+      background: transparent;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 14px 14px 0 0;
+      touch-action: pan-y;
+    }
+    .season-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+    .season-stage-hint {
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.72;
+      pointer-events: none;
+      user-select: none;
+    }
+    html[data-season="1"]:not(.no-festive) .season-stage {
+      display: block;
+    }
+    html[data-season="1"]:not(.no-festive) .reading-col > .card {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      .season-stage { height: 124px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .season-stage { display: none !important; }
+    }
+    .theme-picker {
+      position: relative;
+      display: inline-flex;
+    }
+    .theme-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 120;
+      min-width: 210px;
+      max-width: calc(100vw - 24px);
+      max-height: 75vh;
+      max-height: min(75dvh, calc(100dvh - 120px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .theme-menu.align-left { right: auto; left: 0; }
+    .theme-menu.open { display: block; }
+    .theme-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      z-index: 115;
+    }
+    body.theme-open .topbar { z-index: 110; }
+    @media (max-width: 640px) {
+      body.theme-open .theme-backdrop { display: block; }
+      .theme-menu {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        min-width: 0;
+        width: auto;
+        max-width: none;
+        max-height: 72vh;
+        max-height: 72dvh;
+        padding: 10px 10px 12px;
+        border-radius: 16px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.30);
+      }
+      .theme-menu.align-left { left: 12px; right: 12px; }
+      .theme-menu-label { font-size: 12px; padding: 6px 10px 3px; }
+      .theme-opt { padding: 10px; font-size: 14px; border-radius: 10px; }
+      .theme-dot { width: 12px; height: 12px; }
+      .theme-toggle-row { padding: 10px; font-size: 13px; }
+    }
+    .theme-menu-label {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px 2px;
+      font-weight: 600;
+    }
+    .theme-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .theme-opt:hover { background: var(--surface-2); }
+    .theme-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+    .theme-menu-sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 5px 4px;
+    }
+    .theme-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 8px;
+      user-select: none;
+    }
+    .theme-toggle-row:hover { background: var(--surface-2); color: var(--ink); }
+    .festive-glow {
+      display: none;
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, 120vw);
+      height: 300px;
+      border-radius: 999px;
+      filter: blur(56px);
+      background: var(--glow-grad);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .snow-layer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    @keyframes gentleSnowFall {
+      0% { transform: translateY(-14px) translateX(0); opacity: 0; }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.58; }
+      100% { transform: translateY(105vh) translateX(28px); opacity: 0; }
+    }
+    .snow-flake {
+      position: absolute;
+      top: -14px;
+      border-radius: 999px;
+      background: var(--snow-color);
+      animation: gentleSnowFall linear infinite;
+    }
+    .pine-corner {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    html[data-theme^="xmas-"]:not(.no-festive) .festive-glow,
+    html[data-theme^="xmas-"]:not(.no-festive) .snow-layer,
+    html[data-theme^="xmas-"]:not(.no-festive) .pine-corner {
+      display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer { display: none !important; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link, .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .pill-link:hover, .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .play-btn,
+    html[data-theme="xmas-candle"] .play-btn { color: #111816; }
+    .play-btn:hover { opacity: 0.92; }
+    .skip-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .scrub-wrap {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    input[type="range"].scrub {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .player-opts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel-sticky {
+      position: sticky;
+      top: 112px;
+      max-height: calc(100vh - 130px);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 960px) {
+      .panel-sticky {
+        position: static;
+        max-height: none;
+      }
+    }
+    .panel-tabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .classical-body {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      font-size: var(--text-size, 20px);
+      line-height: 2.05;
+    }
+    .classical-heading {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 8px;
+      padding: 2px 8px;
+      border-left: 3px solid var(--accent);
+      cursor: pointer;
+      border-radius: 0 6px 6px 0;
+      transition: background 0.15s ease;
+    }
+    .classical-heading:first-child { margin-top: 4px; }
+    .classical-heading.speaking, .sent.speaking {
+      background: var(--active-bg);
+      box-shadow: inset 3px 0 0 var(--active-border);
+      border-radius: 6px;
+    }
+    .classical-para {
+      margin: 0 0 14px;
+    }
+    .para-trans {
+      margin: -8px 0 18px;
+      padding: 6px 12px;
+      border-left: 2px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .para-trans-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    body.hide-trans .para-trans {
+      display: none;
+    }
+    .sent {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .sent:hover {
+      background: var(--surface-2);
+    }
+    .sent-time {
+      display: none;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    body.show-times .sent-time { display: inline; }
+    mark.gloss {
+      background: transparent;
+      color: inherit;
+      border-bottom: 1.5px dashed var(--gloss-line);
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+    }
+    mark.gloss:hover {
+      background: var(--accent-soft);
+    }
+    body.hide-gloss mark.gloss {
+      border-bottom: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .source-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 20px 0;
+    }
+    .hint-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .md-link { color: var(--accent); text-decoration: underline; }
+    .panel-body h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+    .panel-body h3:first-child { margin-top: 0; }
+    .panel-body p { margin: 0 0 10px; }
+    .panel-body ul, .panel-body ol { margin: 0 0 12px; padding-left: 20px; }
+    .panel-body li { margin-bottom: 6px; }
+    .panel-body code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .panel-body blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+    }
+    .gloss-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .gloss-card:hover { border-color: var(--accent); }
+    .gloss-head { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 10px;
+    }
+    .note-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+    .popover {
+      position: fixed;
+      z-index: 60;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      display: none;
+    }
+    .popover-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .popover-close {
+      float: right;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="festive-glow" aria-hidden="true"></div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a class="pill-link" href="./index.html">📚 晚读书架</a>
+          <a class="pill-link" href="./2026-12-28.html">← 2026-12-28</a>
+          
+        </div>
+        <div class="player-opts">
+          <button id="btn-follow" class="ctrl-btn active" title="播放时自动高亮并滚动到当前句">跟随高亮</button>
+          <button id="btn-trans" class="ctrl-btn active" title="显示或隐藏原文下方的白话翻译">译文</button>
+          <button id="btn-gloss" class="ctrl-btn active" title="在原文中用虚线标注生僻字词">字词高亮</button>
+          <button id="btn-times" class="ctrl-btn" title="显示每句起始时间">时间戳</button>
+          <button id="btn-font-down" class="ctrl-btn">A-</button>
+          <button id="btn-font-up" class="ctrl-btn">A+</button>
+          <div class="theme-picker" id="theme-picker">
+            <button id="btn-theme" class="ctrl-btn" title="切换外观主题">主题</button>
+            <div class="theme-backdrop" id="theme-backdrop"></div>
+            <div class="theme-menu" id="theme-menu"></div>
+          </div>
+        </div>
+      </div>
+      <div class="player-row">
+        <button id="btn-play" class="play-btn">▶ 播放朗读</button>
+        <button id="btn-back" class="skip-btn">-5s</button>
+        <button id="btn-fwd" class="skip-btn">+5s</button>
+        <div class="scrub-wrap">
+          <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.1" value="0" />
+          <span id="time-readout" class="time-label">00:00 / 00:00</span>
+        </div>
+        <div class="player-opts" id="speed-group">
+          <button class="ctrl-btn" data-rate="0.8">0.8x</button>
+          <button class="ctrl-btn active" data-rate="1">1.0x</button>
+          <button class="ctrl-btn" data-rate="1.2">1.2x</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" preload="metadata" src="2026-12-29_原文朗读.mp3"></audio>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="doc-title"></h1>
+      <div class="hero-meta" id="doc-meta"></div>
+    </section>
+
+    <div class="workspace">
+      <div class="reading-col">
+        <div class="season-stage" id="season-stage" aria-hidden="true">
+          <canvas id="season-canvas"></canvas>
+          <span class="season-stage-hint" id="season-stage-hint"></span>
+        </div>
+        <article class="card">
+          <div class="pine-corner" id="pine-corner" aria-hidden="true"></div>
+          <div class="hint-bar">
+            <span>💡 <strong>点击任意一句原文</strong>即可跳转朗读；<strong>按空格键</strong>随时暂停 / 继续</span>
+            <span>划过或点击虚线词可直接看注音</span>
+          </div>
+          <div id="source-note" class="source-note" style="display:none;"></div>
+          <div id="classical-root" class="classical-body"></div>
+        </article>
+      </div>
+
+      <aside class="card panel-sticky">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="glossary">字词注音</button>
+          <button class="tab-btn" data-tab="explain">白话串讲</button>
+          <button class="tab-btn" data-tab="tips">背景贴士</button>
+          <button class="tab-btn" data-tab="notes">思考随笔</button>
+        </div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="popover" class="popover">
+    <button class="popover-close" id="pop-close">✕</button>
+    <div class="popover-title" id="pop-title"></div>
+    <div id="pop-body"></div>
+  </div>
+
+  <script id="pack-data" type="application/json">{"date": "2026-12-29", "title": "2026-12-29（周二）｜《庄子·外篇·秋水》（上）：望洋兴叹、井蛙三喻与大小无界", "track": "子部", "source_notes_html": "", "blocks": [{"type": "heading", "text": "1. 河伯望洋与井蛙三喻", "start": 4.403, "end": 7.329}, {"type": "paragraph", "sentences": [{"text": "秋水时至，百川灌河。", "start": 7.33, "end": 10.214}, {"text": "泾流之大，两涘渚崖之间，不辩牛马。", "start": 10.213, "end": 14.389}, {"text": "于是焉河伯欣然自喜，以天下之美为尽在己。", "start": 14.389, "end": 19.673}, {"text": "顺流而东行，至于北海，东面而视，不见水端。", "start": 19.673, "end": 24.73}, {"text": "于是焉河伯始旋其面目，望洋向若而叹曰：“野语有之曰：‘闻道百，以为莫己若者’，我之谓也。", "start": 24.73, "end": 33.949}, {"text": "且夫我尝闻少仲尼之道而轻伯夷之义者，始吾弗信；", "start": 33.949, "end": 46.762}, {"text": "今我睹子之难穷也，吾非至于子之门则殆矣，吾长见笑于大方之家。”", "start": 46.761, "end": 58.139}], "translation": "秋天的洪水应时而至，千百条溪川一齐灌入黄河。河水主流浩大，两岸和水中小洲之间，宽阔到连牛马都分辨不清。于是河伯得意洋洋地自我欣喜，以为天底下所有的盛景都聚集在自己这里了。他顺流向东走，一直来到北海，朝东边望去，根本看不到水的尽头。这时河伯才收起得意的脸色，仰望浩瀚大海对着海神若感叹道：“俗话说得好：‘听到了许多道理，就以为没人比得上自己’，说的正是我啊！况且我从前听说有人认为孔子的学说浅陋、伯夷的道义微不足道，起初还不相信；今天亲眼看到您这般无穷无尽，我要是不走到您门前就危险了，势必长久被深明大道的大家所耻笑。”"}, {"type": "paragraph", "sentences": [{"text": "北海若曰：“井蛙不可以语于海者，拘于虚也；", "start": 46.761, "end": 58.139}, {"text": "夏虫不可以语于冰者，笃于时也；", "start": 58.139, "end": 64.416}, {"text": "曲士不可以语于道者，束于教也。", "start": 58.139, "end": 64.416}, {"text": "今尔出于崖涘，观于大海，乃知尔丑，尔将可与语大理矣。", "start": 58.139, "end": 64.416}, {"text": "天下之水，莫大于海：万川归之，不知何时止而不盈；", "start": 64.416, "end": 76.69}, {"text": "尾闾泄之，不知何时已而不虚；", "start": 76.69, "end": 80.142}, {"text": "春秋不变，水旱不知。", "start": 76.69, "end": 80.142}, {"text": "此其过江河之流，不可为量数。", "start": 76.69, "end": 80.142}, {"text": "而吾未尝以此自多者，自以比形于天地，而受气于阴阳，吾在于天地之间，犹小石小木之在大山也。", "start": 80.142, "end": 91.008}, {"text": "方存乎见少，又奚以自多！", "start": 91.009, "end": 94.573}, {"text": "计四海之在天地之间也，不似礨空之在大泽乎？", "start": 94.572, "end": 99.927}, {"text": "计中国之在海内，不似稊米之在太仓乎？", "start": 99.927, "end": 104.176}, {"text": "号物之数谓之万，人处一焉；", "start": 104.176, "end": 112.67}, {"text": "人卒九州，谷食之所生，舟车之所通，人处一焉。", "start": 112.67, "end": 117.23}, {"text": "此其比万物也，不似豪末之在于马体乎？", "start": 112.67, "end": 117.23}, {"text": "五帝之所连，三王之所争，仁人之所忧，任士之所劳，尽此矣！", "start": 117.23, "end": 124.233}, {"text": "伯夷辞之以为名，仲尼语之以为博。", "start": 124.233, "end": 127.997}, {"text": "此其自多也，不似尔向之自多于水乎？”", "start": 127.997, "end": 132.443}], "translation": "北海神若说道：“井底之蛙没法跟它谈论大海，是因为它被狭小的居处局限住了；夏天的虫子没法跟它谈论冰雪，是因为它被短暂的时令限制住了；乡曲偏狭之士没法跟他谈论大道，是因为他被固化的礼教束缚住了。如今你从河岸流出来，看见了大海，才知道自己原来多么鄙陋，你现在可以一起谈论大道理了。天下的水没有比海更大的：千百条江河汇入其中，不知何时停止却从不满溢；海底尾闾把海水排泄出去，不知何时终止却从不空虚；无论春秋还是水旱灾年都毫不知觉。大海的水量超过长江、黄河不知多少倍，可我从来不拿这自我夸耀——因为我知道自己不过是在天地之间承形、从阴阳之气里受生，我在天地之间，就像一颗小石头、一棵小树苗待在大山上一样。我正深感自己的渺小，又有什么值得自夸的呢？算算四海放在天地之间，不就像小蚁穴在大沼泽里一样吗？算算中原放在四海之内，不就像一粒稗米在大粮仓里一样吗？世上称物种的数量叫‘万’，人类只是其中之一；人类聚居在九州之内，凡粮食生长、舟车能通的地方，每个人又只是其中的一分子。人拿来跟万物相比，不就像一根细毫毛的尖端长在骏马身上一样吗？五帝所传承的基业，三王所争夺的天下，仁人所忧虑的世事，贤能之士所操劳的功业，全都在这微末之中罢了！伯夷辞让君位来博取清名，孔子大谈仁义礼乐来显示渊博——他们这样自我得意，不正像你刚才守着一河秋水沾沾自喜一样吗？”"}, {"type": "divider"}, {"type": "heading", "text": "2. 量无穷、时无止、分无常", "start": 132.443, "end": 135.866}, {"type": "paragraph", "sentences": [{"text": "河伯曰：“然则吾大天地而小豪末，可乎？”", "start": 135.866, "end": 140.198}, {"text": "北海若曰：“否。", "start": 140.199, "end": 142.401}, {"text": "夫物，量无穷，时无止，分无常，终始无故。", "start": 142.401, "end": 147.628}, {"text": "是故大知观于远近，故小而不寡，大而不多：知量无穷。", "start": 147.628, "end": 153.594}, {"text": "证向今故，故遥而不闷，掇而不跂：知时无止。", "start": 153.594, "end": 158.622}, {"text": "察乎盈虚，故得而不喜，失而不忧：知分之无常也。", "start": 158.622, "end": 164.389}, {"text": "明乎坦涂，故生而不说，死而不祸：知终始之不可故也。", "start": 164.389, "end": 170.554}, {"text": "计人之所知，不若其所不知；", "start": 170.554, "end": 182.571}, {"text": "其生之时，不若未生之时；", "start": 182.571, "end": 191.037}, {"text": "以其至小，求穷其至大之域，是故迷乱而不能自得也。", "start": 182.571, "end": 191.037}, {"text": "由此观之，又何以知豪末之足以定至细之倪，又何以知天地之足以穷至大之域！”", "start": 182.571, "end": 191.037}], "translation": "河伯问：“既然这样，那我把天地当成至大，把毫毛尖端当成至小，可以吗？”北海神若说：“不行。万物在空间容量上没有穷尽，时间流逝上没有终点，得失分际没有固定常例，生死终始也没有一成不变的定局。所以真正有大智慧的人同时观照远近，遇到小的不觉得欠缺，遇到大的不觉得多余——因为他知道体量无穷无尽；验证古今变迁，寿命绵长不觉得厌倦，生命短暂也不踮脚强求延年——因为他知道时间永无止境；洞察世事有满有缺，所以得到时不狂喜，失去时不忧伤——因为他知道得失分际本无常轨；看透生死不过一条平坦大路，所以活着不欣喜若狂，死去不当成大祸——因为他知道终始流转无法凝固不变。仔细算算，一个人所知道的远远不如他所不知道的多，他活着的这点时间也远远不如他未出生之前的漫长岁月；想凭着极度渺小的有限生命，去穷尽无限广阔的宇宙边界，所以才会心神迷乱、无法安然自得！由此看来，又怎么能认定毫毛尖就足够做最小的极限，又怎么能认定天地就足以包尽最大的边界呢？”"}, {"type": "divider"}, {"type": "heading", "text": "3. 至精无形与大人无己", "start": 191.037, "end": 193.835}, {"type": "paragraph", "sentences": [{"text": "河伯曰：“世之议者皆曰：‘至精无形，至大不可围。’", "start": 193.835, "end": 199.927}, {"text": "是信情乎？”", "start": 199.927, "end": 205.241}, {"text": "北海若曰：“夫自细视大者不尽，自大视细者不明。", "start": 199.927, "end": 205.241}, {"text": "夫精，小之微也；", "start": 205.241, "end": 210.184}, {"text": "郛，大之殷也：故异便。", "start": 210.185, "end": 212.032}, {"text": "此势之有也。", "start": 210.185, "end": 212.032}, {"text": "夫精粗者，期于有形者也；", "start": 212.031, "end": 221.22}, {"text": "无形者，数之所不能分也；", "start": 221.22, "end": 231.605}, {"text": "不可围者，数之所不能穷也。", "start": 221.22, "end": 231.605}, {"text": "可以言论者，物之粗也；", "start": 221.22, "end": 231.605}, {"text": "可以意致者，物之精也；", "start": 231.605, "end": 255.895}, {"text": "言之所不能论，意之所不能察致者，不期精粗焉。", "start": 231.605, "end": 255.895}, {"text": "是故大人之行：不出乎害人，不多仁恩；", "start": 231.605, "end": 255.895}, {"text": "动不为利，不贱门隶；", "start": 255.895, "end": 261.533}, {"text": "货财弗争，不多辞让；", "start": 255.895, "end": 261.533}, {"text": "事焉不借人，不多食乎力，不贱贪污；", "start": 255.895, "end": 261.533}, {"text": "行殊乎俗，不多辟异；", "start": 255.895, "end": 261.533}, {"text": "为在从众，不贱佞谄；", "start": 255.895, "end": 261.533}, {"text": "世之爵禄不足以为劝，戮耻不足以为辱；", "start": 255.895, "end": 261.533}, {"text": "知是非之不可为分，细大之不可为倪。", "start": 255.895, "end": 261.533}, {"text": "闻曰：‘道人不闻，至德不得，大人无己。’", "start": 255.895, "end": 261.533}, {"text": "约分之至也。”", "start": 261.533, "end": 264.533}], "translation": "河伯问：“世上议论的人都说：‘最精细的东西没有形体，最庞大的东西大到无法围量。’这话是真实的实情吗？”北海神若回答：“从小的视角看大的东西看不全面，从大的视角看小的东西看不真切。所谓精微，是小里面的极小；所谓庞郛，是大里面的极大，因此各自适用的场合不同，这是事物态势使然。所谓精细和粗大，都还局限在‘有形状’的事物范围里；真正没有形体的存在，是用数学无法切分的；大到无法环围的存在，也是用数字无法穷尽的。能用语言讲清楚的，只是事物粗浅的表层；能用意念体会到的，才触及事物精微的里层；而连语言讲不透、意念也察觉不到的终极之道，根本不受精细粗大的框定！因此，真正得道的大人行事：出发点不是为了害人，却也不夸耀恩惠仁义；行动不是为了私利，也不轻视看门差役；不跟人争夺财货，也不特意标榜谦让；做事不借助别人，但也不吹嘘自食其力，甚至不居高临下鄙薄贪污之人；行为与流俗不同，却不故意标新立异；处事顺随大众，也不轻蔑逢迎讨好的人。人世的爵禄不足以诱惑鼓励他，刑戮羞辱不足以折损辱没他——因为他明白是非无法机械切割，大小无法划定死板界限。古话讲：‘得道之人不求声名传扬，至德之人不计得失占有，大人忘却小我执念。’这就是安守分限、达到融通的极境。”"}, {"type": "divider"}], "glossary": [{"id": 0, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "泾流（jīng liú）", "explanation": "畅通直流的水流，形容水势浩大直泻（一作“径流”，即直通之水）。", "terms": ["泾流"]}, {"id": 1, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "两涘渚崖（sì zhǔ yá）", "explanation": "`涘`，岸边；`渚`，水中小块陆地；`崖`，水边高岸。", "terms": ["两涘渚崖"]}, {"id": 2, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "不辩（biàn）牛马", "explanation": "`辩` 通“辨”，分辨不清。", "terms": ["不辩牛马"]}, {"id": 3, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "望洋向若", "explanation": "`望洋`，仰望、茫然远望的样子（古亦作“望羊”，非“望着海洋”之意，后来衍生出成语“望洋兴叹”）；`若`，北海海神的名字。", "terms": ["望洋向若"]}, {"id": 4, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "莫己若", "explanation": "否定句宾语前置，即“莫若己”，没有谁比得上自己。", "terms": ["莫己若"]}, {"id": 5, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "大方之家", "explanation": "深明大道的专家、内行大家（后多省称“大方”或“贻笑大方”）。", "terms": ["大方之家"]}, {"id": 6, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "拘于虚（qū）", "explanation": "`虚` 通“墟”，指所居的狭小处所（即井口）。", "terms": ["拘于虚"]}, {"id": 7, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "笃于时（dǔ）", "explanation": "受制于季节时间的限制（`笃`，局限、拘限）。", "terms": ["笃于时"]}, {"id": 8, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "尾闾（wěi lǘ）", "explanation": "古代传说中海水汇集泄出的无底之处（今也用来比喻排泄出口）。", "terms": ["尾闾"]}, {"id": 9, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "自多", "explanation": "自我赞美、自以为多、骄傲。", "terms": ["自多"]}, {"id": 10, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "礨空（lěi kǒng）", "explanation": "小土堆或蚁穴小洞。**稊米（tí mǐ）**：像稗子一样微小的米粒。", "terms": ["礨空"]}, {"id": 11, "group": "第 1 段（秋水时至与井蛙三喻）", "head": "豪末", "explanation": "即“毫末”，秋天鸟兽新长的细毛尖端（极言细微）。", "terms": ["豪末"]}, {"id": 12, "group": "第 2 段（量无穷、时无止）", "head": "分（fèn）无常", "explanation": "各自所得的份限（穷通得失）没有固定不变的常例。", "terms": ["分无常"]}, {"id": 13, "group": "第 2 段（量无穷、时无止）", "head": "大知（zhì）", "explanation": "`知` 通“智”，大智慧。", "terms": ["大知"]}, {"id": 14, "group": "第 2 段（量无穷、时无止）", "head": "证向今故", "explanation": "验证明察古今变迁（`向`，昔、过去；`故`，旧、古）。", "terms": ["证向今故"]}, {"id": 15, "group": "第 2 段（量无穷、时无止）", "head": "遥而不闷，掇（duō）而不跂（qǐ）", "explanation": "时间长久而不觉得闷倦，生命短暂（`掇`，拾取，引申为短促）也不踮起脚尖急切贪求（`跂`，踮脚企盼）。", "terms": ["遥而不闷，掇而不跂", "遥而不闷", "掇而不跂"]}, {"id": 16, "group": "第 2 段（量无穷、时无止）", "head": "坦涂（tú）", "explanation": "`涂` 通“途”，平坦大路（指生与死顺其自然）。**不说（yuè）**：不喜悦（`说` 通“悦”）。", "terms": ["坦涂"]}, {"id": 17, "group": "第 2 段（量无穷、时无止）", "head": "至细之倪（ní）", "explanation": "极其细微的端倪、界限。", "terms": ["至细之倪"]}, {"id": 18, "group": "第 3 段（至精无形与大人无己）", "head": "信情", "explanation": "真实的实情。", "terms": ["信情"]}, {"id": 19, "group": "第 3 段（至精无形与大人无己）", "head": "郛（fú）", "explanation": "本指外城，此通“垺”，庞大、充盛。**大之殷（yīn）**：大中的极盛大者（`殷`，盛大）。", "terms": ["郛"]}, {"id": 20, "group": "第 3 段（至精无形与大人无己）", "head": "异便", "explanation": "各有各的便利和适用范围。**期于有形**：局限、停留在“有形状”的层面（`期`，限定）。", "terms": ["异便"]}, {"id": 21, "group": "第 3 段（至精无形与大人无己）", "head": "不多仁恩", "explanation": "不推崇、不标榜仁慈恩惠（本篇中连续出现的“不多……”均作“不推重、不夸耀……”解，正体现道家对儒家道德标榜的解构）。", "terms": ["不多仁恩"]}, {"id": 22, "group": "第 3 段（至精无形与大人无己）", "head": "门隶", "explanation": "看门的小吏仆役。", "terms": ["门隶"]}, {"id": 23, "group": "第 3 段（至精无形与大人无己）", "head": "辟异（pì yì）", "explanation": "乖僻奇异、标新立异（`辟` 通“僻”）。", "terms": ["辟异"]}, {"id": 24, "group": "第 3 段（至精无形与大人无己）", "head": "佞谄（nìng chǎn）", "explanation": "花言巧语奉承谄媚之人。", "terms": ["佞谄"]}, {"id": 25, "group": "第 3 段（至精无形与大人无己）", "head": "约分（yuē fèn）之至", "explanation": "约束自己、不妄加分别执着而达到的极致境界。", "terms": ["约分之至"]}], "sec1_html": "<ul>\n<li><strong>推送日期<\/strong>：2026 年 12 月 29 日（星期二 · 工作日 11:00 推送档）<\/li>\n<li><strong>轮动主线<\/strong>：<strong>子部 · 非儒家思想轻读<\/strong>（周二 · 道家）<\/li>\n<li><strong>当前进度<\/strong>：第 1 阶段 · 第 3 周（按 <code>progress.md<\/code>「优先顺延」插播《庄子·外篇·秋水》；全文 12 段拆 3 次轻读，今日先读前 3 段核心思辨对话）<\/li>\n<li><strong>今日篇目<\/strong>：<strong>《庄子·外篇·秋水》（上篇 · 第 1–3 段）<\/strong><\/li>\n<li><strong>本地语料来源<\/strong>：<a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/古文原文/庄子/外篇/秋水/text.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">庄子/外篇/秋水/text.txt<\/a> 与 <a href=\"file:///Users/oriana.wang/Desktop/oriana.wang/history_study/texts/Classical-Modern/双语数据/庄子/外篇/秋水/bitext.txt\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">bitext.txt<\/a>（已补齐规范嵌套引号）<\/li>\n<li><strong>预计用时（30–40 分钟）<\/strong>：<\/li>\n<li><strong>15 min<\/strong>：边听音频边通读这三段宏阔又犀利的哲学对话，点按虚线生僻字随时查注音，卡壳处打开 <strong><code>译文<\/code><\/strong> 对照；<\/li>\n<li><strong>10–15 min<\/strong>：读「白话脉络串讲」与「背景小贴士」（含今日《说文解字》字源彩蛋）；<\/li>\n<li><strong>5–10 min<\/strong>：在右侧「思考随笔」写两句灵感（输入口令可同步至 Google 表格）。<\/li>\n<\/ul>", "sec3_html": "<h3>第 1 段（秋水时至与井蛙三喻）<\/h3>\n<ul>\n<li><strong>泾流（jīng liú）<\/strong>：畅通直流的水流，形容水势浩大直泻（一作“径流”，即直通之水）。<\/li>\n<li><strong>两涘渚崖（sì zhǔ yá）<\/strong>：<code>涘<\/code>，岸边；<code>渚<\/code>，水中小块陆地；<code>崖<\/code>，水边高岸。<\/li>\n<li><strong>不辩（biàn）牛马<\/strong>：<code>辩<\/code> 通“辨”，分辨不清。<\/li>\n<li><strong>望洋向若<\/strong>：<code>望洋<\/code>，仰望、茫然远望的样子（古亦作“望羊”，非“望着海洋”之意，后来衍生出成语“望洋兴叹”）；<code>若<\/code>，北海海神的名字。<\/li>\n<li><strong>莫己若<\/strong>：否定句宾语前置，即“莫若己”，没有谁比得上自己。<\/li>\n<li><strong>大方之家<\/strong>：深明大道的专家、内行大家（后多省称“大方”或“贻笑大方”）。<\/li>\n<li><strong>拘于虚（qū）<\/strong>：<code>虚<\/code> 通“墟”，指所居的狭小处所（即井口）。<\/li>\n<li><strong>笃于时（dǔ）<\/strong>：受制于季节时间的限制（<code>笃<\/code>，局限、拘限）。<\/li>\n<li><strong>尾闾（wěi lǘ）<\/strong>：古代传说中海水汇集泄出的无底之处（今也用来比喻排泄出口）。<\/li>\n<li><strong>自多<\/strong>：自我赞美、自以为多、骄傲。<\/li>\n<li><strong>礨空（lěi kǒng）<\/strong>：小土堆或蚁穴小洞。<strong>稊米（tí mǐ）<\/strong>：像稗子一样微小的米粒。<\/li>\n<li><strong>豪末<\/strong>：即“毫末”，秋天鸟兽新长的细毛尖端（极言细微）。<\/li>\n<\/ul>\n<h3>第 2 段（量无穷、时无止）<\/h3>\n<ul>\n<li><strong>分（fèn）无常<\/strong>：各自所得的份限（穷通得失）没有固定不变的常例。<\/li>\n<li><strong>大知（zhì）<\/strong>：<code>知<\/code> 通“智”，大智慧。<\/li>\n<li><strong>证向今故<\/strong>：验证明察古今变迁（<code>向<\/code>，昔、过去；<code>故<\/code>，旧、古）。<\/li>\n<li><strong>遥而不闷，掇（duō）而不跂（qǐ）<\/strong>：时间长久而不觉得闷倦，生命短暂（<code>掇<\/code>，拾取，引申为短促）也不踮起脚尖急切贪求（<code>跂<\/code>，踮脚企盼）。<\/li>\n<li><strong>坦涂（tú）<\/strong>：<code>涂<\/code> 通“途”，平坦大路（指生与死顺其自然）。<strong>不说（yuè）<\/strong>：不喜悦（<code>说<\/code> 通“悦”）。<\/li>\n<li><strong>至细之倪（ní）<\/strong>：极其细微的端倪、界限。<\/li>\n<\/ul>\n<h3>第 3 段（至精无形与大人无己）<\/h3>\n<ul>\n<li><strong>信情<\/strong>：真实的实情。<\/li>\n<li><strong>郛（fú）<\/strong>：本指外城，此通“垺”，庞大、充盛。<strong>大之殷（yīn）<\/strong>：大中的极盛大者（<code>殷<\/code>，盛大）。<\/li>\n<li><strong>异便<\/strong>：各有各的便利和适用范围。<strong>期于有形<\/strong>：局限、停留在“有形状”的层面（<code>期<\/code>，限定）。<\/li>\n<li><strong>不多仁恩<\/strong>：不推崇、不标榜仁慈恩惠（本篇中连续出现的“不多……”均作“不推重、不夸耀……”解，正体现道家对儒家道德标榜的解构）。<\/li>\n<li><strong>门隶<\/strong>：看门的小吏仆役。<\/li>\n<li><strong>辟异（pì yì）<\/strong>：乖僻奇异、标新立异（<code>辟<\/code> 通“僻”）。<\/li>\n<li><strong>佞谄（nìng chǎn）<\/strong>：花言巧语奉承谄媚之人。<\/li>\n<li><strong>约分（yuē fèn）之至<\/strong>：约束自己、不妄加分别执着而达到的极致境界。<\/li>\n<\/ul>", "sec4_html": "<p>昨天我们在《世说新语》里看魏晋人怎么靠“识鉴”看穿人物结局，今天切入<strong>《庄子·秋水》<\/strong>，直接把视角从人世朝堂拉升到<strong>宇宙尺度<\/strong>。这段文字虽然挂在“外篇”，气魄和思辨精密程度却丝毫不输内篇：<\/p>\n<h3>1. 第一层：打破“局部最优”的傲慢（第 1 段）<\/h3>\n<p>开篇是极强的电影画面：秋水灌进黄河，水面阔到对面牛马都看不清，河伯立刻觉得自己就是全宇宙的中心。可顺流走到北海，眼界一空，刚才那点骄傲瞬间崩塌。<\/p>\n<p>北海若借此点出人类认知的三种牢笼——<strong>空间牢笼（井蛙拘于墟）、时间牢笼（夏虫笃于时）、观念牢笼（曲士束于教）<\/strong>。紧接着连用四个尺度嵌套把人类拉回真实比例：<strong>四海在天地间不过一个小蚁穴，中原在四海内不过大粮仓里一粒米，人类不过万物里的马毫尖端<\/strong>——顺手把儒家最爱标榜的五帝三王、伯夷让国、孔子博学全调侃了一遍：“这跟河伯刚看见涨水就自夸，有什么两样？”<\/p>\n<h3>2. 第二层：连“天地最大、毫末最小”也要掀翻（第 2 段）<\/h3>\n<p>河伯服了，退一步想找个新基准：“那我拿天地作最大、拿毫毛尖作最小，行不行？”北海若一口否定：<strong>“否！”<\/strong><\/p>\n<p>因为<strong>“量无穷，时无止，分无常，终始无故”<\/strong>——宇宙和微观都没有绝对尽头，拿着有限的人生去穷尽无限的宇宙，本就是死胡同。真正的大智者因此情绪稳定：<strong>小而不寡、大而不多、得而不喜、失而不忧、生而不狂喜、死不当祸殃<\/strong>。<\/p>\n<h3>3. 第三层：语言能聊的都是“粗货”（第 3 段）<\/h3>\n<p>最犀利的物理学/语言哲学反思落在第 3 段：<\/p>\n<ul>\n<li>为什么“至精无形，至大不可围”？因为人类语言和数学只能切分“有形”的东西；<strong>“可以言论者，物之粗也；可以意致者，物之精也”<\/strong>——凡是能写成制度、挂在嘴边争辩的，往往只是事物粗糙的表面。<\/li>\n<li>由此推出“大人”的行为模式：<strong>不刻意标榜仁义、不故意标新立异、不争财也不装清高、不把外界的爵禄和耻辱当回事<\/strong>——既不演给圣人看，也不跟庸俗对着干，安安静静守住“无己”。<\/li>\n<\/ul>", "sec5_html": "<ol>\n<li><strong>《秋水》与“非儒家视角”的锋芒<\/strong><\/li>\n<\/ol>\n<p>《秋水》开篇便直接点名调侃“伯夷辞之以为名，仲尼语之以为博”，第三段连用五个“不多……”（不推崇仁恩、不推崇辞让、不推崇食力），正是典型道家对儒家道德标签化的冷峻拆解：一旦把“仁义”“清高”当成勋章挂在胸口，反而又掉进了“井蛙”的局部优越感里。<\/p>\n<ol>\n<li><strong>「说文解字 · 字源彩蛋」：<code>辩/辨<\/code> 与 <code>拘<\/code><\/strong><\/li>\n<\/ol>\n<ul>\n<li><strong>辩 / 辨（biàn）<\/strong>（见第 1 段“不辩牛马”）：东汉许慎《说文解字》把这两个字分得极清楚——<strong>“辨（本字作辧），判也”<\/strong>（见《刀部》，中间是一把“刀”，用刀把事物剖开、分辨清楚，如“分辨牛马”）；<strong>“辯，治也”<\/strong>（见《言部》，中间是“言”，指在公堂上用语言审理争辩曲直）。古书里两字常常通用，后来简体字才分工成“分辨/辨别”与“辩论/争辩”。<\/li>\n<li><strong>拘（jū）<\/strong>（见第 1 段“拘于虚也”）：《说文解字·句部》：<strong>“拘，止也。从句从手，句亦声。”<\/strong> 左手抓握、右边“句（gōu，钩曲）”表抓钩动作兼表声，本义是<strong>用手抓住、扣留使其停下<\/strong>。井蛙被井口“拘住”，画面感就像被无形的手扣在了井圈里！<\/li>\n<\/ul>", "sec6_html": "<ol>\n<li><strong>关于“井蛙、夏虫与曲士”（第 1 段）<\/strong>：<\/li>\n<\/ol>\n<p>这三种局限里，空间限制（没去过海边）和经验周期限制（没见过冬天）其实比较好理解，最隐蔽的是第三种——<strong>“曲士不可以语于道者，束于教也”<\/strong>（被自己习惯的教育、行业共识或成功经验捆住）。你最近有没有遇到过一种观点或现象，当时本能觉得“绝对不可能”，后来才发现其实只是自己“束于教”？<\/p>\n<ol>\n<li><strong>关于“可以言论者，物之粗也”（第 3 段）<\/strong>：<\/li>\n<\/ol>\n<p>庄子提醒“能用语言和数字讲透的，只是事物的表层”。在带团队、做决策或学一门手艺时，很多关键能力往往“只可意会，很难写进 SOP”（比如判断时机、分寸感、审美直觉）。你是怎么去识别和传授这些“难以言论之精”的？<\/p>"}</script>
+  <script>
+    const PACK = JSON.parse(document.getElementById("pack-data").textContent);
+    const audio = document.getElementById("audio");
+    const btnPlay = document.getElementById("btn-play");
+    const scrub = document.getElementById("scrub");
+    const timeReadout = document.getElementById("time-readout");
+    const popover = document.getElementById("popover");
+
+    let followScroll = true;
+    let currentTab = "glossary";
+    let activeSpeakerEl = null;
+
+    // Restore theme & font size (shared across bookshelf & all reader pages)
+    const themes = [
+      { id: "spring",      label: "春樱", name: "春 · 樱落", group: "四季限定", icon: "🌸 ", dots: ["#E7F5E5", "#B93F6C", "#F8AFC8"], season: true, hint: "移动光标吹拂樱花瓣 · 点击起风" },
+      { id: "summer",      label: "夏野", name: "夏 · 蝶舞", group: "四季限定", icon: "🦋 ", dots: ["#E7F6FC", "#0A7BA3", "#36A868"], season: true, hint: "移动光标惊起蝴蝶与草浪" },
+      { id: "autumn",      label: "秋枫", name: "秋 · 叶落", group: "四季限定", icon: "🍂 ", dots: ["#FCF1D6", "#9E5416", "#E09A2B"], season: true, hint: "移动光标吹起满地落叶 · 点击起风" },
+      { id: "winter",      label: "冬雪", name: "冬 · 霜紫", group: "四季限定", icon: "🌨 ", dots: ["#F4F2FA", "#6E52A8", "#C8BBE6"], season: true, hint: "移动光标卷起雪花 · 点击起风" },
+      { id: "xmas-hearth", label: "松炉", name: "松炉暖夜", group: "圣诞限定", icon: "❄ ", dots: ["#FBF6EE", "#1F4D3A", "#9B2C2C"], festive: true },
+      { id: "xmas-candle", label: "烛夜", name: "冬夜烛光", group: "圣诞限定", icon: "❄ ", dots: ["#111816", "#E6B35A", "#D96C66"], festive: true },
+      { id: "xmas-berry",  label: "霜雪", name: "霜雪朱砂", group: "圣诞限定", icon: "❄ ", dots: ["#F6F8F7", "#A62626", "#2A4A43"], festive: true },
+      { id: "warm",        label: "暖纸", name: "暖纸",     group: "日常经典", icon: "🎨 ", dots: ["#FAF6EE", "#A14A19"] },
+      { id: "light",       label: "月白", name: "月白",     group: "日常经典", icon: "🎨 ", dots: ["#F8FAFC", "#0F766E"] },
+      { id: "dark",        label: "夜间", name: "夜间",     group: "日常经典", icon: "🎨 ", dots: ["#14161A", "#F59E0B"] },
+    ];
+    const THEME_ID_KEY = "history_study_theme_id";
+    const FESTIVE_OFF_KEY = "history_study_festive_off";
+    let themeId = localStorage.getItem(THEME_ID_KEY) || "xmas-hearth";
+    if (!themes.some((t) => t.id === themeId)) themeId = "xmas-hearth";
+    let festiveOn = localStorage.getItem(FESTIVE_OFF_KEY) !== "1";
+    let fontSize = Number(localStorage.getItem("history_study_font_size") || 20);
+
+    // Interactive Four-Seasons Transparent Canvas Engine
+    const SeasonFX = (() => {
+      const stage = document.getElementById("season-stage");
+      const canvas = document.getElementById("season-canvas");
+      const hintEl = document.getElementById("season-stage-hint");
+      if (!stage || !canvas) return { setSeason() {} };
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let activeSeason = null;
+      let rafId = null;
+      let lastTs = 0;
+      let W = 640;
+      let H = 152;
+      let DPR = 1;
+      let clock = 0;
+
+      const mouse = { x: -999, y: -999, vx: 0, vy: 0, active: false, idleTimer: 0 };
+      let globalGust = 0;
+
+      // Shared particle & pile state
+      let items = [];
+      let settled = [];
+      let binSize = 6;
+      let bins = [];
+      let blades = [];
+      let flowers = [];
+      let butterflies = [];
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function resize(force = false) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const sizeChanged = Math.abs(rect.width - W) > 1 || Math.abs(rect.height - H) > 1;
+        if (!force && !sizeChanged && bins.length > 0) return;
+        W = rect.width;
+        H = rect.height;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const newCount = Math.max(12, Math.ceil(W / binSize));
+        if (!bins.length || force) {
+          initBins();
+        } else if (newCount !== bins.length) {
+          const oldBins = bins;
+          bins = new Array(newCount).fill(0).map((_, i) => {
+            const src = Math.min(oldBins.length - 1, Math.floor((i / newCount) * oldBins.length));
+            return oldBins[src] || 0;
+          });
+        }
+        if (activeSeason === "summer" && (sizeChanged || force || !blades.length)) buildMeadow();
+      }
+
+      function initBins() {
+        const count = Math.max(12, Math.ceil(W / binSize));
+        bins = new Array(count).fill(0);
+      }
+
+      function getBinIdx(x) {
+        return clamp(Math.floor(x / binSize), 0, Math.max(0, bins.length - 1));
+      }
+
+      function addPile(x, amount, spread = 1) {
+        if (!bins.length) return;
+        const ci = getBinIdx(x);
+        const maxPile = activeSeason === "winter" ? 30 : activeSeason === "autumn" ? 24 : 22;
+        for (let d = -spread; d <= spread; d++) {
+          const i = ci + d;
+          if (i < 0 || i >= bins.length) continue;
+          const weight = 1 - Math.abs(d) / (spread + 1);
+          bins[i] = Math.min(maxPile, bins[i] + amount * weight);
+        }
+      }
+
+      function smoothBins() {
+        if (bins.length < 3) return;
+        for (let i = 1; i < bins.length - 1; i++) {
+          const avg = (bins[i - 1] + bins[i] * 2 + bins[i + 1]) / 4;
+          bins[i] = bins[i] + (avg - bins[i]) * 0.14;
+        }
+      }
+
+      function createSpringPetal(atBottom = false, fromTop = false) {
+        const colors = ["#F9B4CB", "#F58FB1", "#FCD4E1", "#EE7DA3", "#FFE4ED"];
+        const x = rand(-10, W + 10);
+        return {
+          x,
+          y: atBottom ? H - rand(2, 11) : fromTop ? rand(-24, -4) : rand(0, H * 0.8),
+          vx: rand(-12, 18),
+          vy: rand(16, 32),
+          size: rand(5, 9),
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-2.2, 2.2),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(14, 30),
+          flipSpeed: rand(1.8, 3.6),
+          color: pick(colors),
+          alpha: rand(0.76, 0.96),
+        };
+      }
+
+      function createAutumnLeaf(atBottom = false, fromTop = false) {
+        const colors = ["#F0B429", "#E08A1E", "#C85A17", "#8C4A22", "#6B3E26", "#B86E2E", "#D9A036"];
+        const size = rand(5.5, 13.5);
+        return {
+          x: rand(-12, W + 12),
+          y: atBottom ? H - rand(2, 12) : fromTop ? rand(-28, -6) : rand(0, H * 0.82),
+          vx: rand(-16, 22),
+          vy: rand(16, 30) * (0.7 + size / 18),
+          size,
+          kind: Math.random() < 0.45 ? "maple" : "oval",
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-2.4, 2.4),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(16, 34),
+          flipSpeed: rand(1.4, 3.0),
+          mass: 0.7 + size / 12,
+          color: pick(colors),
+          alpha: rand(0.84, 0.98),
+        };
+      }
+
+      function createSnowFlake(fromTop = false) {
+        const isCrystal = Math.random() < 0.24;
+        const size = isCrystal ? rand(4.5, 8.0) : rand(1.8, 4.6);
+        const colors = ["#FFFFFF", "#F0EBFA", "#DFD6F4", "#ECE6FA"];
+        return {
+          x: rand(-10, W + 10),
+          y: fromTop ? rand(-22, -4) : rand(0, H * 0.9),
+          vx: rand(-10, 12),
+          vy: rand(22, 46) * (0.7 + size / 10),
+          size,
+          isCrystal,
+          rot: rand(0, Math.PI * 2),
+          vrot: rand(-1.2, 1.2),
+          phase: rand(0, Math.PI * 2),
+          sway: rand(10, 26),
+          color: pick(colors),
+          alpha: rand(0.75, 0.98),
+        };
+      }
+
+      function buildMeadow() {
+        blades = [];
+        flowers = [];
+        const greens = ["#1F7F48", "#2B9A58", "#42B56C", "#65CA80", "#34A862"];
+        const count = Math.floor(W / 4.2);
+        for (let i = 0; i < count; i++) {
+          const x = (i / Math.max(1, count - 1)) * W + rand(-2.5, 2.5);
+          blades.push({
+            x,
+            h: rand(14, 36),
+            w: rand(1.6, 3.1),
+            bend: 0,
+            vbend: 0,
+            phase: rand(0, Math.PI * 2),
+            color: pick(greens),
+            depth: Math.random(),
+          });
+        }
+        blades.sort((a, b) => a.depth - b.depth);
+
+        const flowerPalettes = [
+          { petal: "#FFFFFF", center: "#F6C945" },
+          { petal: "#59BBE8", center: "#FFF6B8" },
+          { petal: "#F7D34D", center: "#D97F1E" },
+          { petal: "#F79BB3", center: "#FDE277" },
+          { petal: "#A7D96C", center: "#FFFFFF" },
+        ];
+        const flowerCount = Math.max(14, Math.floor(W / 28));
+        for (let i = 0; i < flowerCount; i++) {
+          const p = pick(flowerPalettes);
+          flowers.push({
+            x: rand(14, W - 14),
+            stemH: rand(18, 42),
+            r: rand(4.5, 7.6),
+            petals: pick([5, 6, 7]),
+            petalColor: p.petal,
+            centerColor: p.center,
+            bend: 0,
+            phase: rand(0, Math.PI * 2),
+            spin: rand(0, Math.PI * 2),
+          });
+        }
+      }
+
+      function createButterfly() {
+        const palettes = [
+          { wing: "#32A8E2", edge: "#165E8A", spot: "#BCEBFF" },
+          { wing: "#F5C83D", edge: "#A6760B", spot: "#FFF4C2" },
+          { wing: "#35BC9D", edge: "#166D59", spot: "#C7F6EA" },
+          { wing: "#F28B82", edge: "#A1453F", spot: "#FFE0DC" },
+          { wing: "#6D8FE8", edge: "#2D478F", spot: "#D9E4FF" },
+        ];
+        const pal = pick(palettes);
+        const targetFlower = flowers.length ? pick(flowers) : null;
+        return {
+          x: rand(24, W - 24),
+          y: rand(22, H - 38),
+          vx: rand(-24, 24),
+          vy: rand(-14, 14),
+          size: rand(7.5, 11.5),
+          wingPhase: rand(0, Math.PI * 2),
+          wingSpeed: rand(10, 15),
+          state: Math.random() < 0.38 && targetFlower ? "perched" : "flying",
+          perchFlower: targetFlower,
+          stateTimer: rand(1.4, 4.0),
+          tx: rand(24, W - 24),
+          ty: rand(20, H - 46),
+          scared: 0,
+          ...pal,
+        };
+      }
+
+      function seedScene(season) {
+        items = [];
+        settled = [];
+        blades = [];
+        flowers = [];
+        butterflies = [];
+        initBins();
+        if (season === "spring") {
+          for (let i = 0; i < 42; i++) items.push(createSpringPetal(false, false));
+          // Pre-seed a delicate starter carpet of sakura petals along the bottom
+          const baseCount = Math.min(110, Math.floor(W / 6));
+          for (let i = 0; i < baseCount; i++) {
+            const p = createSpringPetal(true, false);
+            p.y = H - rand(2, 8);
+            p.rot = rand(-0.6, 0.6);
+            settled.push(p);
+            addPile(p.x, 0.85, 2);
+          }
+        } else if (season === "summer") {
+          buildMeadow();
+          const bCount = clamp(Math.floor(W / 58), 8, 15);
+          for (let i = 0; i < bCount; i++) butterflies.push(createButterfly());
+        } else if (season === "autumn") {
+          for (let i = 0; i < 38; i++) items.push(createAutumnLeaf(false, false));
+          const baseCount = Math.min(95, Math.floor(W / 7));
+          for (let i = 0; i < baseCount; i++) {
+            const lf = createAutumnLeaf(true, false);
+            lf.y = H - rand(2, 9);
+            lf.rot = rand(-1.2, 1.2);
+            settled.push(lf);
+            addPile(lf.x, 0.9, 2);
+          }
+        } else if (season === "winter") {
+          for (let i = 0; i < 74; i++) items.push(createSnowFlake(false));
+          // Pre-seed a gentle thin snow layer along the bottom
+          for (let i = 0; i < bins.length; i++) {
+            bins[i] = 5 + Math.sin(i * 0.25) * 1.8 + Math.random() * 1.2;
+          }
+        }
+      }
+
+      function drawPetal(p, isResting = false) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const sx = isResting ? 1 : 0.45 + 0.55 * Math.abs(Math.cos(p.phase * p.flipSpeed));
+        ctx.scale(sx, isResting ? 0.55 : 1);
+        const s = p.size;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.85);
+        ctx.bezierCurveTo(-s * 1.15, s * 0.15, -s * 0.9, -s * 0.95, -s * 0.18, -s * 0.72);
+        ctx.lineTo(0, -s * 0.42);
+        ctx.lineTo(s * 0.18, -s * 0.72);
+        ctx.bezierCurveTo(s * 0.9, -s * 0.95, s * 1.15, s * 0.15, 0, s * 0.85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLeaf(lf, isResting = false) {
+        ctx.save();
+        ctx.translate(lf.x, lf.y);
+        ctx.rotate(lf.rot);
+        const sx = isResting ? 1 : 0.4 + 0.6 * Math.abs(Math.cos(lf.phase * lf.flipSpeed));
+        ctx.scale(sx, isResting ? 0.58 : 1);
+        const s = lf.size;
+        ctx.globalAlpha = lf.alpha;
+        ctx.fillStyle = lf.color;
+        if (lf.kind === "maple") {
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.24, -s * 0.35);
+          ctx.lineTo(s * 0.9, -s * 0.48);
+          ctx.lineTo(s * 0.45, s * 0.08);
+          ctx.lineTo(s * 0.72, s * 0.58);
+          ctx.lineTo(0, s * 0.38);
+          ctx.lineTo(-s * 0.72, s * 0.58);
+          ctx.lineTo(-s * 0.45, s * 0.08);
+          ctx.lineTo(-s * 0.9, -s * 0.48);
+          ctx.lineTo(-s * 0.24, -s * 0.35);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(s * 0.82, -s * 0.15, 0, s);
+          ctx.quadraticCurveTo(-s * 0.82, -s * 0.15, 0, -s);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Subtle midrib vein
+        ctx.strokeStyle = "rgba(45, 24, 10, 0.28)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.65);
+        ctx.lineTo(0, s * 0.85);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSnowFlake(sf) {
+        ctx.save();
+        ctx.translate(sf.x, sf.y);
+        ctx.globalAlpha = sf.alpha;
+        if (sf.isCrystal) {
+          ctx.rotate(sf.rot);
+          ctx.strokeStyle = "rgba(126, 98, 184, 0.52)";
+          ctx.lineWidth = 1.15;
+          const r = sf.size;
+          for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            ctx.moveTo(-r * 0.28, -r * 0.66);
+            ctx.lineTo(0, -r * 0.48);
+            ctx.lineTo(r * 0.28, -r * 0.66);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const g = ctx.createRadialGradient(0, 0, 0.3, 0, 0, sf.size);
+          g.addColorStop(0, "#FFFFFF");
+          g.addColorStop(0.55, sf.color);
+          g.addColorStop(1, "rgba(155, 134, 202, 0.12)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, sf.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSnowBank() {
+        if (!bins.length) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, H + 4);
+        ctx.lineTo(0, H - bins[0]);
+        for (let i = 0; i < bins.length - 1; i++) {
+          const x1 = i * binSize + binSize / 2;
+          const y1 = H - bins[i];
+          const x2 = (i + 1) * binSize + binSize / 2;
+          const y2 = H - bins[i + 1];
+          const xc = (x1 + x2) / 2;
+          const yc = (y1 + y2) / 2;
+          ctx.quadraticCurveTo(x1, y1, xc, yc);
+        }
+        ctx.lineTo(W, H - bins[bins.length - 1]);
+        ctx.lineTo(W, H + 4);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, H - 30, 0, H);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+        grad.addColorStop(0.55, "rgba(237, 232, 248, 0.95)");
+        grad.addColorStop(1, "rgba(216, 206, 238, 0.96)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(139, 114, 194, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawButterfly(b) {
+        const flap = b.state === "perched"
+          ? 0.55 + 0.35 * Math.sin(b.wingPhase * 0.22)
+          : 0.2 + 0.8 * Math.abs(Math.sin(b.wingPhase));
+        const angle = b.state === "perched" ? -0.25 : Math.atan2(b.vy, b.vx) * 0.28;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(angle);
+        const s = b.size;
+
+        // Left & right wings
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.scale(side * flap, 1);
+          // Upper wing
+          ctx.fillStyle = b.wing;
+          ctx.strokeStyle = b.edge;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(s * 0.4, -s * 1.15, s * 1.45, -s * 0.85, s * 1.12, -s * 0.05);
+          ctx.bezierCurveTo(s * 0.85, s * 0.25, s * 0.25, s * 0.15, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          // Lower wing
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(s * 0.7, s * 0.1, s * 1.0, s * 0.85, s * 0.45, s * 0.92);
+          ctx.bezierCurveTo(s * 0.12, s * 0.95, 0, s * 0.4, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          // Highlight spot
+          ctx.fillStyle = b.spot;
+          ctx.globalAlpha = 0.72;
+          ctx.beginPath();
+          ctx.arc(s * 0.68, -s * 0.34, s * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Body
+        ctx.fillStyle = b.edge;
+        ctx.beginPath();
+        ctx.ellipse(0, s * 0.05, s * 0.14, s * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function stepFalling(dt, kind) {
+        globalGust *= Math.pow(0.28, dt);
+        mouse.vx *= Math.pow(0.08, dt);
+        mouse.vy *= Math.pow(0.08, dt);
+        if (mouse.idleTimer > 0) mouse.idleTimer -= dt;
+        const maxSettled = kind === "spring" ? 260 : 210;
+
+        for (let i = 0; i < items.length; i++) {
+          const p = items[i];
+          p.phase += dt;
+          const mass = p.mass || 1;
+
+          // Base breeze + sinusoidal flutter
+          const sway = Math.sin(p.phase * (kind === "winter" ? 1.5 : 2.1)) * p.sway;
+          p.vx += ((globalGust * 1.2 + sway) - p.vx) * Math.min(1, dt * 1.8);
+          p.vy += ((kind === "winter" ? 30 : 26) - p.vy) * Math.min(1, dt * 0.7);
+
+          // Cursor wind force
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = kind === "winter" ? 175 : 155;
+            if (dist < radius && dist > 1) {
+              const force = (1 - dist / radius) / mass;
+              p.vx += (mouse.vx * 1.15 + (dx / dist) * 52) * force * dt * 7;
+              p.vy += (mouse.vy * 0.75 + (dy / dist) * 32 - 38) * force * dt * 5;
+              p.vrot += (mouse.vx * 0.015) * force;
+            }
+          }
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          p.vrot *= Math.pow(0.65, dt);
+
+          // Wrap horizontally
+          if (p.x < -18) p.x = W + 14;
+          if (p.x > W + 18) p.x = -14;
+
+          // Check landing on pile
+          const floorY = H - (bins[getBinIdx(p.x)] || 0) - (kind === "winter" ? 1 : 3);
+          if (p.y >= floorY) {
+            if (kind === "winter") {
+              addPile(p.x, p.isCrystal ? 0.55 : 0.34, 3);
+              items[i] = createSnowFlake(true);
+            } else {
+              addPile(p.x, kind === "autumn" ? 0.65 : 0.5, 2);
+              p.y = floorY + rand(-1.5, 1.5);
+              p.rot = rand(-1.1, 1.1);
+              settled.push(p);
+              if (settled.length > maxSettled) {
+                settled.splice(0, settled.length - maxSettled);
+              }
+              items[i] = kind === "spring" ? createSpringPetal(false, true) : createAutumnLeaf(false, true);
+            }
+          }
+        }
+
+        // Let strong cursor gusts lift resting petals/leaves back into the air!
+        if (mouse.active && mouse.idleTimer > 0 && Math.hypot(mouse.vx, mouse.vy) > 35) {
+          if (kind === "winter") {
+            const ci = getBinIdx(mouse.x);
+            if (mouse.y > H - 62) {
+              for (let d = -4; d <= 4; d++) {
+                const idx = ci + d;
+                if (idx >= 0 && idx < bins.length && bins[idx] > 3) {
+                  bins[idx] -= 0.16;
+                }
+              }
+              if (items.length < 105 && Math.random() < 0.75) {
+                const sf = createSnowFlake(false);
+                sf.x = clamp(mouse.x + rand(-24, 24), 4, W - 4);
+                sf.y = H - (bins[ci] || 4) - 2;
+                sf.vx = mouse.vx * 0.8 + rand(-30, 30);
+                sf.vy = -rand(45, 95);
+                items.push(sf);
+              }
+            }
+          } else {
+            for (let i = settled.length - 1; i >= 0; i--) {
+              const s = settled[i];
+              const dist = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+              if (dist < 78 && Math.random() < 0.24) {
+                settled.splice(i, 1);
+                s.vx = mouse.vx * 0.9 + rand(-40, 40);
+                s.vy = -rand(55, 130);
+                s.vrot = rand(-5, 5);
+                const ci = getBinIdx(s.x);
+                if (bins[ci] > 2) bins[ci] -= 0.45;
+                if (items.length < 72) items.push(s);
+              }
+            }
+          }
+        }
+
+        // Gently relax excess snow particles spawned by gusts
+        if (kind === "winter" && items.length > 78 && Math.random() < 0.08) {
+          items.pop();
+        }
+        smoothBins();
+
+        // Draw settled carpet or snowbank
+        if (kind === "winter") {
+          drawSnowBank();
+        } else {
+          for (let i = 0; i < settled.length; i++) {
+            if (kind === "spring") drawPetal(settled[i], true);
+            else drawLeaf(settled[i], true);
+          }
+        }
+        // Draw falling items
+        for (let i = 0; i < items.length; i++) {
+          if (kind === "spring") drawPetal(items[i], false);
+          else if (kind === "autumn") drawLeaf(items[i], false);
+          else drawSnowFlake(items[i]);
+        }
+      }
+
+      function stepSummer(dt) {
+        mouse.vx *= Math.pow(0.1, dt);
+        mouse.vy *= Math.pow(0.1, dt);
+        if (mouse.idleTimer > 0) mouse.idleTimer -= dt;
+        const speed = Math.hypot(mouse.vx, mouse.vy);
+
+        // Draw swaying grass blades
+        for (const bl of blades) {
+          const breeze = Math.sin(clock * 1.9 + bl.phase + bl.x * 0.018) * 6;
+          let targetBend = breeze;
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = bl.x - mouse.x;
+            const dy = (H - bl.h * 0.5) - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 110) {
+              targetBend += ((dx >= 0 ? 1 : -1) * 14 + mouse.vx * 0.12) * (1 - dist / 110);
+            }
+          }
+          bl.bend += (targetBend - bl.bend) * Math.min(1, dt * 6);
+          ctx.beginPath();
+          ctx.moveTo(bl.x, H + 2);
+          ctx.quadraticCurveTo(bl.x + bl.bend * 0.5, H - bl.h * 0.55, bl.x + bl.bend, H - bl.h);
+          ctx.strokeStyle = bl.color;
+          ctx.lineWidth = bl.w;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        // Draw swaying wildflowers
+        for (const fl of flowers) {
+          const breeze = Math.sin(clock * 1.7 + fl.phase + fl.x * 0.02) * 5;
+          let targetBend = breeze;
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = fl.x - mouse.x;
+            const dy = (H - fl.stemH) - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 100) {
+              targetBend += (mouse.vx * 0.1 + (dx >= 0 ? 8 : -8)) * (1 - dist / 100);
+            }
+          }
+          fl.bend += (targetBend - fl.bend) * Math.min(1, dt * 5);
+          const tx = fl.x + fl.bend;
+          const ty = H - fl.stemH;
+
+          ctx.beginPath();
+          ctx.moveTo(fl.x, H + 2);
+          ctx.quadraticCurveTo(fl.x + fl.bend * 0.45, H - fl.stemH * 0.5, tx, ty);
+          ctx.strokeStyle = "#2A8F52";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(tx, ty);
+          ctx.rotate(fl.spin + fl.bend * 0.03);
+          ctx.fillStyle = fl.petalColor;
+          for (let p = 0; p < fl.petals; p++) {
+            const a = (p / fl.petals) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(a) * fl.r * 0.62, Math.sin(a) * fl.r * 0.62, fl.r * 0.48, fl.r * 0.3, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = fl.centerColor;
+          ctx.beginPath();
+          ctx.arc(0, 0, fl.r * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Update & draw butterflies
+        for (const b of butterflies) {
+          b.wingPhase += dt * (b.scared > 0 ? b.wingSpeed * 2.1 : b.wingSpeed);
+          if (b.scared > 0) b.scared = Math.max(0, b.scared - dt);
+          b.stateTimer -= dt;
+
+          // Startle butterflies when cursor approaches
+          if (mouse.active && mouse.idleTimer > 0) {
+            const dx = b.x - mouse.x;
+            const dy = b.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const triggerR = b.state === "perched" ? 135 : 115;
+            if (dist < triggerR && (speed > 6 || b.state === "perched")) {
+              b.state = "flying";
+              b.scared = 1.2;
+              b.stateTimer = rand(1.8, 3.2);
+              const nx = dist > 1 ? dx / dist : Math.random() - 0.5;
+              const ny = dist > 1 ? dy / dist : -1;
+              b.vx = nx * rand(95, 165) + mouse.vx * 0.25;
+              b.vy = Math.min(-35, ny * rand(80, 145) - 20);
+              b.tx = clamp(b.x + nx * rand(110, 220), 20, W - 20);
+              b.ty = rand(16, H - 56);
+            }
+          }
+
+          if (b.state === "perched" && b.perchFlower) {
+            const fl = b.perchFlower;
+            b.x = fl.x + fl.bend;
+            b.y = H - fl.stemH - 2;
+            if (b.stateTimer <= 0) {
+              b.state = "flying";
+              b.stateTimer = rand(2.5, 5.2);
+              b.tx = rand(24, W - 24);
+              b.ty = rand(18, H - 50);
+              b.vy = -rand(30, 55);
+            }
+          } else {
+            const toX = b.tx - b.x;
+            const toY = b.ty - b.y;
+            const d = Math.hypot(toX, toY);
+            if (d < 20 || b.stateTimer <= 0) {
+              if (flowers.length && Math.random() < 0.34 && b.scared <= 0) {
+                b.perchFlower = pick(flowers);
+                b.state = "perched";
+                b.stateTimer = rand(1.8, 4.2);
+              } else {
+                b.tx = rand(24, W - 24);
+                b.ty = rand(18, H - 48);
+                b.stateTimer = rand(1.8, 3.8);
+              }
+            }
+            const maxSpd = b.scared > 0 ? 150 : 62;
+            if (d > 1) {
+              b.vx += (toX / d) * (b.scared > 0 ? 140 : 75) * dt;
+              b.vy += (toY / d) * (b.scared > 0 ? 120 : 65) * dt;
+            }
+            b.vy += Math.sin(clock * 4 + b.wingPhase * 0.25) * 28 * dt;
+            const spd = Math.hypot(b.vx, b.vy);
+            if (spd > maxSpd) {
+              b.vx = (b.vx / spd) * maxSpd;
+              b.vy = (b.vy / spd) * maxSpd;
+            }
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            if (b.x < 12) { b.x = 12; b.vx = Math.abs(b.vx); }
+            if (b.x > W - 12) { b.x = W - 12; b.vx = -Math.abs(b.vx); }
+            if (b.y < 12) { b.y = 12; b.vy = Math.abs(b.vy) * 0.7; }
+            if (b.y > H - 24) { b.y = H - 24; b.vy = -Math.abs(b.vy) * 0.7; }
+          }
+
+          drawButterfly(b);
+        }
+      }
+
+      function frame(ts) {
+        if (!activeSeason || !festiveOn || reducedMotion) {
+          rafId = null;
+          return;
+        }
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+        clock += dt;
+
+        ctx.clearRect(0, 0, W, H);
+        if (activeSeason === "summer") {
+          stepSummer(dt);
+        } else {
+          stepFalling(dt, activeSeason);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function startLoop() {
+        if (rafId || !activeSeason || !festiveOn || reducedMotion) return;
+        lastTs = 0;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stopLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, W, H);
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const nx = clientX - rect.left;
+        const ny = clientY - rect.top;
+        if (nx >= -40 && nx <= rect.width + 40 && ny >= -40 && ny <= rect.height + 60) {
+          if (mouse.active) {
+            mouse.vx = clamp((nx - mouse.x) * 18, -320, 320);
+            mouse.vy = clamp((ny - mouse.y) * 14, -220, 220);
+          }
+          mouse.x = nx;
+          mouse.y = ny;
+          mouse.active = true;
+          mouse.idleTimer = 0.45;
+        }
+      }
+
+      stage.addEventListener("pointermove", (ev) => updatePointer(ev.clientX, ev.clientY));
+      stage.addEventListener("pointerleave", () => { mouse.active = false; });
+      stage.addEventListener("pointerdown", (ev) => {
+        updatePointer(ev.clientX, ev.clientY);
+        if (activeSeason === "summer") {
+          mouse.vx = (Math.random() - 0.5) * 140;
+          mouse.vy = -80;
+          mouse.idleTimer = 0.7;
+        } else {
+          globalGust = (Math.random() < 0.5 ? -1 : 1) * rand(90, 160);
+          mouse.vx = globalGust * 1.4;
+          mouse.vy = -90;
+          mouse.idleTimer = 0.7;
+        }
+      });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          if (activeSeason && festiveOn) resize();
+        }).observe(stage);
+      }
+
+      return {
+        setSeason(id, hintText) {
+          const valid = ["spring", "summer", "autumn", "winter"].includes(id);
+          activeSeason = valid ? id : null;
+          if (hintEl) hintEl.textContent = hintText || "";
+          if (valid && festiveOn && !reducedMotion) {
+            requestAnimationFrame(() => {
+              resize(true);
+              seedScene(id);
+              startLoop();
+            });
+          } else {
+            stopLoop();
+          }
+        },
+        refreshVisibility() {
+          if (activeSeason && festiveOn && !reducedMotion) {
+            resize();
+            if (!items.length && !blades.length) seedScene(activeSeason);
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+      };
+    })();
+
+    function renderPineCorner() {
+      const box = document.getElementById("pine-corner");
+      if (!box) return;
+      box.innerHTML = `<svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M110 18 C82 20, 62 34, 48 56" stroke="var(--festive-green)" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M98 19 L86 4 M90 22 L76 10 M81 26 L68 18 M72 32 L58 28 M64 40 L52 38" stroke="var(--festive-green)" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+        <path d="M92 22 L95 36 M82 27 L86 42 M72 34 L77 48 M62 42 L68 55" stroke="var(--festive-green)" stroke-width="1.6" stroke-linecap="round" opacity="0.58"/>
+        <circle cx="80" cy="24" r="3.4" fill="var(--festive-red)" opacity="0.92"/>
+        <circle cx="87" cy="29" r="3" fill="var(--festive-red)" opacity="0.88"/>
+        <circle cx="75" cy="30" r="2.7" fill="var(--festive-red)" opacity="0.85"/>
+        <path d="M40 16 L41.5 20.5 L46 22 L41.5 23.5 L40 28 L38.5 23.5 L34 22 L38.5 20.5 Z" fill="var(--festive-gold)" opacity="0.78"/>
+      </svg>`;
+    }
+
+    function ensureSnow() {
+      const layer = document.getElementById("snow-layer");
+      if (!layer || layer.dataset.built === "1") return;
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.className = "snow-flake";
+        const sz = 2.5 + (i % 4) * 1.2;
+        s.style.width = sz + "px";
+        s.style.height = sz + "px";
+        s.style.left = ((i * 23 + 5) % 97) + "%";
+        s.style.animationDuration = (11 + (i % 6) * 2.1) + "s";
+        s.style.animationDelay = (-i * 1.4) + "s";
+        layer.appendChild(s);
+      }
+      layer.dataset.built = "1";
+    }
+
+    function renderThemeMenu() {
+      const menu = document.getElementById("theme-menu");
+      if (!menu) return;
+      let htmlOut = "";
+      let lastGroup = "";
+      for (const t of themes) {
+        if (t.group !== lastGroup) {
+          if (lastGroup) htmlOut += `<hr class="theme-menu-sep" />`;
+          htmlOut += `<div class="theme-menu-label">${t.group}</div>`;
+          lastGroup = t.group;
+        }
+        const dotsHtml = t.dots.map((c) => `<span class="theme-dot" style="background:${c}"></span>`).join("");
+        htmlOut += `<button class="theme-opt ${t.id === themeId ? "active" : ""}" data-theme-id="${t.id}">
+          <span>${t.name}</span>
+          <span class="theme-swatches">${dotsHtml}</span>
+        </button>`;
+      }
+      htmlOut += `<hr class="theme-menu-sep" />
+        <label class="theme-toggle-row">
+          <span>动态景色与节令装饰</span>
+          <input type="checkbox" id="chk-festive" ${festiveOn ? "checked" : ""} />
+        </label>`;
+      menu.innerHTML = htmlOut;
+      menu.querySelectorAll(".theme-opt").forEach((btn) => {
+        btn.onclick = () => {
+          themeId = btn.dataset.themeId;
+          applyTheme();
+          closeThemeMenu();
+        };
+      });
+      const chk = document.getElementById("chk-festive");
+      if (chk) {
+        chk.onchange = () => {
+          festiveOn = chk.checked;
+          localStorage.setItem(FESTIVE_OFF_KEY, festiveOn ? "0" : "1");
+          document.documentElement.classList.toggle("no-festive", !festiveOn);
+          SeasonFX.refreshVisibility();
+        };
+      }
+    }
+
+    function applyTheme() {
+      const t = themes.find((x) => x.id === themeId) || themes[0];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.documentElement.setAttribute("data-season", t.season ? "1" : "0");
+      document.documentElement.classList.toggle("no-festive", !festiveOn);
+      document.getElementById("btn-theme").textContent = (t.icon || "🎨 ") + t.label + " ▾";
+      localStorage.setItem(THEME_ID_KEY, t.id);
+      renderPineCorner();
+      ensureSnow();
+      renderThemeMenu();
+      SeasonFX.setSeason(t.id, t.hint || "");
+    }
+    function applyFont() {
+      document.documentElement.style.setProperty("--text-size", fontSize + "px");
+      localStorage.setItem("history_study_font_size", String(fontSize));
+    }
+    applyTheme();
+    applyFont();
+
+    const btnTheme = document.getElementById("btn-theme");
+    const themeMenu = document.getElementById("theme-menu");
+    const themeBackdrop = document.getElementById("theme-backdrop");
+    function closeThemeMenu() {
+      themeMenu.classList.remove("open");
+      themeMenu.classList.remove("align-left");
+      document.body.classList.remove("theme-open");
+    }
+    function openThemeMenu() {
+      themeMenu.classList.remove("align-left");
+      themeMenu.classList.add("open");
+      document.body.classList.add("theme-open");
+      if (window.innerWidth > 640) {
+        const rect = themeMenu.getBoundingClientRect();
+        if (rect.left < 8) themeMenu.classList.add("align-left");
+      }
+    }
+    btnTheme.onclick = (ev) => {
+      ev.stopPropagation();
+      if (themeMenu.classList.contains("open")) closeThemeMenu();
+      else openThemeMenu();
+    };
+    if (themeBackdrop) themeBackdrop.onclick = closeThemeMenu;
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#theme-picker")) {
+        closeThemeMenu();
+      }
+    });
+    document.getElementById("btn-font-up").onclick = () => {
+      fontSize = Math.min(28, fontSize + 2);
+      applyFont();
+    };
+    document.getElementById("btn-font-down").onclick = () => {
+      fontSize = Math.max(15, fontSize - 2);
+      applyFont();
+    };
+
+    document.getElementById("doc-title").textContent = PACK.title;
+    document.getElementById("doc-meta").textContent = PACK.track + " · " + PACK.date;
+    if (PACK.source_notes_html) {
+      const sn = document.getElementById("source-note");
+      sn.innerHTML = PACK.source_notes_html;
+      sn.style.display = "block";
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    // Build term lookup for inline annotations (longest first)
+    const termPairs = [];
+    for (const g of PACK.glossary) {
+      for (const term of g.terms) {
+        termPairs.push({ term, gid: g.id });
+      }
+    }
+    termPairs.sort((a, b) => b.term.length - a.term.length);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function annotateSentenceHtml(text) {
+      if (!termPairs.length) return escapeHtml(text);
+      const matches = [];
+      for (const pair of termPairs) {
+        let idx = text.indexOf(pair.term);
+        while (idx !== -1) {
+          const end = idx + pair.term.length;
+          const overlaps = matches.some((m) => !(end <= m.start || idx >= m.end));
+          if (!overlaps) {
+            matches.push({ start: idx, end, gid: pair.gid });
+          }
+          idx = text.indexOf(pair.term, end);
+        }
+      }
+      matches.sort((a, b) => a.start - b.start);
+      let out = "";
+      let pos = 0;
+      for (const m of matches) {
+        if (m.start > pos) out += escapeHtml(text.slice(pos, m.start));
+        out += `<mark class="gloss" data-gid="${m.gid}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        pos = m.end;
+      }
+      if (pos < text.length) out += escapeHtml(text.slice(pos));
+      return out;
+    }
+
+    // Render classical text with synced timestamps
+    const root = document.getElementById("classical-root");
+    const timedNodes = [];
+
+    for (const block of PACK.blocks) {
+      if (block.type === "divider") {
+        root.appendChild(document.createElement("hr")).className = "divider";
+      } else if (block.type === "heading") {
+        const h = document.createElement("h2");
+        h.className = "classical-heading";
+        h.textContent = block.text;
+        if (typeof block.start === "number") {
+          h.dataset.start = String(block.start);
+          h.dataset.end = String(block.end);
+          timedNodes.push({ el: h, start: block.start, end: block.end });
+          h.onclick = () => seekAndPlay(block.start);
+        }
+        root.appendChild(h);
+      } else if (block.type === "paragraph") {
+        const p = document.createElement("p");
+        p.className = "classical-para";
+        for (const s of block.sentences) {
+          const span = document.createElement("span");
+          span.className = "sent";
+          const tTag = typeof s.start === "number" ? `<span class="sent-time">[${fmtTime(s.start)}]</span>` : "";
+          span.innerHTML = tTag + annotateSentenceHtml(s.text);
+          if (typeof s.start === "number") {
+            span.dataset.start = String(s.start);
+            span.dataset.end = String(s.end);
+            timedNodes.push({ el: span, start: s.start, end: s.end });
+          }
+          span.addEventListener("click", (ev) => {
+            const mark = ev.target.closest("mark.gloss");
+            if (mark && !document.body.classList.contains("hide-gloss")) {
+              showPopover(Number(mark.dataset.gid), ev);
+              return;
+            }
+            if (typeof s.start === "number") {
+              seekAndPlay(s.start);
+            }
+          });
+          p.appendChild(span);
+        }
+        root.appendChild(p);
+        if (block.translation) {
+          const td = document.createElement("div");
+          td.className = "para-trans";
+          td.innerHTML = `<span class="para-trans-label">译</span>${escapeHtml(block.translation)}`;
+          root.appendChild(td);
+        }
+      }
+    }
+
+    function seekAndPlay(sec) {
+      audio.currentTime = Math.max(0, sec);
+      audio.play().catch(() => {});
+    }
+
+    function showPopover(gid, ev) {
+      const g = PACK.glossary.find((x) => x.id === gid);
+      if (!g) return;
+      document.getElementById("pop-title").textContent = g.head;
+      document.getElementById("pop-body").innerHTML = inlineHtmlSafe(g.explanation);
+      popover.style.display = "block";
+      const rect = popover.getBoundingClientRect();
+      const popW = rect.width || Math.min(340, window.innerWidth - 24);
+      const popH = rect.height || 140;
+      const x = Math.min(window.innerWidth - popW - 12, Math.max(12, ev.clientX - 40));
+      const y = ev.clientY + 14 + popH > window.innerHeight - 12
+        ? Math.max(12, ev.clientY - popH - 12)
+        : Math.max(12, ev.clientY + 14);
+      popover.style.left = x + "px";
+      popover.style.top = y + "px";
+    }
+    document.getElementById("pop-close").onclick = () => (popover.style.display = "none");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#popover") && !ev.target.closest("mark.gloss")) {
+        popover.style.display = "none";
+      }
+    });
+
+    // Audio controls
+    btnPlay.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.onplay = () => (btnPlay.textContent = "⏸ 暂停朗读");
+    audio.onpause = () => (btnPlay.textContent = "▶ 播放朗读");
+    audio.onended = () => (btnPlay.textContent = "▶ 重新播放");
+
+    document.getElementById("btn-back").onclick = () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("btn-fwd").onclick = () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    };
+    audio.onloadedmetadata = () => {
+      scrub.max = String(audio.duration || 100);
+      timeReadout.textContent = fmtTime(0) + " / " + fmtTime(audio.duration);
+    };
+    scrub.oninput = () => {
+      audio.currentTime = Number(scrub.value);
+    };
+
+    document.getElementById("speed-group").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      audio.playbackRate = Number(btn.dataset.rate);
+      document.querySelectorAll("#speed-group button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    const btnTrans = document.getElementById("btn-trans");
+    const hasAnyTrans = PACK.blocks.some((b) => b.type === "paragraph" && b.translation);
+    if (!hasAnyTrans) {
+      btnTrans.style.display = "none";
+    } else {
+      const savedHideTrans = localStorage.getItem("history_study_hide_trans") === "1";
+      document.body.classList.toggle("hide-trans", savedHideTrans);
+      btnTrans.classList.toggle("active", !savedHideTrans);
+      btnTrans.onclick = () => {
+        const hide = document.body.classList.toggle("hide-trans");
+        btnTrans.classList.toggle("active", !hide);
+        localStorage.setItem("history_study_hide_trans", hide ? "1" : "0");
+      };
+    }
+
+    document.getElementById("btn-follow").onclick = (ev) => {
+      followScroll = !followScroll;
+      ev.currentTarget.classList.toggle("active", followScroll);
+    };
+    document.getElementById("btn-gloss").onclick = (ev) => {
+      const hide = document.body.classList.toggle("hide-gloss");
+      ev.currentTarget.classList.toggle("active", !hide);
+    };
+    document.getElementById("btn-times").onclick = (ev) => {
+      const show = document.body.classList.toggle("show-times");
+      ev.currentTarget.classList.toggle("active", show);
+    };
+
+    audio.ontimeupdate = () => {
+      const now = audio.currentTime;
+      scrub.value = String(now);
+      timeReadout.textContent = fmtTime(now) + " / " + fmtTime(audio.duration);
+
+      let found = null;
+      for (const item of timedNodes) {
+        if (now >= item.start - 0.12 && now <= item.end + 0.25) {
+          found = item.el;
+        }
+      }
+      if (found && found !== activeSpeakerEl) {
+        if (activeSpeakerEl) activeSpeakerEl.classList.remove("speaking");
+        found.classList.add("speaking");
+        activeSpeakerEl = found;
+        if (followScroll) {
+          found.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    // Spacebar toggles play/pause when not typing in note box
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code === "Space" && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+        ev.preventDefault();
+        btnPlay.click();
+      }
+    });
+
+    // Right panel tabs
+    const panelBody = document.getElementById("panel-body");
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      if (tab === "glossary") {
+        if (!PACK.glossary.length) {
+          panelBody.innerHTML = PACK.sec3_html;
+          return;
+        }
+        let htmlOut = "";
+        let lastGroup = null;
+        for (const g of PACK.glossary) {
+          if (g.group && g.group !== lastGroup) {
+            htmlOut += `<div class="gloss-group">${escapeHtml(g.group)}</div>`;
+            lastGroup = g.group;
+          }
+          htmlOut += `<div class="gloss-card" data-gid="${g.id}">
+            <div class="gloss-head">${escapeHtml(g.head)}</div>
+            <div>${inlineHtmlSafe(g.explanation)}</div>
+          </div>`;
+        }
+        panelBody.innerHTML = htmlOut;
+        panelBody.querySelectorAll(".gloss-card").forEach((card) => {
+          card.onclick = () => {
+            const gid = card.dataset.gid;
+            const mark = root.querySelector(`mark.gloss[data-gid="${gid}"]`);
+            if (mark) {
+              mark.scrollIntoView({ behavior: "smooth", block: "center" });
+              mark.style.background = "var(--active-bg)";
+              setTimeout(() => (mark.style.background = ""), 1400);
+            }
+          };
+        });
+      } else if (tab === "explain") {
+        panelBody.innerHTML = PACK.sec4_html || "<p>暂无串讲内容。</p>";
+      } else if (tab === "tips") {
+        panelBody.innerHTML = (PACK.sec5_html || "") + "<hr class='divider'/>" + (PACK.sec1_html || "");
+      } else if (tab === "notes") {
+        const storageKey = "history_study_notes_" + PACK.date;
+        const saved = localStorage.getItem(storageKey) || "";
+        panelBody.innerHTML = `
+          <div>${PACK.sec6_html || ""}</div>
+          <hr class="divider" />
+          <strong>📝 我的今晚随笔（自动保存在本地浏览器）</strong>
+          <textarea id="note-box" class="note-box" placeholder="写下今天印象最深的一句话、疑问或灵感…"></textarea>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="sync-token" style="font-size:12px;color:var(--muted);white-space:nowrap;">🔑 同步口令</label>
+            <input id="sync-token" type="password" placeholder="仅自己同步时填一次，自动存在本机浏览器" style="flex:1;min-width:160px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;" />
+          </div>
+          <div class="note-actions">
+            <span id="note-status" style="font-size:12px;color:var(--muted);">已自动保存在本地</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sync-sheet" class="ctrl-btn active">☁️ 同步到 Google 表格</button>
+              <button id="btn-copy-md" class="ctrl-btn">📋 复制 Markdown</button>
+            </div>
+          </div>
+        `;
+        const box = document.getElementById("note-box");
+        const tokenInput = document.getElementById("sync-token");
+        const tokenKey = "history_study_sync_token";
+        box.value = saved;
+        tokenInput.value = localStorage.getItem(tokenKey) || "";
+        tokenInput.oninput = () => {
+          localStorage.setItem(tokenKey, tokenInput.value);
+        };
+        box.oninput = () => {
+          localStorage.setItem(storageKey, box.value);
+          document.getElementById("note-status").textContent = "已保存于本地 · " + new Date().toLocaleTimeString();
+        };
+        document.getElementById("btn-sync-sheet").onclick = async () => {
+          const btn = document.getElementById("btn-sync-sheet");
+          const status = document.getElementById("note-status");
+          const content = box.value.trim();
+          const token = tokenInput.value.trim();
+          if (!content) {
+            status.textContent = "请先写点内容再同步";
+            return;
+          }
+          if (!token) {
+            status.textContent = "请先输入同步口令";
+            tokenInput.focus();
+            return;
+          }
+          const endpoint = "https://script.google.com/macros/s/AKfycbzatNRAglI9cbHMOIkfiZi-kxOB9DMTqtoU9nIHMPm1Kv9tfWO8bBcfpf-5qj8wA20h/exec";
+          if (!endpoint) {
+            status.textContent = "尚未配置 Google 表格同步地址";
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "⏳ 同步中…";
+          status.textContent = "正在发送到 Google 表格…";
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                token: token,
+                date: PACK.date,
+                title: PACK.title,
+                note: content,
+              }),
+            });
+            btn.textContent = "✓ 已发送";
+            status.textContent = "已发送同步请求（口令正确才会写入表格）· " + new Date().toLocaleTimeString();
+            setTimeout(() => {
+              btn.textContent = "☁️ 同步到 Google 表格";
+              btn.disabled = false;
+            }, 1800);
+          } catch (err) {
+            btn.textContent = "☁️ 重试同步";
+            btn.disabled = false;
+            status.textContent = "发送失败，请检查网络或代理后重试";
+          }
+        };
+        document.getElementById("btn-copy-md").onclick = async () => {
+          const md = `### [${PACK.date}] ${PACK.title}\n\n${box.value.trim()}\n`;
+          try {
+            await navigator.clipboard.writeText(md);
+            document.getElementById("btn-copy-md").textContent = "✓ 已复制";
+            setTimeout(() => (document.getElementById("btn-copy-md").textContent = "📋 复制 Markdown"), 1500);
+          } catch {
+            box.select();
+            document.execCommand("copy");
+          }
+        };
+      }
+    }
+
+    function inlineHtmlSafe(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return s;
+    }
+
+    function syncStickyOffset() {
+      const topbar = document.querySelector(".topbar");
+      const panel = document.querySelector(".panel-sticky");
+      if (!topbar || !panel) return;
+      if (window.innerWidth <= 960) {
+        panel.style.top = "";
+        panel.style.maxHeight = "";
+        return;
+      }
+      const offset = topbar.offsetHeight + 14;
+      panel.style.top = offset + "px";
+      panel.style.maxHeight = `calc(100vh - ${offset + 16}px)`;
+    }
+    window.addEventListener("resize", syncStickyOffset);
+    syncStickyOffset();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => renderTab(btn.dataset.tab);
+    });
+    renderTab("glossary");
+  </script>
+</body>
+</html>
